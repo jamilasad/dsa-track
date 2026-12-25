@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 6,
+ "topic": "Greedy by exchange",
+ "band": "900",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1216B",
+   "title": "Shooting",
+   "url": "https://codeforces.com/problemset/problem/1216/B",
+   "rating": "900",
+   "trains": "Sort from large to small; cost grows with position, so the big ones go first",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1011A",
+   "title": "Stages",
+   "url": "https://codeforces.com/problemset/problem/1011/A",
+   "rating": "900",
+   "trains": "Sort the letters, then take the next letter that is at least two places ahead",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "991B",
+   "title": "Getting an A",
+   "url": "https://codeforces.com/problemset/problem/991/B",
+   "rating": "900",
+   "trains": "Sort, then raise the smallest grade to 5 until the average is enough",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1144B",
+   "title": "Parity Alternated Deletions",
+   "url": "https://codeforces.com/problemset/problem/1144/B",
+   "rating": "900",
+   "trains": "Split by parity, then delete the smallest extra elements of the larger group",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "839A",
+   "title": "Arya and Bran",
+   "url": "https://codeforces.com/problemset/problem/839/A",
+   "rating": "900",
+   "trains": "Carry the leftovers forward; give at most 8 a day; stop at the target",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1106C",
+   "title": "Lunar New Year and Number Division",
+   "url": "https://codeforces.com/problemset/problem/1106/C",
+   "rating": "900",
+   "trains": "Sort, then pair the smallest with the largest; use long long",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1201A",
+   "title": "Important Exam",
+   "url": "https://codeforces.com/problemset/problem/1201/A",
+   "rating": "900",
+   "trains": "For each column, choose the most frequent answer",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1283B",
+   "title": "Candies Division",
+   "url": "https://codeforces.com/problemset/problem/1283/B",
+   "rating": "900",
+   "trains": "Give everyone n / k, then give the leftovers to at most k / 2 children",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1272A",
+   "title": "Three Friends",
+   "url": "https://codeforces.com/problemset/problem/1272/A",
+   "rating": "900",
+   "trains": "The total distance is twice the range; move both ends in by one",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "572A",
+   "title": "Arrays",
+   "url": "https://codeforces.com/problemset/problem/572/A",
+   "rating": "900",
+   "trains": "Compare the k-th smallest of A with the m-th largest of B",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1093B",
+   "title": "Letters Rearranging",
+   "url": "https://codeforces.com/problemset/problem/1093/B",
+   "rating": "900",
+   "trains": "Sorting breaks the palindrome unless all characters are the same",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "501A",
+   "title": "Contest",
+   "url": "https://codeforces.com/problemset/problem/501/A",
+   "rating": "900",
+   "trains": "Score each player with the max of two integer formulas, then compare",
+   "source": "code-read bank"
+  }
+ ]
+}

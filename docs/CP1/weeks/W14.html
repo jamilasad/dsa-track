@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 14 — Bits and subsets; working backwards · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W14.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W14</div>
+<div class="weeknav"><a href="W13.html">← Week 13</a><a href="../contests/C14.html">Thursday contest 14</a><a href="../Task_List.html">Task list</a><a href="W15.html">Week 15 →</a></div>
+<main>
+<h1>CSE-1230 · Week 14 — Bits and subsets; working backwards</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can read a number in binary, and test, set and count its bits. They can try every subset of up to 20 items with one loop over a mask. They can also start from the target and walk back to the start when going forward has too many choices.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Warm-up: write 13 and 20 in binary by hand</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: bits and the six operators</td>
+</tr>
+<tr>
+<td>35–65</td>
+<td>Idea 2: every subset with a mask</td>
+</tr>
+<tr>
+<td>65–80</td>
+<td>Idea 3: working backwards</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind them that week 15 is revision and the final contest</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · Bits and the operators (25 min)</h3>
+<p>13 is <code class="notranslate">1101</code> in binary: 8 + 4 + 1. Bit 0 is the rightmost bit.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">a &amp; b</code></td>
+<td>1 where both bits are 1</td>
+<td>13 &amp; 6 = 4</td>
+</tr>
+<tr>
+<td><code class="notranslate">a | b</code></td>
+<td>1 where at least one bit is 1</td>
+<td>13 | 6 = 15</td>
+</tr>
+<tr>
+<td><code class="notranslate">a ^ b</code></td>
+<td>1 where the bits differ</td>
+<td>13 ^ 6 = 11</td>
+</tr>
+<tr>
+<td><code class="notranslate">x &gt;&gt; i</code></td>
+<td>drop the last i bits</td>
+<td>13 &gt;&gt; 2 = 3</td>
+</tr>
+<tr>
+<td><code class="notranslate">1LL &lt;&lt; i</code></td>
+<td>the number 2 to the power i</td>
+<td>1LL &lt;&lt; 4 = 16</td>
+</tr>
+<tr>
+<td><code class="notranslate">(x &gt;&gt; i) &amp; 1</code></td>
+<td>read bit i</td>
+<td>bit 1 of 13 is 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counting the 1 bits uses the same loop as counting digits, with 2 in place of 10:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> x;
+    cin &gt;&gt; x;
+    <span class="pl-k">int</span> ones = <span class="pl-c1">0</span>;
+    <span class="pl-k">while</span> (x &gt; <span class="pl-c1">0</span>) {
+        <span class="pl-k">if</span> (x &amp; <span class="pl-c1">1</span>) ones++;
+        x &gt;&gt;= <span class="pl-c1">1</span>;
+    }
+    cout &lt;&lt; ones &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>For 13 it prints 3. After they write the loop, show the built-in <code class="notranslate">__builtin_popcountll(x)</code>.</p>
+<p><strong>XOR.</strong> Two facts are enough: <code class="notranslate">a ^ a = 0</code> and <code class="notranslate">a ^ 0 = a</code>. Order does not matter.</p>
+<p><strong>Question.</strong> Every value appears exactly twice, except one value that appears once. Find it without storing the array. XOR everything while reading. The pairs cancel.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> all = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> v;
+        cin &gt;&gt; v;
+        all ^= v;
+    }
+    cout &lt;&lt; all &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>With <code class="notranslate">4 7 4 9 7</code> the answer is 9. This is the "accumulate while reading" habit from week 1.</p>
+<h3>Idea 2 · Every subset with a mask (30 min)</h3>
+<p>Take three items: A, B, C. Each item is in or out. That is one bit for each item, so a number from 0 to 7 names every subset.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Mask</th>
+<th>Binary (C B A)</th>
+<th>Subset</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>000</td>
+<td>empty</td>
+</tr>
+<tr>
+<td>1</td>
+<td>001</td>
+<td>A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>010</td>
+<td>B</td>
+</tr>
+<tr>
+<td>3</td>
+<td>011</td>
+<td>A B</td>
+</tr>
+<tr>
+<td>4</td>
+<td>100</td>
+<td>C</td>
+</tr>
+<tr>
+<td>5</td>
+<td>101</td>
+<td>A C</td>
+</tr>
+<tr>
+<td>6</td>
+<td>110</td>
+<td>B C</td>
+</tr>
+<tr>
+<td>7</td>
+<td>111</td>
+<td>A B C</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Question.</strong> How many subsets of the array have sum exactly X?</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> x;
+    cin &gt;&gt; n &gt;&gt; x;
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    <span class="pl-k">int</span> ways = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> mask = <span class="pl-c1">0</span>; mask &lt; (<span class="pl-c1">1</span> &lt;&lt; n); mask++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+            <span class="pl-k">if</span> ((mask &gt;&gt; i) &amp; <span class="pl-c1">1</span>) sum += a[i];
+        }
+        <span class="pl-k">if</span> (sum == x) ways++;
+    }
+    cout &lt;&lt; ways &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>With <code class="notranslate">1 2 3 4</code> and X = 5 the answer is 2: {1, 4} and {2, 3}.</p>
+<p><strong>Read the limits.</strong> The work is 2ⁿ × n. For n = 20 that is about 21 000 000 steps, which is fine. For n = 40 it is far too slow. So n ≤ 20 in a problem is a hint that trying all subsets may work.</p>
+<h3>Idea 3 · Working backwards (15 min)</h3>
+<p><strong>Question.</strong> Start with 1. In one step you may add 1 or double the number. What is the fewest steps to reach n?</p>
+<p>Going forward, each step has two choices. Now start from n and go back to 1.</p>
+<ul>
+<li>n is odd (and more than 1): the last step cannot be a doubling. It was +1. So subtract 1.</li>
+<li>n is even: halve it. Halving is never slower than subtracting 1 here.</li>
+</ul>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> n;
+    cin &gt;&gt; n;
+    <span class="pl-k">int</span> steps = <span class="pl-c1">0</span>;
+    <span class="pl-k">while</span> (n &gt; <span class="pl-c1">1</span>) {
+        <span class="pl-k">if</span> (n % <span class="pl-c1">2</span> == <span class="pl-c1">1</span>) n--;
+        <span class="pl-k">else</span> n /= <span class="pl-c1">2</span>;
+        steps++;
+    }
+    cout &lt;&lt; steps &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>For 13: 13 → 12 → 6 → 3 → 2 → 1. That is 5 steps.</p>
+<p>Say the general rule: if going forward has many choices, look at the end. Often the last step is forced.</p>
+<h2>3 · Class task</h2>
+<p><strong>CP1-W14 · Two fair bags.</strong> 35 minutes. Marked on the spot. It has no online judge.</p>
+<p>You get n items and their weights. Put every item in one of two bags. A bag may be empty. Print the smallest possible difference between the two bag weights.</p>
+<p>Limits: 1 ≤ n ≤ 20. Each weight is from 1 to 1 000 000 000.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">5</code> and <code class="notranslate">3 1 4 2 2</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td><code class="notranslate">3</code> and <code class="notranslate">10 3 4</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code class="notranslate">1</code> and <code class="notranslate">7</code></td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done looks like this:</strong></p>
+<ul>
+<li>All three samples give the right output.</li>
+<li>The code loops over masks from 0 to 2ⁿ − 1.</li>
+<li>The sum is a <code class="notranslate">long long</code>.</li>
+<li>The student writes the subset for mask 5 on paper when asked.</li>
+<li>The student says why this code would not work for n = 40.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C14.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1/A" rel="nofollow">1A · Theatre Square</a></td>
+<td>1000</td>
+<td>tags: math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/122/A" rel="nofollow">122A · Lucky Division</a></td>
+<td>1000</td>
+<td>tags: brute force, number theory (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/58/A" rel="nofollow">58A · Chat room</a></td>
+<td>1000</td>
+<td>tags: greedy, strings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/579/A" rel="nofollow">579A · Raising Bacteria</a></td>
+<td>1000</td>
+<td>tags: bitmasks (not checked)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1632/B" rel="nofollow">1632B · Roof Construction</a></td>
+<td>1000</td>
+<td>tags: bitmasks, constructive algorithms (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1979/B" rel="nofollow">1979B · XOR Sequences</a></td>
+<td>1000</td>
+<td>tags: bitmasks, greedy (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1690/D" rel="nofollow">1690D · Black and White Stripe</a></td>
+<td>1000</td>
+<td>tags: implementation, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1840/C" rel="nofollow">1840C · Ski Resort</a></td>
+<td>1000</td>
+<td>tags: combinatorics, math, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1202/A" rel="nofollow">1202A · You Are Given Two Binary Strings...</a></td>
+<td>1100</td>
+<td>Read binary strings from the right: lowest set bit and trailing zeros</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/433/A" rel="nofollow">433A · Kitahara Haruki's Gift</a></td>
+<td>1100</td>
+<td>Keep only the counts; the answer is a parity condition on them</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1335/C" rel="nofollow">1335C · Two Teams Composing</a></td>
+<td>1100</td>
+<td>Use two facts only: the distinct count and the highest frequency</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1038/B" rel="nofollow">1038B · Non-Coprime Partition</a></td>
+<td>1100</td>
+<td>Show one construction and prove that the two sums share a factor</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Core problems are all rated 1000. Four Extra problems are rated 1100. An 1100 problem is a bonus in this course, not a requirement.</p>
+<p>"Not checked" means that only the Codeforces tags are known here. We have no checked solution notes for that problem.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a number below 32 in binary by hand.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can read bit i of a number in code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the one value that has no pair, using XOR.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can loop over every subset of n items, and say why n must be about 20 or less.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can solve a small "reach the target" question by starting from the target.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Writing <code class="notranslate">x &amp; 1 == 0</code>. C++ reads it as <code class="notranslate">x &amp; (1 == 0)</code>. Write <code class="notranslate">(x &amp; 1) == 0</code>.</li>
+<li>Writing <code class="notranslate">1 &lt;&lt; i</code> when i can be 31 or more. Write <code class="notranslate">1LL &lt;&lt; i</code>.</li>
+<li>Using <code class="notranslate">^</code> as a power sign. In C++ it is XOR.</li>
+<li>Mixing up <code class="notranslate">&amp;</code> with <code class="notranslate">&amp;&amp;</code>, and <code class="notranslate">|</code> with <code class="notranslate">||</code>.</li>
+<li>Forgetting to set <code class="notranslate">sum</code> back to 0 for each mask.</li>
+<li>Mixing up the item number i and the mask. The mask is the subset. i is one item.</li>
+<li>Reading a binary string from the left when bit 0 is on the right.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>All six Core problems and Extra 7 and 8 come from tags only. The TA should solve them before giving the list to students. Tags are wrong on about one problem in six.</li>
+<li>The Core has three problems tagged <code class="notranslate">bitmasks</code> and three general ones. The pool had no code-read problem at 1000, so the code-read ones are all 1100 and sit in Extra.</li>
+<li>No home problem is confirmed as subset search or as working backwards. The class task and Idea 3 are the main practice for those. For one more "work backwards" problem, look again at 725A from week 13.</li>
+<li>Do not teach recursion for subsets. The mask loop is enough here.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Show Idea 1 without the XOR program. Give only the two XOR facts.</li>
+<li>Keep Idea 2 and the class task.</li>
+<li>Idea 3 can be done on the board without code.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

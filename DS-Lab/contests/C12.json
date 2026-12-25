@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 12,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1176B",
+   "title": "Merge it!",
+   "url": "https://codeforces.com/problemset/problem/1176/B",
+   "rating": "1100",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1944B",
+   "title": "Equal XOR",
+   "url": "https://codeforces.com/problemset/problem/1944/B",
+   "rating": "1100",
+   "trains": "tags: bitmasks, constructive algorithms (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1574B",
+   "title": "Combinatorics Homework",
+   "url": "https://codeforces.com/problemset/problem/1574/B",
+   "rating": "1100",
+   "trains": "tags: combinatorics, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

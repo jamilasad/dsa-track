@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Track — one pathway through four courses</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">DSA Track</a><nav><a href="CP1/00_Course_Plan.html">CP1</a> <a href="DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="CP2/00_Course_Plan.html">CP2</a> <a href="REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/README.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="index.html">Dashboard</a></div>
+
+<main>
+<h1>DSA Track — one pathway through four courses</h1>
+<p><strong>Website:</strong> <a href="https://jamilasad.github.io/dsa-track/" rel="nofollow">https://jamilasad.github.io/dsa-track/</a></p>
+<p><strong>CP1 → Data Structures Lab → Algorithms Lab → CP2.</strong> The aim is a student who can solve a Codeforces 1400-rated problem and pass a technical interview.</p>
+<blockquote>
+<p><strong>Status:</strong> first full draft, built on 25 December 2026. It is for the teacher's review. It is not approved and it is not ready for students. Start with <a href="REVIEW_NOTES.html">what to check first</a>.</p>
+</blockquote>
+<h2>1 · At a glance</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Course</th>
+<th align="right">Sem</th>
+<th>Codeforces band</th>
+<th align="right">Problems</th>
+<th align="right">Core</th>
+<th align="right">Extra</th>
+<th align="right">Codeforces</th>
+<th align="right">LeetCode</th>
+<th align="right">Topic sets</th>
+<th align="right">Own tasks</th>
+<th>Open</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSE-1230</strong> Competitive Programming 1</td>
+<td align="right">2</td>
+<td>800 → 1000</td>
+<td align="right">232</td>
+<td align="right">146</td>
+<td align="right">86</td>
+<td align="right">232</td>
+<td align="right">0</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td><a href="CP1/00_Course_Plan.html">Course plan</a> · <a href="#cp1">weeks</a></td>
+</tr>
+<tr>
+<td><strong>CSE-2322</strong> Data Structures Lab</td>
+<td align="right">3</td>
+<td>1100, plus a few 1200</td>
+<td align="right">235</td>
+<td align="right">147</td>
+<td align="right">88</td>
+<td align="right">119</td>
+<td align="right">56</td>
+<td align="right">0</td>
+<td align="right">60</td>
+<td><a href="DS-Lab/00_Course_Plan.html">Course plan</a> · <a href="#ds-lab">weeks</a></td>
+</tr>
+<tr>
+<td><strong>CSE-2422</strong> Computer Algorithms Lab</td>
+<td align="right">4</td>
+<td>1200 → 1300</td>
+<td align="right">240</td>
+<td align="right">150</td>
+<td align="right">90</td>
+<td align="right">120</td>
+<td align="right">46</td>
+<td align="right">29</td>
+<td align="right">45</td>
+<td><a href="Algo-Lab/00_Course_Plan.html">Course plan</a> · <a href="#algo-lab">weeks</a></td>
+</tr>
+<tr>
+<td><strong>CSE-2430</strong> Competitive Programming 2</td>
+<td align="right">5</td>
+<td>1400 → 1600</td>
+<td align="right">236</td>
+<td align="right">148</td>
+<td align="right">88</td>
+<td align="right">150</td>
+<td align="right">58</td>
+<td align="right">29</td>
+<td align="right">0</td>
+<td><a href="CP2/00_Course_Plan.html">Course plan</a> · <a href="#cp2">weeks</a></td>
+</tr>
+<tr>
+<td><strong>All four</strong></td>
+<td align="right"></td>
+<td></td>
+<td align="right"><strong>943</strong></td>
+<td align="right"><strong>591</strong></td>
+<td align="right"><strong>352</strong></td>
+<td align="right"><strong>621</strong></td>
+<td align="right"><strong>160</strong></td>
+<td align="right"><strong>62</strong></td>
+<td align="right"><strong>105</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Every week has 16 problems: <strong>Core 10</strong> (the floor, with the Thursday contest inside it) and <strong>Extra 6</strong> (the A+ part). Mid weeks are smaller.</p>
+<h2>2 · Codeforces problems by rating</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Course</th>
+<th align="right">800</th>
+<th align="right">900</th>
+<th align="right">1000</th>
+<th align="right">1100</th>
+<th align="right">1200</th>
+<th align="right">1300</th>
+<th align="right">1400</th>
+<th align="right">1500</th>
+<th align="right">1600</th>
+<th align="right">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CP1</td>
+<td align="right">45</td>
+<td align="right">82</td>
+<td align="right">99</td>
+<td align="right">6</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">232</td>
+</tr>
+<tr>
+<td>DS-Lab</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">32</td>
+<td align="right">69</td>
+<td align="right">18</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">119</td>
+</tr>
+<tr>
+<td>Algo-Lab</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">24</td>
+<td align="right">48</td>
+<td align="right">48</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">120</td>
+</tr>
+<tr>
+<td>CP2</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">51</td>
+<td align="right">45</td>
+<td align="right">35</td>
+<td align="right">18</td>
+<td align="right">149</td>
+</tr>
+<tr>
+<td><strong>All</strong></td>
+<td align="right"><strong>45</strong></td>
+<td align="right"><strong>82</strong></td>
+<td align="right"><strong>131</strong></td>
+<td align="right"><strong>99</strong></td>
+<td align="right"><strong>66</strong></td>
+<td align="right"><strong>99</strong></td>
+<td align="right"><strong>45</strong></td>
+<td align="right"><strong>35</strong></td>
+<td align="right"><strong>18</strong></td>
+<td align="right"><strong>620</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>LeetCode: 64 Easy, 78 Medium, 18 Hard.</p>
+<h2>3 · The courses, week by week</h2>
+<p><a id="cp1"></a></p>
+<h3>CSE-1230 · Competitive Programming 1 (semester 2, band 800 → 1000)</h3>
+<p><a href="CP1/00_Course_Plan.html">Course plan</a> · <a href="CP1/Lab_Manual.html">Lab manual</a> · <a href="CP1/Task_List.html">Task list</a> · <a href="CP1/Weekly_Distribution.html">Weekly distribution</a> · <a href="CP1/Progress_Tracker.xlsx">Tracker (Excel)</a> · <a href="CP1/C_Taster_20.html">C taster, 20 problems</a></p>
+<p>The exam bank and the TA guide for this course are kept in the teacher's private copy.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">Wk</th>
+<th>Topic</th>
+<th>Sheet</th>
+<th>Contest</th>
+<th align="right">Core</th>
+<th align="right">Extra</th>
+<th align="right">Codeforces</th>
+<th align="right">LeetCode</th>
+<th align="right">Topic sets</th>
+<th align="right">Own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>Reading a problem, input and output, overflow, the six habits</td>
+<td><a href="CP1/weeks/W01.html">W01</a></td>
+<td><a href="CP1/contests/C01.html">C01</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Casework and early exit</td>
+<td><a href="CP1/weeks/W02.html">W02</a></td>
+<td><a href="CP1/contests/C02.html">C02</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Brute force enumeration: fix one variable, loop the other</td>
+<td><a href="CP1/weeks/W03.html">W03</a></td>
+<td><a href="CP1/contests/C03.html">C03</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Frequency counting: array as a counter, map, set</td>
+<td><a href="CP1/weeks/W04.html">W04</a></td>
+<td><a href="CP1/contests/C04.html">C04</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Sorting then one scan; custom comparators; pair</td>
+<td><a href="CP1/weeks/W05.html">W05</a></td>
+<td><a href="CP1/contests/C05.html">C05</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Greedy by exchange</td>
+<td><a href="CP1/weeks/W06.html">W06</a></td>
+<td><a href="CP1/contests/C06.html">C06</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Number theory 1: divisibility, gcd and lcm, primes and divisors to √n</td>
+<td><a href="CP1/weeks/W07.html">W07</a></td>
+<td><a href="CP1/contests/C07.html">C07</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>Mid contest. Debugging and stress testing</td>
+<td><a href="CP1/weeks/W08.html">W08</a></td>
+<td><a href="CP1/contests/C08.html">C08</a></td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right">12</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>Simulation, run-length encoding, string scanning</td>
+<td><a href="CP1/weeks/W09.html">W09</a></td>
+<td><a href="CP1/contests/C09.html">C09</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>Constructive patterns</td>
+<td><a href="CP1/weeks/W10.html">W10</a></td>
+<td><a href="CP1/contests/C10.html">C10</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>Parity and invariants. Number theory 2: modular arithmetic</td>
+<td><a href="CP1/weeks/W11.html">W11</a></td>
+<td><a href="CP1/contests/C11.html">C11</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>Prefix sums and precomputation</td>
+<td><a href="CP1/weeks/W12.html">W12</a></td>
+<td><a href="CP1/contests/C12.html">C12</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td>Two pointers and the sliding window</td>
+<td><a href="CP1/weeks/W13.html">W13</a></td>
+<td><a href="CP1/contests/C13.html">C13</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td>Bits and subsets; working backwards</td>
+<td><a href="CP1/weeks/W14.html">W14</a></td>
+<td><a href="CP1/contests/C14.html">C14</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">16</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>Revision, contest strategy, final contest</td>
+<td><a href="CP1/weeks/W15.html">W15</a></td>
+<td><a href="CP1/contests/C15.html">C15</a></td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right">12</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right"></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td align="right"><strong>146</strong></td>
+<td align="right"><strong>86</strong></td>
+<td align="right"><strong>232</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>4</strong></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="ds-lab"></a></p>
+<h3>CSE-2322 · Data Structures Lab (semester 3, band 1100, plus a few 1200)</h3>
+<p><a href="DS-Lab/00_Course_Plan.html">Course plan</a> · <a href="DS-Lab/Lab_Manual.html">Lab manual</a> · <a href="DS-Lab/Task_List.html">Task list</a> · <a href="DS-Lab/Weekly_Distribution.html">Weekly distribution</a> · <a href="DS-Lab/Progress_Tracker.xlsx">Tracker (Excel)</a> · <a href="DS-Lab/Workbook_Cut.html">Workbook cut</a></p>
+<p>The exam bank and the TA guide for this course are kept in the teacher's private copy.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">Wk</th>
+<th>Topic</th>
+<th>Sheet</th>
+<th>Contest</th>
+<th align="right">Core</th>
+<th align="right">Extra</th>
+<th align="right">Codeforces</th>
+<th align="right">LeetCode</th>
+<th align="right">Topic sets</th>
+<th align="right">Own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>Complexity, timing, and what a loop costs</td>
+<td><a href="DS-Lab/weeks/W01.html">W01</a></td>
+<td><a href="DS-Lab/contests/C01.html">C01</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>How numbers are stored: ints, floats, and why == lies</td>
+<td><a href="DS-Lab/weeks/W02.html">W02</a></td>
+<td><a href="DS-Lab/contests/C02.html">C02</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>One-dimensional arrays: traverse, insert, delete, search, bubble sort</td>
+<td><a href="DS-Lab/weeks/W03.html">W03</a></td>
+<td><a href="DS-Lab/contests/C03.html">C03</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Two-dimensional arrays, row-major order, strings</td>
+<td><a href="DS-Lab/weeks/W04.html">W04</a></td>
+<td><a href="DS-Lab/contests/C04.html">C04</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Linked list 1: pointers, nodes, traversal, search</td>
+<td><a href="DS-Lab/weeks/W05.html">W05</a></td>
+<td><a href="DS-Lab/contests/C05.html">C05</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Linked list 2: insert, delete, reverse, merge, the two-way list</td>
+<td><a href="DS-Lab/weeks/W06.html">W06</a></td>
+<td><a href="DS-Lab/contests/C06.html">C06</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Mid lab exam and revision</td>
+<td><a href="DS-Lab/weeks/W07.html">W07</a></td>
+<td><a href="DS-Lab/contests/C07.html">C07</a></td>
+<td align="right">7</td>
+<td align="right">4</td>
+<td align="right">7</td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>Stack: the ADT, bracket matching, postfix</td>
+<td><a href="DS-Lab/weeks/W08.html">W08</a></td>
+<td><a href="DS-Lab/contests/C08.html">C08</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>Recursion and the call stack</td>
+<td><a href="DS-Lab/weeks/W09.html">W09</a></td>
+<td><a href="DS-Lab/contests/C09.html">C09</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>Queue, circular queue, deque, priority queue</td>
+<td><a href="DS-Lab/weeks/W10.html">W10</a></td>
+<td><a href="DS-Lab/contests/C10.html">C10</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>Sorting: insertion, selection, counting and radix</td>
+<td><a href="DS-Lab/weeks/W11.html">W11</a></td>
+<td><a href="DS-Lab/contests/C11.html">C11</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>Searching: binary search, lower and upper bound, search on the answer</td>
+<td><a href="DS-Lab/weeks/W12.html">W12</a></td>
+<td><a href="DS-Lab/contests/C12.html">C12</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td>Trees and binary search trees</td>
+<td><a href="DS-Lab/weeks/W13.html">W13</a></td>
+<td><a href="DS-Lab/contests/C13.html">C13</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td>Heaps, heapsort and the priority queue</td>
+<td><a href="DS-Lab/weeks/W14.html">W14</a></td>
+<td><a href="DS-Lab/contests/C14.html">C14</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>Hashing and collision handling; final practical</td>
+<td><a href="DS-Lab/weeks/W15.html">W15</a></td>
+<td><a href="DS-Lab/contests/C15.html">C15</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right"></td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td align="right"></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td align="right"><strong>147</strong></td>
+<td align="right"><strong>88</strong></td>
+<td align="right"><strong>119</strong></td>
+<td align="right"><strong>56</strong></td>
+<td align="right"><strong>0</strong></td>
+<td align="right"><strong>60</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="algo-lab"></a></p>
+<h3>CSE-2422 · Computer Algorithms Lab (semester 4, band 1200 → 1300)</h3>
+<p><a href="Algo-Lab/00_Course_Plan.html">Course plan</a> · <a href="Algo-Lab/Lab_Manual.html">Lab manual</a> · <a href="Algo-Lab/Task_List.html">Task list</a> · <a href="Algo-Lab/Weekly_Distribution.html">Weekly distribution</a> · <a href="Algo-Lab/Progress_Tracker.xlsx">Tracker (Excel)</a> · <a href="Algo-Lab/Mock_Interview_Guide.html">Mock interview guide</a></p>
+<p>The exam bank and the TA guide for this course are kept in the teacher's private copy.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">Wk</th>
+<th>Topic</th>
+<th>Sheet</th>
+<th>Contest</th>
+<th align="right">Core</th>
+<th align="right">Extra</th>
+<th align="right">Codeforces</th>
+<th align="right">LeetCode</th>
+<th align="right">Topic sets</th>
+<th align="right">Own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>Insertion sort, and the cost of a comparison</td>
+<td><a href="Algo-Lab/weeks/W01.html">W01</a></td>
+<td><a href="Algo-Lab/contests/C01.html">C01</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Merge sort and quicksort</td>
+<td><a href="Algo-Lab/weeks/W02.html">W02</a></td>
+<td><a href="Algo-Lab/contests/C02.html">C02</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Heaps and heapsort</td>
+<td><a href="Algo-Lab/weeks/W03.html">W03</a></td>
+<td><a href="Algo-Lab/contests/C03.html">C03</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Priority queues, counting sort and radix sort</td>
+<td><a href="Algo-Lab/weeks/W04.html">W04</a></td>
+<td><a href="Algo-Lab/contests/C04.html">C04</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Greedy, and proving you may be greedy</td>
+<td><a href="Algo-Lab/weeks/W05.html">W05</a></td>
+<td><a href="Algo-Lab/contests/C05.html">C05</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Huffman coding</td>
+<td><a href="Algo-Lab/weeks/W06.html">W06</a></td>
+<td><a href="Algo-Lab/contests/C06.html">C06</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Dynamic programming: memoisation first</td>
+<td><a href="Algo-Lab/weeks/W07.html">W07</a></td>
+<td><a href="Algo-Lab/contests/C07.html">C07</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>DP on two sequences: LCS and matrix chain</td>
+<td><a href="Algo-Lab/weeks/W08.html">W08</a></td>
+<td><a href="Algo-Lab/contests/C08.html">C08</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right">1</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>Graphs 1: representation, BFS, DFS</td>
+<td><a href="Algo-Lab/weeks/W09.html">W09</a></td>
+<td><a href="Algo-Lab/contests/C09.html">C09</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>Graphs 2: topological sort, union-find, Kruskal</td>
+<td><a href="Algo-Lab/weeks/W10.html">W10</a></td>
+<td><a href="Algo-Lab/contests/C10.html">C10</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>Graphs 3: Prim, Dijkstra, Bellman-Ford</td>
+<td><a href="Algo-Lab/weeks/W11.html">W11</a></td>
+<td><a href="Algo-Lab/contests/C11.html">C11</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>Floyd-Warshall, and the orientation test</td>
+<td><a href="Algo-Lab/weeks/W12.html">W12</a></td>
+<td><a href="Algo-Lab/contests/C12.html">C12</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td>Graham scan</td>
+<td><a href="Algo-Lab/weeks/W13.html">W13</a></td>
+<td><a href="Algo-Lab/contests/C13.html">C13</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td>String matching: naive and Rabin-Karp</td>
+<td><a href="Algo-Lab/weeks/W14.html">W14</a></td>
+<td><a href="Algo-Lab/contests/C14.html">C14</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>Number theory and backtracking; final</td>
+<td><a href="Algo-Lab/weeks/W15.html">W15</a></td>
+<td><a href="Algo-Lab/contests/C15.html">C15</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">8</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td align="right"></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td align="right"><strong>150</strong></td>
+<td align="right"><strong>90</strong></td>
+<td align="right"><strong>120</strong></td>
+<td align="right"><strong>46</strong></td>
+<td align="right"><strong>29</strong></td>
+<td align="right"><strong>45</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><a id="cp2"></a></p>
+<h3>CSE-2430 · Competitive Programming 2 (semester 5, band 1400 → 1600)</h3>
+<p><a href="CP2/00_Course_Plan.html">Course plan</a> · <a href="CP2/Lab_Manual.html">Lab manual</a> · <a href="CP2/Task_List.html">Task list</a> · <a href="CP2/Weekly_Distribution.html">Weekly distribution</a> · <a href="CP2/Progress_Tracker.xlsx">Tracker (Excel)</a> · <a href="CP2/Mock_Interview_Guide.html">Mock interview guide</a> · <a href="CP2/Spring_2027_Bridge.html">Spring 2027 bridge</a></p>
+<p>The exam bank and the TA guide for this course are kept in the teacher's private copy.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">Wk</th>
+<th>Topic</th>
+<th>Sheet</th>
+<th>Contest</th>
+<th align="right">Core</th>
+<th align="right">Extra</th>
+<th align="right">Codeforces</th>
+<th align="right">LeetCode</th>
+<th align="right">Topic sets</th>
+<th align="right">Own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>Contest discipline: limits, complexity budget, fast input</td>
+<td><a href="CP2/weeks/W01.html">W01</a></td>
+<td><a href="CP2/contests/C01.html">C01</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Prefix sums and difference arrays</td>
+<td><a href="CP2/weeks/W02.html">W02</a></td>
+<td><a href="CP2/contests/C02.html">C02</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Two pointers and the sliding window</td>
+<td><a href="CP2/weeks/W03.html">W03</a></td>
+<td><a href="CP2/contests/C03.html">C03</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Monotonic stack and deque; stack and queue design</td>
+<td><a href="CP2/weeks/W04.html">W04</a></td>
+<td><a href="CP2/contests/C04.html">C04</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Binary search on the answer</td>
+<td><a href="CP2/weeks/W05.html">W05</a></td>
+<td><a href="CP2/contests/C05.html">C05</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Greedy with a proof; sorting by a derived key; intervals</td>
+<td><a href="CP2/weeks/W06.html">W06</a></td>
+<td><a href="CP2/contests/C06.html">C06</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Number theory for contests: modular inverse, nCr, using a sieve</td>
+<td><a href="CP2/weeks/W07.html">W07</a></td>
+<td><a href="CP2/contests/C07.html">C07</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>Mid contest and revision of weeks 1-7</td>
+<td><a href="CP2/weeks/W08.html">W08</a></td>
+<td><a href="CP2/contests/C08.html">C08</a></td>
+<td align="right">8</td>
+<td align="right">4</td>
+<td align="right">9</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>DFS and BFS on grids and on graphs that are never stored</td>
+<td><a href="CP2/weeks/W09.html">W09</a></td>
+<td><a href="CP2/contests/C09.html">C09</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>Union-find; offline queries read backwards</td>
+<td><a href="CP2/weeks/W10.html">W10</a></td>
+<td><a href="CP2/contests/C10.html">C10</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">11</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>Shortest paths: multi-source BFS, 0-1 BFS, Dijkstra</td>
+<td><a href="CP2/weeks/W11.html">W11</a></td>
+<td><a href="CP2/contests/C11.html">C11</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>DP 1: one-dimensional patterns, knapsack, LIS</td>
+<td><a href="CP2/weeks/W12.html">W12</a></td>
+<td><a href="CP2/contests/C12.html">C12</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td>DP 2: grids and strings; a first bitmask DP</td>
+<td><a href="CP2/weeks/W13.html">W13</a></td>
+<td><a href="CP2/contests/C13.html">C13</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td>Heaps and top-K, tries, bit tricks; interview craft</td>
+<td><a href="CP2/weeks/W14.html">W14</a></td>
+<td><a href="CP2/contests/C14.html">C14</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>Backtracking and enumeration; mock interviews; final contest</td>
+<td><a href="CP2/weeks/W15.html">W15</a></td>
+<td><a href="CP2/contests/C15.html">C15</a></td>
+<td align="right">10</td>
+<td align="right">6</td>
+<td align="right">10</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right"></td>
+</tr>
+<tr>
+<td align="right"></td>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td align="right"><strong>148</strong></td>
+<td align="right"><strong>88</strong></td>
+<td align="right"><strong>150</strong></td>
+<td align="right"><strong>58</strong></td>
+<td align="right"><strong>29</strong></td>
+<td align="right"><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>4 · Checks</h2>
+<ul>
+<li>Weekly sheets present: <strong>60 of 60</strong>. Contests present: <strong>60 of 60</strong>.</li>
+<li>Problems used more than once: <strong>none</strong>. Full report: <a href="_shared/CHECKS.html">_shared/CHECKS.md</a>.</li>
+<li>Only CP1's Codeforces problems carry a technique read from accepted code. In the other three courses they were chosen by rating, solve count and tags, and the sheets say "not checked".</li>
+</ul>
+<h2>5 · How this is built</h2>
+<ul>
+<li><a href="ABOUT.html">ABOUT.md</a>: what each file is and what to know before trusting it.</li>
+<li><a href="BRIEF.html">BRIEF.md</a> and each course's <code class="notranslate">FRAME.md</code>: the instructions the 40 build sessions followed.</li>
+<li><code class="notranslate">python3 _shared/build_outputs.py</code> rebuilds every task list, weekly distribution and tracker. <code class="notranslate">python3 _shared/build_dashboard.py</code> rebuilds this page.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

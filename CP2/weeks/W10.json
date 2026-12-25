@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 10,
+ "topic": "Union-find; offline queries read backwards",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1638C",
+   "title": "Inversion Graph",
+   "url": "https://codeforces.com/problemset/problem/1638/C",
+   "rating": "1300",
+   "trains": "tags: data structures, dsu, graphs, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1167C",
+   "title": "News Distribution",
+   "url": "https://codeforces.com/problemset/problem/1167/C",
+   "rating": "1400",
+   "trains": "tags: dfs and similar, dsu, graphs (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1559D1",
+   "title": "Mocha and Diana (Easy Version)",
+   "url": "https://codeforces.com/problemset/problem/1559/D1",
+   "rating": "1400",
+   "trains": "tags: brute force, constructive algorithms, dsu, graphs, greedy, trees (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 547",
+   "title": "Number of Provinces",
+   "url": "https://leetcode.com/problems/number-of-provinces/",
+   "rating": "Medium",
+   "trains": "Count the groups: start at n, take away 1 for each real union",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1319",
+   "title": "Number of Operations to Make Network Connected",
+   "url": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+   "rating": "Medium",
+   "trains": "Count the groups and the spare cables",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1677",
+   "title": "Network Breakdown",
+   "url": "https://cses.fi/problemset/task/1677",
+   "rating": "Medium",
+   "trains": "Edges are removed one by one. Read them backwards and count the groups",
+   "source": "CSES, Advanced Graph Problems"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "977E",
+   "title": "Cyclic Components",
+   "url": "https://codeforces.com/problemset/problem/977/E",
+   "rating": "1500",
+   "trains": "Look at each connected component. Accept it only if every vertex has degree exactly 2",
+   "source": "code-read band"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1702E",
+   "title": "Split Into Two Sets",
+   "url": "https://codeforces.com/problemset/problem/1702/E",
+   "rating": "1600",
+   "trains": "tags: dfs and similar, dsu, graphs (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "722C",
+   "title": "Destroying Array",
+   "url": "https://codeforces.com/problemset/problem/722/C",
+   "rating": "1600",
+   "trains": "Read the deletions backwards. They become insertions, and union-find joins the neighbours",
+   "source": "code-read band"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1631",
+   "title": "Path With Minimum Effort",
+   "url": "https://leetcode.com/problems/path-with-minimum-effort/",
+   "rating": "Medium",
+   "trains": "Add edges from smallest to largest until the start and the end are joined",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 778",
+   "title": "Swim in Rising Water",
+   "url": "https://leetcode.com/problems/swim-in-rising-water/",
+   "rating": "Hard",
+   "trains": "Open cells in order of height. Stop when the two corners are joined",
+   "source": "frame (Hard)"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "Codeforces",
+   "id": "EDU DSU-1D",
+   "title": "Codeforces EDU, ITMO Academy pilot course, Disjoint Sets Union, Step 1, \"Cutting a graph\"",
+   "url": "",
+   "rating": "Medium",
+   "trains": "Cuts and \"are these two connected?\" questions, mixed. Read them all, then go backwards",
+   "source": "Codeforces EDU"
+  }
+ ]
+}

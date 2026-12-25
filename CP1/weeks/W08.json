@@ -1,0 +1,104 @@
+{
+ "course": "CP1",
+ "week": 8,
+ "topic": "Mid contest. Debugging and stress testing",
+ "band": "900",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "96A",
+   "title": "Football",
+   "url": "https://codeforces.com/problemset/problem/96/A",
+   "rating": "900",
+   "trains": "tags: implementation, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1850D",
+   "title": "Balanced Round",
+   "url": "https://codeforces.com/problemset/problem/1850/D",
+   "rating": "900",
+   "trains": "tags: brute force, greedy, implementation, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1883B",
+   "title": "Chemistry",
+   "url": "https://codeforces.com/problemset/problem/1883/B",
+   "rating": "900",
+   "trains": "tags: strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1343A",
+   "title": "Candies",
+   "url": "https://codeforces.com/problemset/problem/1343/A",
+   "rating": "900",
+   "trains": "tags: brute force, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 5,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1875A",
+   "title": "Jellyfish and Undertale",
+   "url": "https://codeforces.com/problemset/problem/1875/A",
+   "rating": "900",
+   "trains": "tags: brute force, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1855B",
+   "title": "Longest Divisors Interval",
+   "url": "https://codeforces.com/problemset/problem/1855/B",
+   "rating": "900",
+   "trains": "tags: brute force, combinatorics, greedy, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1668B",
+   "title": "Social Distance",
+   "url": "https://codeforces.com/problemset/problem/1668/B",
+   "rating": "900",
+   "trains": "tags: greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1818B",
+   "title": "Indivisible",
+   "url": "https://codeforces.com/problemset/problem/1818/B",
+   "rating": "900",
+   "trains": "tags: constructive algorithms (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

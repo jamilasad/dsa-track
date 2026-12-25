@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 9,
+ "topic": "DFS and BFS on grids and on graphs that are never stored",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1900C",
+   "title": "Anji's Binary Tree",
+   "url": "https://codeforces.com/problemset/problem/1900/C",
+   "rating": "1300",
+   "trains": "tags: dfs and similar, dp, trees (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1143C",
+   "title": "Queen",
+   "url": "https://codeforces.com/problemset/problem/1143/C",
+   "rating": "1400",
+   "trains": "tags: dfs and similar, trees (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "977D",
+   "title": "Divide by three, multiply by two",
+   "url": "https://codeforces.com/problemset/problem/977/D",
+   "rating": "1400",
+   "trains": "tags: dfs and similar, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 130",
+   "title": "Surrounded Regions",
+   "url": "https://leetcode.com/problems/surrounded-regions/",
+   "rating": "Medium",
+   "trains": "Start the search from the border. What it cannot reach is surrounded",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1091",
+   "title": "Shortest Path in Binary Matrix",
+   "url": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+   "rating": "Medium",
+   "trains": "BFS shortest path on a grid with 8 directions",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1193",
+   "title": "Labyrinth",
+   "url": "https://cses.fi/problemset/task/1193",
+   "rating": "Medium",
+   "trains": "BFS on a grid, then print the path by walking back from the end",
+   "source": "CSES, Graph Algorithms"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "510B",
+   "title": "Fox And Two Dots",
+   "url": "https://codeforces.com/problemset/problem/510/B",
+   "rating": "1500",
+   "trains": "tags: dfs and similar (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2027C",
+   "title": "Add Zeros",
+   "url": "https://codeforces.com/problemset/problem/2027/C",
+   "rating": "1500",
+   "trains": "tags: brute force, data structures, dfs and similar, dp, graphs, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "377A",
+   "title": "Maze",
+   "url": "https://codeforces.com/problemset/problem/377/A",
+   "rating": "1600",
+   "trains": "tags: dfs and similar (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1905",
+   "title": "Count Sub Islands",
+   "url": "https://leetcode.com/problems/count-sub-islands/",
+   "rating": "Medium",
+   "trains": "DFS that returns true or false for a whole island",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 127",
+   "title": "Word Ladder",
+   "url": "https://leetcode.com/problems/word-ladder/",
+   "rating": "Hard",
+   "trains": "BFS where each word is a state and the edges are made when needed",
+   "source": "frame (Hard)"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1669",
+   "title": "Round Trip",
+   "url": "https://cses.fi/problemset/task/1669",
+   "rating": "Medium",
+   "trains": "Find a cycle in an undirected graph with DFS and parents, then print it",
+   "source": "CSES, Graph Algorithms"
+  }
+ ]
+}

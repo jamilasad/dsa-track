@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 05 — Sorting, then one scan · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W05.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W05</div>
+<div class="weeknav"><a href="W04.html">← Week 4</a><a href="../contests/C05.html">Thursday contest 5</a><a href="../Task_List.html">Task list</a><a href="W06.html">Week 6 →</a></div>
+<main>
+<h1>CSE-1230 · Week 05 — Sorting, then one scan</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can sort an array and then find the answer with one loop.<br>
+You can sort by two rules, for example "higher mark first, then smaller roll".<br>
+You can keep two values together in a <code class="notranslate">pair</code>, so nothing gets lost when you sort.<br>
+You can say why sorting is fast enough for n = 200000 and a double loop is not.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Last week's list: one common mistake, one question from the class</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: sort, then look at neighbours</td>
+</tr>
+<tr>
+<td>30–50</td>
+<td>Idea 2: <code class="notranslate">pair</code>, so the original position is kept</td>
+</tr>
+<tr>
+<td>50–75</td>
+<td>Idea 3: a custom comparator</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Say which problem to do first</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — Sort, then look at neighbours.</strong><br>
+Question for the class: given n numbers, what is the smallest difference between any two of them?</p>
+<p>Ask for the slow way first. It checks every pair. For n = 200000 that is about 20 billion pairs, which is far too slow.<br>
+Now sort. The two closest numbers must be next to each other. So one loop is enough.<br>
+Try it by hand with <code class="notranslate">8 1 15 6</code>. Sorted: <code class="notranslate">1 6 8 15</code>. The gaps are 5, 2, 7. The answer is 2.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    <span class="pl-c1">sort</span>(a.<span class="pl-c1">begin</span>(), a.<span class="pl-c1">end</span>());
+
+    <span class="pl-k">long</span> <span class="pl-k">long</span> best = a[<span class="pl-c1">1</span>] - a[<span class="pl-c1">0</span>];          <span class="pl-c"><span class="pl-c">//</span> the problem says n &gt;= 2</span>
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">2</span>; i &lt; n; i++) {
+        best = <span class="pl-c1">min</span>(best, a[i] - a[i - <span class="pl-c1">1</span>]);
+    }
+    cout &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p><code class="notranslate">sort</code> takes about n log n steps. For n = 200000 that is about 4 million steps.<br>
+Say this too: after sorting, <code class="notranslate">a[0]</code> is the smallest and <code class="notranslate">a[n-1]</code> is the largest. The k-th smallest is <code class="notranslate">a[k-1]</code>. The k-th largest is <code class="notranslate">a[n-k]</code>.</p>
+<p><strong>Idea 2 — Keep the position with <code class="notranslate">pair</code>.</strong><br>
+Question: print the positions of the numbers, from the smallest number to the largest.<br>
+If we sort only the numbers, the positions are lost. So we store (value, position) together.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;pair&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt;&gt; <span class="pl-en">v</span>(n);
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+    cin &gt;&gt; v[i].<span class="pl-smi">first</span>;
+    v[i].<span class="pl-smi">second</span> = i + <span class="pl-c1">1</span>;               <span class="pl-c"><span class="pl-c">//</span> position, counted from 1</span>
+}
+<span class="pl-en">sort</span>(v.begin(), v.end());
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) cout &lt;&lt; v[i].second &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;</pre></div>
+<p>A <code class="notranslate">pair</code> is sorted by <code class="notranslate">first</code>. If two <code class="notranslate">first</code> values are equal, the smaller <code class="notranslate">second</code> comes first.</p>
+<p><strong>Idea 3 — A custom comparator.</strong><br>
+Question: higher mark first. If the marks are equal, smaller roll first.<br>
+Here <code class="notranslate">first</code> is the roll and <code class="notranslate">second</code> is the mark. The normal order does not fit, so we write our own rule.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">better</span>(<span class="pl-k">const</span> pair&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt;&amp; x, <span class="pl-k">const</span> pair&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt;&amp; y) {
+    <span class="pl-k">if</span> (x.<span class="pl-smi">second</span> != y.<span class="pl-smi">second</span>) <span class="pl-k">return</span> x.<span class="pl-smi">second</span> &gt; y.<span class="pl-smi">second</span>;   <span class="pl-c"><span class="pl-c">//</span> higher mark first</span>
+    <span class="pl-k">return</span> x.<span class="pl-smi">first</span> &lt; y.<span class="pl-smi">first</span>;                               <span class="pl-c"><span class="pl-c">//</span> then smaller roll</span>
+}
+
+<span class="pl-en">sort</span>(v.begin(), v.end(), better);</pre></div>
+<p>The function answers one question: "must x come before y?"<br>
+If x and y are equal, the answer must be <code class="notranslate">false</code>. So use <code class="notranslate">&lt;</code> or <code class="notranslate">&gt;</code>. Never use <code class="notranslate">&lt;=</code> or <code class="notranslate">&gt;=</code>. With <code class="notranslate">&lt;=</code> the program may crash.</p>
+<h2>3 · Class task</h2>
+<p><strong>Ranking table.</strong> Read n (1 ≤ n ≤ 200000). Then read n lines, each with a roll and a mark. All rolls are different.<br>
+Print the students with the highest mark first. If two marks are equal, the smaller roll comes first.<br>
+On the last line, print how many students are in the largest group with the same mark.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6<br>101 70<br>102 85<br>103 70<br>104 90<br>105 85<br>106 70</td>
+<td>104 90<br>102 85<br>105 85<br>101 70<br>103 70<br>106 70<br>3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>the sample output is correct;</li>
+<li>the case n = 1 prints the student and then 1;</li>
+<li>the case where all marks are equal prints n on the last line;</li>
+<li>the largest group is found with one loop over the sorted list, not a double loop;</li>
+<li>the student can say what the comparator returns for two students with equal marks.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C05.md</code>.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/412/B" rel="nofollow">412B Network Configuration</a></td>
+<td>900</td>
+<td>Sort once, then read the k-th largest value directly</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/989/A" rel="nofollow">989A A Blend of Springtime</a></td>
+<td>900</td>
+<td>Check every group of three neighbouring characters</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/981/A" rel="nofollow">981A Antipalindrome</a></td>
+<td>900</td>
+<td>Try all substrings and keep the longest that is not a palindrome</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/879/A" rel="nofollow">879A Borya's Diagnosis</a></td>
+<td>900</td>
+<td>Keep a running day; move each doctor's day past it by adding the period</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/616/A" rel="nofollow">616A Comparing Two Long Integers</a></td>
+<td>900</td>
+<td>Remove leading zeros, compare lengths, then compare digit by digit</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/299/B" rel="nofollow">299B Ksusha the Squirrel</a></td>
+<td>900</td>
+<td>Count the longest run of obstacles; reset the counter at a gap</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/160/A" rel="nofollow">160A Twins</a></td>
+<td>900</td>
+<td>tags: greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/893/A" rel="nofollow">893A Chess For Three</a></td>
+<td>900</td>
+<td>Simulation: track the two players; the third is fixed because the numbers sum to 6</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/622/B" rel="nofollow">622B The Time</a></td>
+<td>900</td>
+<td>Clock arithmetic: carry with / 60, wrap the hours with % 24</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/834/A" rel="nofollow">834A The Useless Toy</a></td>
+<td>900</td>
+<td>Put the arrows on a cycle of 4 and turn n % 4 steps</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/916/A" rel="nofollow">916A Jamie and Alarm Snooze</a></td>
+<td>900</td>
+<td>Move the clock back step by step until a digit is 7</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/580/A" rel="nofollow">580A Kefa and First Steps</a></td>
+<td>900</td>
+<td>tags: brute force, dp, implementation (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ladder follows the rating, not only the topic. So only some of these problems need a sort. Decide for yourself which ones do.<br>
+Do problem 7 early if you want more sorting practice.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can sort a <code class="notranslate">vector</code> from small to large and from large to small.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the k-th smallest and the k-th largest value after sorting.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can use a <code class="notranslate">pair</code> to keep the original position of a value.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a comparator with two rules, and I never use <code class="notranslate">&lt;=</code> in it.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why "sort, then one loop" is fast enough for n = 200000.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Sorting only <code class="notranslate">n - 1</code> elements, for example <code class="notranslate">sort(a.begin(), a.end() - 1)</code>.</li>
+<li>With a plain array read from index 1, writing <code class="notranslate">sort(a, a + n)</code>. It must be <code class="notranslate">sort(a + 1, a + n + 1)</code>.</li>
+<li>Using <code class="notranslate">&lt;=</code> in a comparator. It may work on small tests and crash on large ones.</li>
+<li>Sorting the values when the problem asks for positions.</li>
+<li>Mixing up <code class="notranslate">a[k]</code> and <code class="notranslate">a[k-1]</code> for the k-th value.</li>
+<li>In a scan for groups, forgetting the last group when the loop ends.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Some students still write bubble sort. Let them see it fail on n = 200000, then move to <code class="notranslate">sort</code>.</li>
+<li>Ask "what do you know about neighbours now?" after every sort. This is the main idea of the week.</li>
+<li>Problem 5 has numbers too long for <code class="notranslate">long long</code>. They must be read as <code class="notranslate">string</code>.</li>
+<li>Only problems 1 and 7 are sorting problems by their notes or tags. The other problems keep the ladder moving and revise loops, strings and clocks.</li>
+<li>Problems 7 and 12 come from Codeforces tags only. Nobody has checked their technique. Read them before you help a student.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip the code for idea 2. Say only that a <code class="notranslate">pair</code> sorts by <code class="notranslate">first</code>, then by <code class="notranslate">second</code>.</li>
+<li>Do not skip idea 3. The class task needs it.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

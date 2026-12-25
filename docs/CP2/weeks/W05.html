@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 05 — Binary search on the answer · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W05.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W05</div>
+<div class="weeknav"><a href="W04.html">← Week 4</a><a href="../contests/C05.html">Thursday contest 5</a><a href="../Task_List.html">Task list</a><a href="W06.html">Week 6 →</a></div>
+<main>
+<h1>CSE-2430 · Week 05 — Binary search on the answer</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can look at "find the smallest" or "find the largest" and ask: "If I guess the answer, can I check the guess quickly?"<br>
+The student can say why the check goes from no to yes only once.<br>
+The student can write the search without an endless loop and without overflow.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>The question: guess and check</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: the smallest answer that works</td>
+</tr>
+<tr>
+<td>30–55</td>
+<td>Idea 2: the largest answer that works (Codeforces 1077D)</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Idea 3: the check is a greedy (the stalls problem)</td>
+</tr>
+<tr>
+<td>75–110</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Common mistakes and the home list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>0–10 · The question.</strong> Students know binary search on a sorted array. Ask: "What if there is no array?" Write a row of guesses on the board. Under each guess write no or yes:</p>
+<pre class="notranslate"><code class="notranslate">guess   1   2   3   4   5   6   7
+works?  no  no  no  yes yes yes yes
+</code></pre>
+<p>This row is sorted. So we can binary search it. We never build the row. We only call a check function. The method needs two things:</p>
+<ol>
+<li>The row changes only once. Say why, in one sentence, before you write code.</li>
+<li>The check is fast. The search calls it about 30 times for a range of 10^9, and about 60 times for 10^18.</li>
+</ol>
+<p><strong>10–30 · Idea 1: the smallest answer that works.</strong> Use this small problem. There are piles of pages. A student reads <code class="notranslate">s</code> pages an hour, from one pile only in each hour. All piles must be finished in <code class="notranslate">h</code> hours. Find the smallest <code class="notranslate">s</code>. We assume <code class="notranslate">h</code> is at least the number of piles.</p>
+<p>Why the row changes once: if speed <code class="notranslate">s</code> is enough, then speed <code class="notranslate">s + 1</code> is also enough.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">ok</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt; &amp;pile, <span class="pl-k">long</span> <span class="pl-k">long</span> h, <span class="pl-k">int</span> s) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> hours = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> p : pile) hours += (p + (<span class="pl-k">long</span> <span class="pl-k">long</span>)s - <span class="pl-c1">1</span>) / s;   <span class="pl-c"><span class="pl-c">//</span> round up</span>
+    <span class="pl-k">return</span> hours &lt;= h;
+}
+
+<span class="pl-k">int</span> lo = <span class="pl-c1">1</span>, hi = *<span class="pl-en">max_element</span>(pile.begin(), pile.end());   <span class="pl-c"><span class="pl-c">//</span> hi always works</span>
+<span class="pl-k">while</span> (lo &lt; hi) {
+    <span class="pl-k">int</span> mid = lo + (hi - lo) / <span class="pl-c1">2</span>;
+    <span class="pl-k">if</span> (<span class="pl-c1">ok</span>(pile, h, mid)) hi = mid;     <span class="pl-c"><span class="pl-c">//</span> mid works, keep it</span>
+    <span class="pl-k">else</span> lo = mid + <span class="pl-c1">1</span>;                  <span class="pl-c"><span class="pl-c">//</span> mid fails, drop it</span>
+}
+<span class="pl-c"><span class="pl-c">//</span> lo is the answer</span></pre></div>
+<p>Trace it by hand with piles <code class="notranslate">3 6 7 11</code> and <code class="notranslate">h = 8</code>. The answer is 4.</p>
+<p><strong>30–55 · Idea 2: the largest answer that works.</strong> Worked example: <a href="https://codeforces.com/problemset/problem/1077/D" rel="nofollow">1077D Cutting Out</a> (1600, code-read band file). We have <code class="notranslate">n</code> numbers. We want a list of <code class="notranslate">k</code> numbers that we can cut out as many times as possible.</p>
+<p>Guess <code class="notranslate">x</code>, the number of times. A value that appears <code class="notranslate">c</code> times can fill <code class="notranslate">c / x</code> places in the list. So <code class="notranslate">x</code> works when the sum of <code class="notranslate">c / x</code> over all values is at least <code class="notranslate">k</code>. A larger <code class="notranslate">x</code> gives a smaller sum. So the row goes from yes to no.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+    map&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt; cnt;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+        <span class="pl-k">int</span> v;
+        cin &gt;&gt; v;
+        cnt[v]++;
+    }
+
+    <span class="pl-k">int</span> lo = <span class="pl-c1">1</span>, hi = n;              <span class="pl-c"><span class="pl-c">//</span> x = 1 works, because k &lt;= n</span>
+    <span class="pl-k">while</span> (lo &lt; hi) {
+        <span class="pl-k">int</span> mid = lo + (hi - lo + <span class="pl-c1">1</span>) / <span class="pl-c1">2</span>;   <span class="pl-c"><span class="pl-c">//</span> round up</span>
+        <span class="pl-k">long</span> <span class="pl-k">long</span> pieces = <span class="pl-c1">0</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;p : cnt) pieces += p.<span class="pl-smi">second</span> / mid;
+        <span class="pl-k">if</span> (pieces &gt;= k) lo = mid;   <span class="pl-c"><span class="pl-c">//</span> mid works, try larger</span>
+        <span class="pl-k">else</span> hi = mid - <span class="pl-c1">1</span>;           <span class="pl-c"><span class="pl-c">//</span> mid fails</span>
+    }
+
+    <span class="pl-k">int</span> left = k;
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;p : cnt) {
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> c = p.<span class="pl-smi">second</span> / lo; c &gt; <span class="pl-c1">0</span> &amp;&amp; left &gt; <span class="pl-c1">0</span>; c--) {
+            cout &lt;&lt; p.<span class="pl-smi">first</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">'</span> <span class="pl-pds">'</span></span>;
+            left--;
+        }
+    }
+    cout &lt;&lt; <span class="pl-s"><span class="pl-pds">'</span><span class="pl-cce">\n</span><span class="pl-pds">'</span></span>;
+}</pre></div>
+<p>Ask: "Why do we round up here?" Let <code class="notranslate">lo = 3</code> and <code class="notranslate">hi = 4</code>. Rounding down gives <code class="notranslate">mid = 3</code>. If 3 works, <code class="notranslate">lo</code> stays 3. The loop never ends.</p>
+<p><strong>55–75 · Idea 3: the check is a greedy.</strong> There are <code class="notranslate">n</code> positions on a line and <code class="notranslate">k</code> cows. Put the cows at different positions so that the smallest gap is as large as possible.</p>
+<p>Guess the gap <code class="notranslate">d</code>. Put the first cow at the first position. Then put each next cow at the first position that is at least <code class="notranslate">d</code> away. If <code class="notranslate">k</code> cows fit, <code class="notranslate">d</code> works. If gap <code class="notranslate">d</code> works, a smaller gap also works.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">ok</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt; &amp;x, <span class="pl-k">int</span> k, <span class="pl-k">int</span> d) {   <span class="pl-c"><span class="pl-c">//</span> x is sorted</span>
+    <span class="pl-k">int</span> placed = <span class="pl-c1">1</span>, last = x[<span class="pl-c1">0</span>];
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> p : x) {
+        <span class="pl-k">if</span> (p - last &gt;= d) {
+            placed++;
+            last = p;
+        }
+    }
+    <span class="pl-k">return</span> placed &gt;= k;
+}</pre></div>
+<p>Test with positions <code class="notranslate">1 2 8 4 9</code> and <code class="notranslate">k = 3</code>. Sort first. The answer is 3. Let the students write the search. It is the "largest that works" form.</p>
+<h2>3 · Class task</h2>
+<p><strong>Task:</strong> <a href="https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/" rel="nofollow">LC 1283 · Find the Smallest Divisor Given a Threshold</a>. Pick a divisor. Divide every number by it and round up. The sum must not pass the threshold. Find the smallest divisor.</p>
+<p>Time: 35 minutes. Work alone. The first 5 minutes are for paper, with no typing.</p>
+<p><strong>Done means all four:</strong></p>
+<ol>
+<li>One sentence on paper: why the row changes only once.</li>
+<li><code class="notranslate">lo</code> and <code class="notranslate">hi</code> on paper, with a reason for each.</li>
+<li>A separate <code class="notranslate">ok</code> function in the code.</li>
+<li>Accepted on LeetCode, shown to the teacher or TA.</li>
+</ol>
+<p><strong>If a student finishes early:</strong> change the code to find the largest divisor for which the sum is still at least the threshold. Which lines change? (Use a threshold larger than the count of numbers and not larger than their total. Then an answer exists.)</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C05.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Core is slots 1–6. Extra is slots 7–12. The 4 contest problems complete the 16.<br>
+Where "Trains" says "not checked", we only know the Codeforces tags. The real solution may not use binary search.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1612/C" rel="nofollow">1612C · Chat Ban</a></td>
+<td>1300</td>
+<td>tags: binary search, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1201/C" rel="nofollow">1201C · Maximum Median</a></td>
+<td>1400</td>
+<td>tags: binary search, greedy, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1701/C" rel="nofollow">1701C · Schedule Management</a></td>
+<td>1400</td>
+<td>tags: binary search, greedy, implementation, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/" rel="nofollow">LC 1011 · Capacity To Ship Packages Within D Days</a></td>
+<td>Medium</td>
+<td>Smallest answer that works; the check fills one ship after another</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/" rel="nofollow">LC 33 · Search in Rotated Sorted Array</a></td>
+<td>Medium</td>
+<td>Binary search when only one half is sorted</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1620" rel="nofollow">CSES 1620 · Factory Machines</a></td>
+<td>CSES (no rating)</td>
+<td>Smallest time that works; stop the sum early to avoid overflow</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/165/B" rel="nofollow">165B · Burning Midnight Oil</a></td>
+<td>1500</td>
+<td>tags: binary search, implementation (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/371/C" rel="nofollow">371C · Hamburgers</a></td>
+<td>1600</td>
+<td>tags: binary search, brute force (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1843/E" rel="nofollow">1843E · Tracking Segments</a></td>
+<td>1600</td>
+<td>tags: binary search, brute force, data structures, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/" rel="nofollow">LC 1482 · Minimum Number of Days to Make m Bouquets</a></td>
+<td>Medium</td>
+<td>Smallest day that works; the check counts runs of neighbours</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/median-of-two-sorted-arrays/" rel="nofollow">LC 4 · Median of Two Sorted Arrays</a></td>
+<td>Hard</td>
+<td>Binary search on where to cut the shorter array</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1085" rel="nofollow">CSES 1085 · Array Division</a></td>
+<td>CSES (no rating)</td>
+<td>Make the largest part sum as small as possible</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hints</strong></p>
+<ul>
+<li><strong>LC 1011:</strong> The smallest possible capacity is the heaviest package. The largest useful capacity is the total weight. Keep the package order.</li>
+<li><strong>LC 33:</strong> Cut at <code class="notranslate">mid</code>. At least one half is sorted. Check if the target is inside the sorted half.</li>
+<li><strong>CSES 1620:</strong> In time <code class="notranslate">t</code>, a machine that needs <code class="notranslate">a</code> seconds makes <code class="notranslate">t / a</code> products. Stop adding as soon as the sum reaches the target.</li>
+<li><strong>LC 1482:</strong> First check that there are enough flowers. A run of <code class="notranslate">r</code> open flowers gives <code class="notranslate">r / k</code> bouquets.</li>
+<li><strong>LC 4:</strong> Cut the shorter array at <code class="notranslate">i</code>. Then the cut in the other array is fixed, because the left side must hold half of all the numbers. The cut is right when each left end is not larger than the right start of the other array.</li>
+<li><strong>CSES 1085:</strong> This is close to LC 1011. Use <code class="notranslate">long long</code>.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say in one sentence why the check changes only once.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can choose <code class="notranslate">lo</code> and <code class="notranslate">hi</code> and give a reason for both.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write "smallest that works" and "largest that works" without looking.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I know when to round <code class="notranslate">mid</code> up, and what happens if I forget.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can work out the total cost: the number of guesses times the cost of one check.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Starting to code before testing that the row changes once. Ask for the sentence first.</li>
+<li>An endless loop with <code class="notranslate">lo = mid</code> and <code class="notranslate">mid</code> rounded down.</li>
+<li><code class="notranslate">hi</code> is too small, so the real answer is outside the range.</li>
+<li><code class="notranslate">lo</code> starts at 0 and the check divides by it.</li>
+<li>Overflow in <code class="notranslate">lo + hi</code>, or in the sum inside the check. In CSES 1620 the sum can pass the limit of <code class="notranslate">long long</code> if it does not stop early.</li>
+<li>Mixing the two forms. Tell students to write "smallest" or "largest" as a comment above the loop.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>A student who is stuck usually has a wrong check, not a wrong search. Ask them to run the check by hand for two guesses.</li>
+<li>The binary search tag is often wrong. In the code-read bands, 816B and 1217A have the tag, but the accepted solutions we read do not search. Tell students this.</li>
+<li>The Codeforces rows in the home list are tags only. The TA should read the editorials before helping.</li>
+<li>1077D is solved in class, so it is not on the home list and does not count.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip the code of idea 3. Keep the picture of the greedy check, because LC 1011 needs it.</li>
+<li>Do not skip the rounding question in idea 2.</li>
+<li>For a weaker group, do only slots 1–6. LC 4 is only for students who finished the Core.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

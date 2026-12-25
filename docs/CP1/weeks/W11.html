@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 11 — Parity and invariants; modular arithmetic · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W11.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W11</div>
+<div class="weeknav"><a href="W10.html">← Week 10</a><a href="../contests/C11.html">Thursday contest 11</a><a href="../Task_List.html">Task list</a><a href="W12.html">Week 12 →</a></div>
+<main>
+<h1>CSE-1230 · Week 11 — Parity and invariants; modular arithmetic</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>look at a move and say what it never changes (the invariant);</li>
+<li>use odd and even to say "impossible" before writing a loop;</li>
+<li>use remainders safely in C++: big sums, negative numbers and wrap-around;</li>
+<li>write ceiling division with integers only.</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Questions from last week's list. One student explains one solve</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: parity and invariants</td>
+</tr>
+<tr>
+<td>35–65</td>
+<td>Idea 2: remainder rules in C++</td>
+</tr>
+<tr>
+<td>65–80</td>
+<td>Idea 3: cycles and ceiling division</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Home list and Thursday contest</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · Parity and invariants (25 min)</h3>
+<p><strong>Ask first.</strong> The numbers 1, 2, 3, 4, 5 are on the board. One move: erase two numbers <code class="notranslate">a</code> and <code class="notranslate">b</code>, and write <code class="notranslate">|a - b|</code>. After four moves one number is left. Can it be 0? Let students play for three minutes.</p>
+<p>The answer is no. Show why in three steps:</p>
+<ol>
+<li><code class="notranslate">a + b</code> and <code class="notranslate">|a - b|</code> are both odd or both even.</li>
+<li>So a move never changes whether the total is odd or even.</li>
+<li>The total starts at 15, which is odd. The last number must be odd. It cannot be 0.</li>
+</ol>
+<p>The thing that never changes is called an <strong>invariant</strong>. Two questions find it:</p>
+<ul>
+<li>What does one move do to the sum?</li>
+<li>What does one move do to the count of odd numbers?</li>
+</ul>
+<p>Facts to write on the board:</p>
+<ul>
+<li>odd + odd = even, odd + even = odd, even + even = even.</li>
+<li>A sum is odd exactly when the count of odd numbers is odd.</li>
+<li>A product is odd only when every factor is odd.</li>
+</ul>
+<p>An invariant can prove that something is <strong>impossible</strong>. It does not prove that something is possible. For that you must also show the moves.</p>
+<h3>Idea 2 · Remainder rules in C++ (30 min)</h3>
+<p><code class="notranslate">a % m</code> is what is left after taking out full groups of <code class="notranslate">m</code>. For <code class="notranslate">a &gt;= 0</code> it is between 0 and <code class="notranslate">m - 1</code>.</p>
+<p>You may take the remainder at every step of a sum or a product:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> m;
+    cin &gt;&gt; n &gt;&gt; m;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>, prod = <span class="pl-c1">1</span> % m;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> a;
+        cin &gt;&gt; a;                 <span class="pl-c"><span class="pl-c">//</span> here a &gt;= 0</span>
+        sum = (sum + a) % m;
+        prod = prod * (a % m) % m; <span class="pl-c"><span class="pl-c">//</span> safe while m is at most about 3e9</span>
+    }
+    cout &lt;&lt; sum &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; prod &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>This works for <code class="notranslate">+</code>, <code class="notranslate">-</code> and <code class="notranslate">*</code>. <strong>It does not work for <code class="notranslate">/</code>.</strong> Show it: <code class="notranslate">(6 / 2) % 4</code> is 3, but <code class="notranslate">(6 % 4) / 2</code> is 1.</p>
+<p><strong>Negative numbers.</strong> In C++, <code class="notranslate">-7 % 5</code> is <code class="notranslate">-2</code>, not 3. Fix it like this:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> r = ((a % m) + m) % m;   <span class="pl-c"><span class="pl-c">//</span> always 0 .. m-1</span></pre></div>
+<p><strong>Testing for odd.</strong> Write <code class="notranslate">a % 2 != 0</code>. The test <code class="notranslate">a % 2 == 1</code> fails for <code class="notranslate">-3</code>, because <code class="notranslate">-3 % 2</code> is <code class="notranslate">-1</code>.</p>
+<p><strong>Two distances to a multiple of m.</strong> From <code class="notranslate">n</code>, going down to a multiple costs <code class="notranslate">n % m</code>. Going up costs <code class="notranslate">(m - n % m) % m</code>. The outer <code class="notranslate">% m</code> matters when <code class="notranslate">n</code> is already a multiple.</p>
+<h3>Idea 3 · Cycles and ceiling division (15 min)</h3>
+<p><strong>Cycles.</strong> Last digits of 3, 9, 27, 81, 243 are 3, 9, 7, 1, 3. The pattern repeats every 4 steps. So for a very large <code class="notranslate">n</code>, only <code class="notranslate">n % 4</code> matters. When steps repeat, find the length of the cycle and reduce <code class="notranslate">n</code>.</p>
+<p>A position on a circle works the same way. With positions 0 to <code class="notranslate">n - 1</code>, moving <code class="notranslate">k</code> steps forward gives <code class="notranslate">(p + k) % n</code>. With positions 1 to <code class="notranslate">n</code>, use <code class="notranslate">(p - 1 + k) % n + 1</code>.</p>
+<p><strong>Ceiling division.</strong> How many boxes of size <code class="notranslate">d</code> hold <code class="notranslate">a</code> things? For <code class="notranslate">a &gt;= 0</code> and <code class="notranslate">d &gt; 0</code>:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> boxes = (a + d - <span class="pl-c1">1</span>) / d;</pre></div>
+<p>Do not use <code class="notranslate">ceil</code> with <code class="notranslate">double</code>. It goes wrong for large numbers.</p>
+<h2>3 · Class task</h2>
+<p><strong>Last number and next multiple.</strong> You get <code class="notranslate">n</code> and <code class="notranslate">m</code>, then <code class="notranslate">n</code> integers.</p>
+<p>Print two things on one line:</p>
+<ol>
+<li>The move is "erase <code class="notranslate">a</code> and <code class="notranslate">b</code>, write <code class="notranslate">|a - b|</code>". Moves are made until one number is left. Print <code class="notranslate">ODD</code> or <code class="notranslate">EVEN</code> for that last number. If <code class="notranslate">n</code> is 1, no move is made, so use the number itself.</li>
+<li>The smallest integer <code class="notranslate">x &gt;= 0</code> such that (sum of the numbers + <code class="notranslate">x</code>) is divisible by <code class="notranslate">m</code>.</li>
+</ol>
+<p>Limits: <code class="notranslate">1 &lt;= n &lt;= 100000</code>, <code class="notranslate">1 &lt;= m &lt;= 1000000000</code>, each number is from <code class="notranslate">-1000000000</code> to <code class="notranslate">1000000000</code>.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">5 4</code> then <code class="notranslate">1 2 3 4 5</code></td>
+<td><code class="notranslate">ODD 1</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">3 5</code> then <code class="notranslate">-7 2 1</code></td>
+<td><code class="notranslate">EVEN 4</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">2 6</code> then <code class="notranslate">5 7</code></td>
+<td><code class="notranslate">EVEN 0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>all three samples are right;</li>
+<li>the sum is <code class="notranslate">long long</code>;</li>
+<li>the student can say in one sentence why the order of the moves does not matter;</li>
+<li>the student can say what goes wrong in sample 2 without the negative fix.</li>
+</ul>
+<p>Teacher's solution:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> m;
+    cin &gt;&gt; n &gt;&gt; m;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> a;
+        cin &gt;&gt; a;
+        sum += a;
+    }
+    <span class="pl-k">if</span> (sum % <span class="pl-c1">2</span> != <span class="pl-c1">0</span>) cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>ODD <span class="pl-pds">"</span></span>;
+    <span class="pl-k">else</span> cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>EVEN <span class="pl-pds">"</span></span>;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> r = ((sum % m) + m) % m;
+    cout &lt;&lt; (m - r) % m &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<h2>4 · Thursday contest</h2>
+<p>See <a href="../contests/C11.html">contests/C11.md</a>.</p>
+<h2>5 · Home task list</h2>
+<p>Core first: 6 problems. Extra: 6 problems. The two <code class="notranslate">topic</code> rows are this week's number theory.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1195/A" rel="nofollow">1195A Drinks Choosing</a></td>
+<td>1000</td>
+<td>Pair equal choices first. The odd leftovers then share</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://codeforces.com/problemset/problem/990/A" rel="nofollow">990A Commentary Boxes</a></td>
+<td>1000</td>
+<td>Use n mod m to compare building up with taking away</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1100/A" rel="nofollow">1100A Roman and Browser</a></td>
+<td>1000</td>
+<td>Try every remainder class modulo k and keep the best</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1153/A" rel="nofollow">1153A Serval and Bus</a></td>
+<td>1000</td>
+<td>First arrival at or after t, by ceiling division</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/816/A" rel="nofollow">816A Karen and Morning</a></td>
+<td>1000</td>
+<td>Step a clock minute by minute, with wrap-around by remainder</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://codeforces.com/problemset/problem/13/A" rel="nofollow">13A Numbers</a></td>
+<td>1000</td>
+<td>Digits of a number in many bases by % and /, then reduce by gcd</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/90/A" rel="nofollow">90A Cableway</a></td>
+<td>1000</td>
+<td>Ceiling division for each group, then the latest arrival</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/299/A" rel="nofollow">299A Ksusha and Array</a></td>
+<td>1000</td>
+<td>The array gcd, and a check that it is present</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/831/A" rel="nofollow">831A Unimodal Array</a></td>
+<td>1000</td>
+<td>Track a phase that can only move forward</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/887/A" rel="nofollow">887A Div. 64</a></td>
+<td>1000</td>
+<td>Divisibility by 64 read from the binary digits</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1023/B" rel="nofollow">1023B Pair of Toys</a></td>
+<td>1000</td>
+<td>Count values in the overlap of two ranges, with long long</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1084/A" rel="nofollow">1084A The Fair Nut and Elevator</a></td>
+<td>1000</td>
+<td>Fix one floor, sum the cost, try every floor</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what a move never changes, and use it to prove "impossible".</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can take a remainder at each step of a sum or a product, and I know it fails for division.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can turn a negative remainder into one from 0 to <code class="notranslate">m - 1</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write ceiling division without <code class="notranslate">double</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a cycle and replace a large <code class="notranslate">n</code> with <code class="notranslate">n % length</code>.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li><code class="notranslate">a % 2 == 1</code> used on negative numbers.</li>
+<li><code class="notranslate">m - n % m</code> without the outer <code class="notranslate">% m</code>. It gives <code class="notranslate">m</code> when the answer is 0.</li>
+<li>Taking the remainder too late, after the product has already overflowed.</li>
+<li>Using an invariant to say "possible". It only proves "impossible".</li>
+<li>Using <code class="notranslate">ceil(a / d)</code>. The integer division has already dropped the fraction.</li>
+</ul>
+<p><strong>Help for single problems</strong></p>
+<ul>
+<li>990A: ask for the two costs, one for going down and one for going up. The products need <code class="notranslate">long long</code>.</li>
+<li>1100A: ask "which positions share the same remainder?" Then try each remainder.</li>
+<li>1195A: ask "how many people are left over after equal choices are paired?"</li>
+<li>13A: work out one base by hand first. The gcd comes from week 7.</li>
+<li>1153A: work out one bus on paper before the loop.</li>
+<li>831A: name the three phases. Ask which phase may follow which.</li>
+</ul>
+<p><strong>About the list.</strong> Only 1195A trains parity directly. The pool for this week has few parity problems. Two more parity problems, 1237A and 1447B, are in the week 12 Extra list. The class task carries the parity practice this week.</p>
+<p><strong>If time is short:</strong> cut the circle positions in Idea 3. Do not cut the negative remainder or the class task.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 6,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "903C",
+   "title": "Boxes Packing",
+   "url": "https://codeforces.com/problemset/problem/903/C",
+   "rating": "1200",
+   "trains": "tags: greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2005B2",
+   "title": "The Strict Teacher (Hard Version)",
+   "url": "https://codeforces.com/problemset/problem/2005/B2",
+   "rating": "1200",
+   "trains": "tags: binary search, greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "2065D",
+   "title": "Skibidus and Sigma",
+   "url": "https://codeforces.com/problemset/problem/2065/D",
+   "rating": "1200",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 1,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1873E",
+   "title": "Building an Aquarium",
+   "url": "https://codeforces.com/problemset/problem/1873/E",
+   "rating": "1100",
+   "trains": "tags: binary search, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1891B",
+   "title": "Deja Vu",
+   "url": "https://codeforces.com/problemset/problem/1891/B",
+   "rating": "1100",
+   "trains": "tags: brute force, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1334B",
+   "title": "Middle Class",
+   "url": "https://codeforces.com/problemset/problem/1334/B",
+   "rating": "1100",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

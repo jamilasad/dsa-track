@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 — Workbook cut · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/Workbook_Cut.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> / Workbook Cut</div>
+
+<main>
+<h1>CSE-2322 — Workbook cut</h1>
+<p>Which rows of the older workbook stay as <code class="notranslate">own</code> tasks, week by week, and why the rest go.</p>
+<p>Workbook: <code class="notranslate">03 Problem Sets/CSE-2322_Problem_Set_14Week.xlsx</code>, sheet <code class="notranslate">Weekly Plan</code>. Row numbers below are the <code class="notranslate">#</code> column of that sheet.</p>
+<p>Status: this is the lead session's recommendation. The weekly sessions wrote their sheets at the same time and could not read this file first. <strong>Where a weekly sheet (<code class="notranslate">weeks/Wnn.json</code>) and this file disagree, the two must be reconciled by Jamil or the coordinator.</strong> I did not check the weekly sheets against this list.</p>
+<h2>1 · What the workbook holds</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Kind of row</th>
+<th>Rows</th>
+<th>What happens in this build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LeetCode (tier T0 and T2)</td>
+<td>76</td>
+<td>Replaced by <code class="notranslate">_shared/pools/DS-Lab/leetcode_pool.csv</code>. Not judged here.</td>
+</tr>
+<tr>
+<td>Hand-marked lab task (tier T1)</td>
+<td>14</td>
+<td><strong>All 14 kept.</strong> Most are split into smaller tasks.</td>
+</tr>
+<tr>
+<td>Assiut sheets, the HackerRank contests, Codeforces EDU (T0, one T2)</td>
+<td>99</td>
+<td><strong>21 kept, 78 go.</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>189</strong></td>
+<td><strong>35 non-LeetCode rows kept</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The new week has 4 <code class="notranslate">own</code> slots (3 Core, 1 Extra). 14 teaching weeks × 4 = 56 slots. The kept rows fill 53 of them, because the large T1 tasks are split. 3 slots need a new hand-written task. Week 7 is revision and takes no new task.</p>
+<h2>2 · The rule used</h2>
+<ol>
+<li><strong>Keep every T1 task.</strong> They are the only tasks where the student builds the structure by hand. This is the centre of the lab.</li>
+<li><strong>Split a T1 task that holds several jobs.</strong> One job, one slot. A student can then finish a slot in one sitting.</li>
+<li><strong>Keep a T0 row only if it trains the week's own topic</strong> and nothing in the new list does the same job. Examples: array insertion and deletion, row-major order, float comparison.</li>
+<li><strong>Drop warm-up rows.</strong> Input and output, simple loops and the 800-level Codeforces classics now belong to CP1.</li>
+<li><strong>Drop a row when its place is taken</strong> by the Codeforces ladder, the Thursday contest or a LeetCode Easy.</li>
+</ol>
+<h2>3 · Kept rows, by week</h2>
+<p>"Split" means one workbook row becomes more than one slot. The Core/Extra column is a proposal.</p>
+<h3>Week 1 — Complexity, timing, what a loop costs</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>27</td>
+<td>T1: one pass over n integers (largest, smallest, average, count of even). Count loop runs. Time it at n = 10^3, 10^4, 10^5</td>
+<td>The only task that measures cost</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>21</td>
+<td>Assiut Sheet B-F · Multiplication table</td>
+<td>Tagged complexity in the workbook</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>22</td>
+<td>Assiut Sheet B-R · Sequence of Numbers and Sum</td>
+<td>Loop practice with a count</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>23</td>
+<td>Assiut Sheet B-U · Some Sums</td>
+<td>Same, a little longer</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 2 — How numbers are stored</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>43</td>
+<td>T1, part 1: print the bit pattern of an int, a char, a float, a double; show a negative int</td>
+<td>The topic of the week</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>43</td>
+<td>T1, part 2: write <code class="notranslate">equal(double a, double b)</code> with an epsilon; show one case where <code class="notranslate">==</code> is wrong</td>
+<td>The topic of the week</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>36</td>
+<td>Assiut Sheet A-Z · Hard Compare</td>
+<td>Float and precision</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>39</td>
+<td>HackerRank SL 26 · Binary Conversion</td>
+<td>Number to binary by hand</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also kept as a spare: row 33, Assiut Sheet A-U · Float or int.</p>
+<h3>Week 3 — One-dimensional arrays</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>59</td>
+<td>T1, part 1: insert at position K and delete by index; print how many elements moved</td>
+<td>Syllabus operation</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>59</td>
+<td>T1, part 2: bubble sort; print the array after every pass</td>
+<td>Syllabus operation</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>55</td>
+<td>HackerRank SL 112 · Array Insertion</td>
+<td>Judge check for slot 1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>56</td>
+<td>HackerRank SL 113 · Deletion by index in Array</td>
+<td>Judge check for slot 1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also kept as a spare: row 53, SL 94 · Searching (linear search).</p>
+<h3>Week 4 — Two-dimensional arrays, row-major order, strings</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>75</td>
+<td>T1: <code class="notranslate">isPalindrome(int row[], int m)</code> on a row, then try it on a column; then transpose and matrix addition</td>
+<td>Shows why a row and a column are not the same in memory</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>72</td>
+<td>HackerRank SL 145 · Row Major Order</td>
+<td>Syllabus topic. Not on Codeforces or LeetCode</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>64</td>
+<td>HackerRank SL 152 · Transpose Matrix</td>
+<td>Basic 2-D traversal</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>74</td>
+<td>Assiut Sheet D-I · Palindrome</td>
+<td>The string part of the week</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 5 — Linked list 1</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>84</td>
+<td>T1, part 1: create a linked list of n nodes and display it</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>84</td>
+<td>T1, part 2: search the list; <code class="notranslate">insertFirst</code>, <code class="notranslate">insertLast</code></td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>84</td>
+<td>T1, part 3: <code class="notranslate">insertAt</code>, <code class="notranslate">deleteFirst</code>, <code class="notranslate">deleteAt</code></td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>77</td>
+<td>Assiut Sheet D-F · Way Too Long Words</td>
+<td>One string task, kept from the String Bank weeks</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 6 — Linked list 2</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>95</td>
+<td>T1, part 1: reverse a singly linked list in place</td>
+<td>Build by hand. Asked in past exams</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>95</td>
+<td>T1, part 2: build a two-way list of n nodes and display it both ways</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>95</td>
+<td>T1, part 3: insert and delete at both ends of the two-way list</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>91</td>
+<td>Assiut Sheet D-M · Subsequence String</td>
+<td>Two pointers on a string</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also kept as a spare: row 92, Assiut Sheet D-P · Count Words.</p>
+<h3>Week 7 — Mid lab exam</h3>
+<p>No new own task. The revision list re-uses tasks from weeks 3–6.</p>
+<h3>Week 8 — Stack</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>107</td>
+<td>T1, part 1: <code class="notranslate">push</code> and <code class="notranslate">pop</code> on an array stack, with overflow and underflow checks</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>107</td>
+<td>T1, part 2: the same stack on a linked list</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>107</td>
+<td>T1, part 3: evaluate a postfix expression</td>
+<td>Syllabus application</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>107</td>
+<td>T1, part 4: infix to postfix; print the stack at every step</td>
+<td>Syllabus application, harder</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 9 — Recursion and the call stack</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>132</td>
+<td>T1: <code class="notranslate">int digits(int n)</code> by recursion, no loop; trace <code class="notranslate">digits(2026)</code> as stack frames</td>
+<td>Trace first</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>133</td>
+<td>T1, part 1: factorial and Fibonacci, recursive and iterative; trace on paper first</td>
+<td>Syllabus</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>114</td>
+<td>Assiut Sheet G-E · Base Conversion</td>
+<td>Recursion that prints on the way back</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>133</td>
+<td>T1, part 2: Tower of Hanoi for n disks</td>
+<td>Syllabus, harder</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also kept as a spare: row 129, Assiut Sheet G-R · Palindrome Array. The rest of Sheet G goes (see section 4).</p>
+<h3>Week 10 — Queue, circular queue, deque, priority queue</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>142</td>
+<td>T1, part 1: circular queue, insert and delete, correct when empty and when full</td>
+<td>Asked in every past final</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>142</td>
+<td>T1, part 2: priority queue on an array</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>142</td>
+<td>T1, part 3: deque with insert and delete at both ends</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>142</td>
+<td>T1, part 4: priority queue on a linked list</td>
+<td>Build by hand</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 11 — Sorting</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>154</td>
+<td>T1, part 1: insertion sort and selection sort, each with a comparison counter</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>154</td>
+<td>T1, part 2: counting sort, stable, checked on (key, index) pairs</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>151</td>
+<td>Assiut group SL 143 · Frequency Array</td>
+<td>The idea under counting sort</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>154</td>
+<td>T1, part 3: radix sort built on the counting sort; a table of times at n = 10^3, 10^4, 10^5</td>
+<td>Build by hand</td>
+</tr>
+</tbody>
+</table></div>
+<p>Also kept as a spare: row 150, SL 128 · Sorting.</p>
+<h3>Week 12 — Searching</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>166</td>
+<td>T1, part 1: <code class="notranslate">lower_bound</code> and <code class="notranslate">upper_bound</code> by hand, tested on arrays with duplicates</td>
+<td>What this lab hands on</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>164</td>
+<td>Codeforces EDU · Binary Search, Step 1</td>
+<td>Judge check for slot 1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>166</td>
+<td>T1, part 2: one problem by binary search on the answer; write the yes/no test as a comment first</td>
+<td>What this lab hands on</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>167</td>
+<td>Codeforces EDU · Binary Search, Step 2</td>
+<td>Search on the answer, more practice</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 13 — Trees and binary search trees</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>177</td>
+<td>T1, part 1: build a BST of n keys; print preorder, inorder, postorder</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>177</td>
+<td>T1, part 2: search the BST; delete a leaf and a node with one child</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>—</td>
+<td><strong>New task needed:</strong> height of the tree and count of nodes, by recursion</td>
+<td>Links week 9 to trees</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>177</td>
+<td>T1, part 3: delete a node with two children</td>
+<td>Build by hand, the hard case</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 14 — Heaps, heapsort, priority queue</h3>
+<p>The workbook has no heap week. Row 177's second half is the heap task. It moves here.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>177</td>
+<td>T1, part 4: build a max-heap of n keys in an array and display it</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>177</td>
+<td>T1, part 5: delete the maximum from the heap</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>177</td>
+<td>T1, part 6: heapsort</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>—</td>
+<td><strong>New task needed:</strong> a priority queue class on the heap; compare it with the week 10 array version</td>
+<td>Closes the loop with week 10</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Week 15 — Hashing</h3>
+<p>Row 186 sits in week 14 of the workbook. It moves here.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Tier</th>
+<th>Row</th>
+<th>Task</th>
+<th>Why it stays</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>186</td>
+<td>T1, part 1: hash table, division method, linear probing</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>186</td>
+<td>T1, part 2: the same with separate chaining</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>186</td>
+<td>T1, part 3: quadratic probing; compare collision counts on the same keys</td>
+<td>Build by hand</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Extra</td>
+<td>—</td>
+<td><strong>New task needed:</strong> trie with insert and search, if the class reached it; otherwise count distinct words with the student's own hash table</td>
+<td>The trie is "if time allows"</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4 · Rows that go, and why</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Group</th>
+<th>Rows (<code class="notranslate">#</code>)</th>
+<th>Count</th>
+<th>Why they go</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>String Bank, Assiut Sheet D</td>
+<td>1–15</td>
+<td>15</td>
+<td>A self-paced list outside the weekly 16. Basic strings are CP1 work now. <strong>Decision for Jamil</strong>, see section 5</td>
+</tr>
+<tr>
+<td>Week 1 warm-ups, Assiut Sheets A, B, H</td>
+<td>16–20, 24–26</td>
+<td>8</td>
+<td>Input, output and first loops. CP1 covers them. Rows 24–26 are 800-level Codeforces classics</td>
+</tr>
+<tr>
+<td>Week 2, Assiut Sheets A, B, D, E</td>
+<td>31, 32, 34, 35, 37, 38, 40, 41, 42</td>
+<td>9</td>
+<td>Character tests, primes and <code class="notranslate">getline</code>. CP1 material. Row 33 is a spare</td>
+</tr>
+<tr>
+<td>Week 3, HackerRank and Assiut array drills</td>
+<td>46–51, 54, 57</td>
+<td>8</td>
+<td>One-loop array drills. The 1000 ladder and LeetCode Easy now do this. Row 53 is a spare</td>
+</tr>
+<tr>
+<td>Week 4, HackerRank matrix drills</td>
+<td>61–63, 65–67, 69–71, 73</td>
+<td>10</td>
+<td>Ten drills of one skill. Three matrix tasks are enough</td>
+</tr>
+<tr>
+<td>Weeks 5–6, Assiut Sheet D strings</td>
+<td>76, 78, 88–90</td>
+<td>5</td>
+<td>They do not train linked lists. Row 92 is a spare</td>
+</tr>
+<tr>
+<td>Week 9, Assiut Sheet G recursion</td>
+<td>111–113, 115–120, 122–128, 130, 131</td>
+<td>18</td>
+<td>Twenty drills. Three of them plus the T1 tasks are enough. The rest stay as optional practice for a weak student. Row 129 is a spare</td>
+</tr>
+<tr>
+<td>Week 10, Assiut Sheet H</td>
+<td>140, 141</td>
+<td>2</td>
+<td>Array problems, not queue problems</td>
+</tr>
+<tr>
+<td>Week 11, HackerRank sorts</td>
+<td>147–149</td>
+<td>3</td>
+<td>"Sort an array" checks. The T1 task with a counter does more. Row 150 is a spare</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>78</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Count check, run against the workbook: 35 kept + 78 gone = 113 non-LeetCode rows. 113 + 76 LeetCode rows = 189. No row is in both lists and none is missing.</p>
+<h2>5 · What Jamil must decide</h2>
+<ol>
+<li><strong>The String Bank (rows 1–15).</strong> In the older workbook it was required by the end of week 6. This cut drops it. Keep it as unmarked optional practice, or move it to CP1?</li>
+<li><strong>Spares.</strong> Rows 33, 53, 92, 129 and 150 are kept as spares. They count among the 35. Use them or drop them.</li>
+<li><strong>Three new tasks</strong> must be written: weeks 13, 14 and 15, one each. The weekly sessions may have written their own.</li>
+<li><strong>The HackerRank rows</strong> (SL numbers) are in Jamil's own HackerRank contests. The tracker cannot read HackerRank. These rows need hand-marking, or a copy on VJudge.</li>
+<li><strong>Assiut sheet rows</strong> sit in a Codeforces group. A student must join the group to submit. Confirm the group is still open.</li>
+<li><strong>Reconcile with the weekly sheets.</strong> The weekly sessions chose their <code class="notranslate">own</code> tasks without this file.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

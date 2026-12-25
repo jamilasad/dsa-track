@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 3,
+ "topic": "Two pointers and the sliding window",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1676F",
+   "title": "Longest Strike",
+   "url": "https://codeforces.com/problemset/problem/1676/F",
+   "rating": "1300",
+   "trains": "Count each value, keep the values that appear at least k times, then find the longest run of consecutive values",
+   "source": "code-read band"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1374D",
+   "title": "Zero Remainder Array",
+   "url": "https://codeforces.com/problemset/problem/1374/D",
+   "rating": "1400",
+   "trains": "tags: math, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1955D",
+   "title": "Inaccurate Subsequence Search",
+   "url": "https://codeforces.com/problemset/problem/1955/D",
+   "rating": "1400",
+   "trains": "tags: data structures, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 3",
+   "title": "Longest Substring Without Repeating Characters",
+   "url": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+   "rating": "Medium",
+   "trains": "Variable window: no character may repeat inside it",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 15",
+   "title": "3Sum",
+   "url": "https://leetcode.com/problems/3sum/",
+   "rating": "Medium",
+   "trains": "Sort, fix one number, then move two pointers toward each other; skip equal values",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1660",
+   "title": "Subarray Sums I (CSES, Sorting and Searching)",
+   "url": "https://cses.fi/problemset/task/1660",
+   "rating": "own",
+   "trains": "Variable window on positive numbers: count the subarrays with an exact sum",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1462E1",
+   "title": "Close Tuples (easy version)",
+   "url": "https://codeforces.com/problemset/problem/1462/E1",
+   "rating": "1500",
+   "trains": "tags: binary search, combinatorics, math, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1352E",
+   "title": "Special Elements",
+   "url": "https://codeforces.com/problemset/problem/1352/E",
+   "rating": "1500",
+   "trains": "tags: brute force, implementation, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "165C",
+   "title": "Another Problem on Strings",
+   "url": "https://codeforces.com/problemset/problem/165/C",
+   "rating": "1600",
+   "trains": "Prefix count of ones, plus a count of how often each prefix value was seen",
+   "source": "code-read band"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 76",
+   "title": "Minimum Window Substring",
+   "url": "https://leetcode.com/problems/minimum-window-substring/",
+   "rating": "Hard",
+   "trains": "Variable window with letter counts and a \"how many are still missing\" counter",
+   "source": "frame (Hard list)"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 239",
+   "title": "Sliding Window Maximum",
+   "url": "https://leetcode.com/problems/sliding-window-maximum/",
+   "rating": "Hard",
+   "trains": "Fixed window that must know its maximum; solve with a multiset now, with a deque in week 4",
+   "source": "frame (Hard list)"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 2428",
+   "title": "Subarray Distinct Values (CSES, Sorting and Searching)",
+   "url": "https://cses.fi/problemset/task/2428",
+   "rating": "own",
+   "trains": "Variable window with a map of counts: at most k distinct values",
+   "source": "CSES problem set"
+  }
+ ]
+}

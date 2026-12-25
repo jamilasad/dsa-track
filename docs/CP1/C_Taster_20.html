@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · C Taster — 20 very easy problems · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/C_Taster_20.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP1/00_Course_Plan.html">CP1</a> / C Taster 20</div>
+
+<main>
+<h1>CSE-1230 · C Taster — 20 very easy problems</h1>
+<p>For the last four weeks of the C course (CSE-1121/1122). Five problems a week. All are Codeforces rating 800.</p>
+<p>Status: a proposal. The C course teacher must agree to give this list.</p>
+<h2>1 · Why this list</h2>
+<ul>
+<li>A student meets an online judge before Competitive Programming 1 starts.</li>
+<li>A student arrives in CP1 with a Codeforces handle and about 20 solves.</li>
+<li>Every problem here can be solved in C. No C++ library is needed.</li>
+<li>Week 1 of CP1 can then start with the six habits, not with how to register.</li>
+</ul>
+<h2>2 · How to use it</h2>
+<ol>
+<li>In taster week 1 each student makes one Codeforces handle and gives it to the teacher. The handle is never changed.</li>
+<li>Give five problems a week, in the order below. The order is easiest first inside each week.</li>
+<li>A problem is done when the judge says "Accepted".</li>
+<li>Whether the taster carries marks in the C course is for the C course teacher to decide. This file sets no marks.</li>
+</ol>
+<h2>3 · Where the list comes from</h2>
+<ul>
+<li>All 20 are from <code class="notranslate">_shared/pools/CP1/W00_C_taster.csv</code>. That pool is used by no other week, so no problem here appears again in CP1.</li>
+<li>All 20 have <code class="notranslate">source = code-read bank</code>: Jamil's team read accepted solutions. The "Core idea" column is the pool's <code class="notranslate">teach_as</code> text, word for word.</li>
+<li>"Solved by" is the number of people who solved the problem on Codeforces, from the pool file.</li>
+<li>The "Core idea" is for the teacher. Do not print it for students. It gives the solution away.</li>
+<li>The grouping into four weeks and the "C skill" column are the writer's own. The statements were not re-read. Read each problem once before giving it.</li>
+</ul>
+<h2>4 · Taster week 1 — arithmetic, <code class="notranslate">if</code>, one formula</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Solved by</th>
+<th>C skill it trains</th>
+<th>Core idea (teacher only)</th>
+<th>Club ladder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="https://codeforces.com/problemset/problem/546/A" rel="nofollow">546A · Soldier and Bananas</a></td>
+<td>800</td>
+<td>243,096</td>
+<td><code class="notranslate">long long</code> for sums; <code class="notranslate">max</code> in place of <code class="notranslate">if</code></td>
+<td>Cost is k times triangular number w(w+1)/2; clamp deficit at zero</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://codeforces.com/problemset/problem/1328/A" rel="nofollow">1328A · Divisibility Problem</a></td>
+<td>800</td>
+<td>135,912</td>
+<td>remainder with <code class="notranslate">%</code></td>
+<td>Steps to the next multiple equal b minus a mod b</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://codeforces.com/problemset/problem/996/A" rel="nofollow">996A · Hit the Lottery</a></td>
+<td>800</td>
+<td>122,377</td>
+<td>division and remainder</td>
+<td>Take as many of the largest bill as possible, then the next</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://codeforces.com/problemset/problem/977/A" rel="nofollow">977A · Wrong Subtraction</a></td>
+<td>800</td>
+<td>224,811</td>
+<td>a loop with two cases</td>
+<td>Simulate k steps: drop a trailing zero or decrement the last digit</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://codeforces.com/problemset/problem/200/B" rel="nofollow">200B · Drinks</a></td>
+<td>800</td>
+<td>152,905</td>
+<td>accumulate while reading</td>
+<td>Accumulate the sum while reading, then divide for the average</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>5 · Taster week 2 — loops</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Solved by</th>
+<th>C skill it trains</th>
+<th>Core idea (teacher only)</th>
+<th>Club ladder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td><a href="https://codeforces.com/problemset/problem/116/A" rel="nofollow">116A · Tram</a></td>
+<td>800</td>
+<td>181,468</td>
+<td>running max; accumulate while reading</td>
+<td>Track a running total and its maximum in one pass</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://codeforces.com/problemset/problem/148/A" rel="nofollow">148A · Insomnia cure</a></td>
+<td>800</td>
+<td>115,022</td>
+<td>loop over values; <code class="notranslate">%</code></td>
+<td>Loop over 1..d and count values divisible by any number</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://codeforces.com/problemset/problem/732/A" rel="nofollow">732A · Buy a Shovel</a></td>
+<td>800</td>
+<td>91,147</td>
+<td>early exit</td>
+<td>Find the smallest multiple of k ending in zero or r</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://codeforces.com/problemset/problem/271/A" rel="nofollow">271A · Beautiful Year</a></td>
+<td>800</td>
+<td>183,372</td>
+<td>early exit; digits with <code class="notranslate">/</code> and <code class="notranslate">%</code></td>
+<td>Increment until all four digits differ, checked by seen-digit array</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://codeforces.com/problemset/problem/1702/A" rel="nofollow">1702A · Round Down the Price</a></td>
+<td>800</td>
+<td>38,566</td>
+<td><code class="notranslate">long long</code>; powers of ten</td>
+<td>Subtract the largest power of ten not exceeding the number</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Taster week 3 — strings as arrays of characters</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Solved by</th>
+<th>C skill it trains</th>
+<th>Core idea (teacher only)</th>
+<th>Club ladder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>11</td>
+<td><a href="https://codeforces.com/problemset/problem/71/A" rel="nofollow">71A · Way Too Long Words</a></td>
+<td>800</td>
+<td>520,730</td>
+<td>casework on length</td>
+<td>Abbreviate words longer than ten as first char, inner length, last char</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://codeforces.com/problemset/problem/734/A" rel="nofollow">734A · Anton and Danik</a></td>
+<td>800</td>
+<td>201,573</td>
+<td>count while scanning</td>
+<td>Count each letter in the string and compare the two counts</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://codeforces.com/problemset/problem/110/A" rel="nofollow">110A · Nearly Lucky Number</a></td>
+<td>800</td>
+<td>205,852</td>
+<td>read a number as a string</td>
+<td>Read the number as a string and count qualifying digits</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://codeforces.com/problemset/problem/61/A" rel="nofollow">61A · Ultra-Fast Mathematician</a></td>
+<td>800</td>
+<td>139,864</td>
+<td>compare two strings position by position</td>
+<td>XOR corresponding digits: print 1 exactly where the strings differ</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="https://codeforces.com/problemset/problem/236/A" rel="nofollow">236A · Boy or Girl</a></td>
+<td>800</td>
+<td>290,427</td>
+<td>a seen array of 26; parity</td>
+<td>Count distinct letters with a seen array and test parity</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7 · Taster week 4 — arrays and nested loops</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Solved by</th>
+<th>C skill it trains</th>
+<th>Core idea (teacher only)</th>
+<th>Club ladder</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td><a href="https://codeforces.com/problemset/problem/268/A" rel="nofollow">268A · Games</a></td>
+<td>800</td>
+<td>106,608</td>
+<td>fix one variable, loop the other</td>
+<td>Count ordered pairs where one team's home colour meets another's away</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="https://codeforces.com/problemset/problem/144/A" rel="nofollow">144A · Arrival of the General</a></td>
+<td>800</td>
+<td>125,029</td>
+<td>running max and min; index care</td>
+<td>Count swaps moving first max forward and last min back</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="https://codeforces.com/problemset/problem/469/A" rel="nofollow">469A · I Wanna Be the Guy</a></td>
+<td>800</td>
+<td>124,522</td>
+<td>a seen array</td>
+<td>Union two lists into one seen array and count distinct levels</td>
+<td></td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="https://codeforces.com/problemset/problem/266/B" rel="nofollow">266B · Queue at the School</a></td>
+<td>800</td>
+<td>170,812</td>
+<td>simulate round by round</td>
+<td>Simulate t rounds of BG swaps, skipping the index just swapped</td>
+<td></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="https://codeforces.com/problemset/problem/510/A" rel="nofollow">510A · Fox And Snake</a></td>
+<td>800</td>
+<td>109,230</td>
+<td>row number with <code class="notranslate">%</code></td>
+<td>Row index modulo four selects which of three row patterns prints</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>8 · What a student should be able to say after the 20</h2>
+<ul>
+<li>I have a Codeforces handle and I gave it to my teacher.</li>
+<li>I can read the input format and the output format of a problem.</li>
+<li>I know what "Wrong answer", "Time limit exceeded" and "Runtime error" mean.</li>
+<li>I can test my program on the samples before I submit.</li>
+<li>I know that a sum can be too large for <code class="notranslate">int</code>.</li>
+</ul>
+<h2>9 · Spare problems</h2>
+<p>The pool has 30 problems. These 10 were not chosen. Most need an idea from CP1 (sorting, parity, two pointers) or are less well known. Use one as a replacement if a chosen problem is not suitable.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Problem</th>
+<th>Rating</th>
+<th>Solved by</th>
+<th>Core idea (teacher only)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/520/A" rel="nofollow">520A · Pangram</a></td>
+<td>800</td>
+<td>131,510</td>
+<td>A pangram is exactly 26 distinct letters after lowercasing</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/381/A" rel="nofollow">381A · Sereja and Dima</a></td>
+<td>800</td>
+<td>93,458</td>
+<td>Two pointers from both ends, alternating who takes the larger end</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/80/A" rel="nofollow">80A · Panoramix's Prediction</a></td>
+<td>800</td>
+<td>68,026</td>
+<td>Store a small prime table and test the two are adjacent</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/1676/B" rel="nofollow">1676B · Equal Candies</a></td>
+<td>800</td>
+<td>62,207</td>
+<td>Total removals equal the sum minus n times the minimum</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/1788/A" rel="nofollow">1788A · One and Two</a></td>
+<td>800</td>
+<td>57,234</td>
+<td>A running count of twos locates the balanced split point</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/1669/B" rel="nofollow">1669B · Triple</a></td>
+<td>800</td>
+<td>57,183</td>
+<td>Index a count array by value to find one appearing thrice</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/731/A" rel="nofollow">731A · Night at the Museum</a></td>
+<td>800</td>
+<td>54,131</td>
+<td>Distance on a letter wheel is min(d, 26-d) from the previous letter</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/1783/A" rel="nofollow">1783A · Make it Beautiful</a></td>
+<td>800</td>
+<td>52,733</td>
+<td>Sort, then put the maximum first so no prefix is uniform</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/1669/C" rel="nofollow">1669C · Odd/Even Increments</a></td>
+<td>800</td>
+<td>42,339</td>
+<td>Even positions must all share parity, and odd positions likewise</td>
+</tr>
+<tr>
+<td><a href="https://codeforces.com/problemset/problem/1676/C" rel="nofollow">1676C · Most Similar Words</a></td>
+<td>800</td>
+<td>35,427</td>
+<td>Try all pairs and sum per-character absolute differences</td>
+</tr>
+</tbody>
+</table></div>
+<h2>10 · For Jamil to decide</h2>
+<ol>
+<li>Does the C course teacher agree to give the list, and in which four weeks?</li>
+<li>Does the taster carry marks in the C course, or is it only recorded?</li>
+<li>Taster weeks 3 and 4 need strings and arrays. Check that the C course has taught them by then. If not, swap the week order.</li>
+<li>266B (Queue at the School) and 144A (Arrival of the General) are the hardest two here. Replace them from section 9 if the class is weak.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 08 — Stack: the ADT, bracket matching, postfix · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W08.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W08</div>
+<div class="weeknav"><a href="W07.html">← Week 7</a><a href="../contests/C08.html">Thursday contest 8</a><a href="../Task_List.html">Task list</a><a href="W09.html">Week 9 →</a></div>
+<main>
+<h1>CSE-2322 · Week 08 — Stack: the ADT, bracket matching, postfix</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can build a stack on an array and on a linked list.<br>
+They can use a stack to check brackets and to evaluate a postfix expression.<br>
+They can change infix to postfix and show the stack at every step.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Return to the mid lab. Show the two most common mistakes.</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: the stack and its five operations. Type the class below.</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>Idea 2: bracket matching, by hand on the board.</td>
+</tr>
+<tr>
+<td>50–70</td>
+<td>Idea 3: postfix. Evaluate one expression, then convert one.</td>
+</tr>
+<tr>
+<td>70–110</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Show <code class="notranslate">std::stack</code>. Read the home list together.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 · A stack on an array.</strong> The last value in is the first value out. <code class="notranslate">top</code> is the index of the last value. An empty stack has <code class="notranslate">top = -1</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">class</span> <span class="pl-en">Stack</span> {
+    <span class="pl-k">int</span> a[<span class="pl-c1">100</span>];
+    <span class="pl-k">int</span> top;
+<span class="pl-k">public:</span>
+    <span class="pl-en">Stack</span>() { top = -<span class="pl-c1">1</span>; }
+    <span class="pl-k">bool</span> <span class="pl-en">isEmpty</span>() { <span class="pl-k">return</span> top == -<span class="pl-c1">1</span>; }
+    <span class="pl-k">bool</span> <span class="pl-en">isFull</span>() { <span class="pl-k">return</span> top == <span class="pl-c1">99</span>; }
+    <span class="pl-k">void</span> <span class="pl-en">push</span>(<span class="pl-k">int</span> x) {
+        <span class="pl-k">if</span> (<span class="pl-c1">isFull</span>()) { cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>Overflow<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>; <span class="pl-k">return</span>; }
+        top++;
+        a[top] = x;
+    }
+    <span class="pl-k">int</span> <span class="pl-en">pop</span>() {
+        <span class="pl-k">if</span> (<span class="pl-c1">isEmpty</span>()) { cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>Underflow<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>; <span class="pl-k">return</span> -<span class="pl-c1">1</span>; }
+        <span class="pl-k">int</span> x = a[top];
+        top--;
+        <span class="pl-k">return</span> x;
+    }
+    <span class="pl-k">int</span> <span class="pl-en">peek</span>() {
+        <span class="pl-k">if</span> (<span class="pl-c1">isEmpty</span>()) { cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>Empty<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>; <span class="pl-k">return</span> -<span class="pl-c1">1</span>; }
+        <span class="pl-k">return</span> a[top];
+    }
+};</pre></div>
+<p>Ask: what does each operation cost? All five are O(1). There is no loop.</p>
+<p>The value -1 can also be real data. So the caller must check <code class="notranslate">isEmpty()</code> before <code class="notranslate">pop()</code> or <code class="notranslate">peek()</code>.</p>
+<p><strong>Idea 2 · Brackets.</strong> Read the string from left to right.</p>
+<ol>
+<li>An opening bracket: push it.</li>
+<li>A closing bracket: the stack must not be empty. Pop one. It must be the same kind.</li>
+<li>At the end the stack must be empty.</li>
+</ol>
+<p>Do <code class="notranslate">{[()]}</code> and <code class="notranslate">([)]</code> on the board. Ask why counting is not enough for <code class="notranslate">([)]</code>. Each kind has equal counts, but the order is wrong.</p>
+<p><strong>Idea 3 · Postfix.</strong> The operator comes after its two values. No brackets are needed.</p>
+<p><em>Evaluate.</em> A number: push it. An operator: pop <code class="notranslate">b</code> first, then pop <code class="notranslate">a</code>. Push <code class="notranslate">a op b</code>. Do <code class="notranslate">6 2 3 + -</code> on the board. The answer is 6 − 5 = 1.</p>
+<p><em>Convert infix to postfix.</em></p>
+<ol>
+<li>A letter goes straight to the output.</li>
+<li><code class="notranslate">(</code> is pushed.</li>
+<li><code class="notranslate">)</code> pops to the output until <code class="notranslate">(</code> is found. The <code class="notranslate">(</code> is thrown away.</li>
+<li>An operator first pops every operator on top with <strong>higher or equal</strong> precedence. It stops at <code class="notranslate">(</code>. Then it is pushed.</li>
+<li>At the end, pop everything to the output.</li>
+</ol>
+<p><code class="notranslate">*</code> and <code class="notranslate">/</code> are higher than <code class="notranslate">+</code> and <code class="notranslate">-</code>. Do <code class="notranslate">A+B*C</code> on the board. The answer is <code class="notranslate">ABC*+</code>.</p>
+<p><strong>Last · The library stack.</strong> <code class="notranslate">stack&lt;int&gt; st;</code> gives <code class="notranslate">st.push(x)</code>, <code class="notranslate">st.pop()</code>, <code class="notranslate">st.top()</code>, <code class="notranslate">st.empty()</code> and <code class="notranslate">st.size()</code>. In the library, <code class="notranslate">pop()</code> returns nothing. Read <code class="notranslate">top()</code> first. Students may use it on LeetCode and Codeforces. They may not use it in the class task or in the own tasks.</p>
+<h2>3 · Class task</h2>
+<p><strong>Build the stack, then check brackets with it.</strong> 40 minutes. Marked on the spot.</p>
+<ol>
+<li>Write the <code class="notranslate">Stack</code> class with <code class="notranslate">push</code>, <code class="notranslate">pop</code>, <code class="notranslate">peek</code>, <code class="notranslate">isEmpty</code> and <code class="notranslate">isFull</code>. Close the example code first.</li>
+<li>In <code class="notranslate">main</code>, push 10, 20, 30. Pop once. Print the top. It must print 20.</li>
+<li>Pop until the stack is empty. Pop once more. It must print <code class="notranslate">Underflow</code> and must not crash.</li>
+<li>Write <code class="notranslate">bool balanced(string s)</code> with your own stack. It handles <code class="notranslate">()</code>, <code class="notranslate">[]</code> and <code class="notranslate">{}</code>. It ignores other characters.</li>
+</ol>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">{[()]}</code></td>
+<td>Balanced</td>
+</tr>
+<tr>
+<td><code class="notranslate">a*(b+c)</code></td>
+<td>Balanced</td>
+</tr>
+<tr>
+<td><code class="notranslate">([)]</code></td>
+<td>Not balanced</td>
+</tr>
+<tr>
+<td><code class="notranslate">((</code></td>
+<td>Not balanced</td>
+</tr>
+<tr>
+<td><code class="notranslate">))</code></td>
+<td>Not balanced</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong> all five rows are right, the extra pop does not crash, and the student can say why <code class="notranslate">))</code> needs the <code class="notranslate">isEmpty()</code> check.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C08.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1857/B" rel="nofollow">1857B · Maximum Rounding</a></td>
+<td>1100</td>
+<td>tags: greedy, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1547/C" rel="nofollow">1547C · Pair Programming</a></td>
+<td>1100</td>
+<td>tags: greedy, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/valid-parentheses/" rel="nofollow">LC 20 · Valid Parentheses</a></td>
+<td>Easy</td>
+<td>Match brackets with a stack</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/baseball-game/" rel="nofollow">LC 682 · Baseball Game</a></td>
+<td>Easy</td>
+<td>Push, pop and read the top two values</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W08-T1 · Stack on a linked list</td>
+<td>own</td>
+<td>The same stack operations on nodes; push and pop at the head</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W08-T2 · Evaluate a postfix expression</td>
+<td>own</td>
+<td>Pop two operands in the right order; print the stack at every step</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W08-T3 · Infix to postfix</td>
+<td>own</td>
+<td>Operator precedence; print the stack at every step</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1342/B" rel="nofollow">1342B · Binary Period</a></td>
+<td>1100</td>
+<td>tags: constructive algorithms, strings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1820/B" rel="nofollow">1820B · JoJo's Incredible Adventures</a></td>
+<td>1100</td>
+<td>tags: math, strings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/365/A" rel="nofollow">365A · Good Number</a></td>
+<td>1100</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/next-greater-element-i/" rel="nofollow">LC 496 · Next Greater Element I</a></td>
+<td>Easy</td>
+<td>Next greater element with a stack of waiting values</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/" rel="nofollow">LC 150 · Evaluate Reverse Polish Notation</a></td>
+<td>Medium</td>
+<td>Postfix evaluation, checked by a judge</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W08-T4 · Undo and redo with two stacks</td>
+<td>own</td>
+<td>Move an action between two stacks; clear redo after new typing</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces rows are the rating ladder. They are not stack practice. "Not checked" means only the Codeforces tags are known.</p>
+<h3>The own tasks</h3>
+<p>Use your own stack in all four. Do not use <code class="notranslate">std::stack</code>.</p>
+<p><strong>DS-W08-T1 · Stack on a linked list.</strong> Write the same stack with nodes in place of an array. Push at the head. Pop from the head. Delete the old node on pop. Write <code class="notranslate">push</code>, <code class="notranslate">pop</code>, <code class="notranslate">peek</code> and <code class="notranslate">isEmpty</code>. Test it with step 2 and step 3 of the class task. In one comment, say why the head is better than the tail for this.</p>
+<p><strong>DS-W08-T2 · Evaluate a postfix expression.</strong> The tokens are separated by spaces. Numbers are integers and may have more than one digit. Operators are <code class="notranslate">+ - * /</code>. Division is integer division. The expression is valid. After each token, print the token and the stack from bottom to top.</p>
+<p>Input: <code class="notranslate">6 2 3 + - 3 8 2 / + *</code></p>
+<pre lang="text" class="notranslate"><code class="notranslate">6 | 6
+2 | 6 2
+3 | 6 2 3
++ | 6 5
+- | 1
+3 | 1 3
+8 | 1 3 8
+2 | 1 3 8 2
+/ | 1 3 4
++ | 1 7
+* | 7
+Value 7
+</code></pre>
+<p><strong>DS-W08-T3 · Infix to postfix.</strong> The input is one line with no spaces. Values are single letters. Operators are <code class="notranslate">+ - * /</code>. Round brackets are allowed. The expression is valid. After each character, print the character, the output so far, and the stack from bottom to top.</p>
+<p>Input: <code class="notranslate">A*(B+C)/D-E</code></p>
+<pre lang="text" class="notranslate"><code class="notranslate">A | A |
+* | A | *
+( | A | * (
+B | AB | * (
++ | AB | * ( +
+C | ABC | * ( +
+) | ABC+ | *
+/ | ABC+* | /
+D | ABC+*D | /
+- | ABC+*D/ | -
+E | ABC+*D/E | -
+Postfix ABC+*D/E-
+</code></pre>
+<p>Do this one by hand in your notebook first. Then compare it with your program.</p>
+<p><strong>DS-W08-T4 · Undo and redo with two stacks.</strong> Read commands until the input ends. <code class="notranslate">TYPE c</code> adds one letter. <code class="notranslate">UNDO</code> removes the last letter. <code class="notranslate">REDO</code> puts back the last removed letter. Print the text after each command. If there is nothing to undo or redo, print <code class="notranslate">Nothing to do</code>. A new <code class="notranslate">TYPE</code> must clear the redo stack.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Command</th>
+<th>Printed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">TYPE a</code></td>
+<td><code class="notranslate">a</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">TYPE b</code></td>
+<td><code class="notranslate">ab</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">UNDO</code></td>
+<td><code class="notranslate">a</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">REDO</code></td>
+<td><code class="notranslate">ab</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">UNDO</code></td>
+<td><code class="notranslate">a</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">TYPE c</code></td>
+<td><code class="notranslate">ac</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">REDO</code></td>
+<td><code class="notranslate">Nothing to do</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a stack on an array without looking at notes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a stack on a linked list and say why push is at the head.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can check a string with three kinds of brackets.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can evaluate a postfix expression by hand and in code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can change infix to postfix and show the stack at every step.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Popping an empty stack. The input <code class="notranslate">))</code> finds this at once.</li>
+<li>Forgetting the last check in the bracket task. The input <code class="notranslate">((</code> finds this.</li>
+<li>Taking the two postfix values in the wrong order. The first pop is the <strong>right</strong> value. Test with <code class="notranslate">6 2 -</code>. The answer is 4, not -4.</li>
+<li>Popping only operators of higher precedence. Equal precedence must also be popped. Test with <code class="notranslate">A-B-C</code>. The answer is <code class="notranslate">AB-C-</code>.</li>
+<li>Reading <code class="notranslate">s.pop()</code> as a value from the library stack. It returns nothing.</li>
+<li>In T1, moving the head without deleting the old node.</li>
+</ul>
+<p><strong>Hints for the LeetCode problems</strong></p>
+<ul>
+<li>LC 20: this is the class task on a judge. Ask what is left in the stack at the end.</li>
+<li>LC 682: <code class="notranslate">+</code> needs the top two values, and both must stay. Pop one, read the next, then push the first one back.</li>
+<li>LC 496: keep the values that are still waiting for a greater one. A new value answers every smaller value on top.</li>
+<li>LC 150: this is T2 without the printing. Change <code class="notranslate">/</code> with care: the first pop is the divisor.</li>
+</ul>
+<p><strong>Watch the theory class.</strong> Brackets and infix to postfix are taught in the same week in CSE-2321. Put this lab late in the week if you can. If the lab comes first, spend five more minutes on Idea 3 and take them from the class task.</p>
+<p><strong>If time is short:</strong> show the postfix evaluation and leave the conversion to the theory class. Do not cut the class task.</p>
+<p><strong>The Codeforces rows:</strong> all five come from the pool with tags only. Read each problem before you give a hint.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

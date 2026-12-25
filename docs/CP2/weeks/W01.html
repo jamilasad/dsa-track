@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 01 — Contest discipline · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W01.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W01</div>
+<div class="weeknav"><a href="../contests/C01.html">Thursday contest 1</a><a href="../Task_List.html">Task list</a><a href="W02.html">Week 2 →</a></div>
+<main>
+<h1>CSE-2430 · Week 01 — Contest discipline</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can read the limits of a problem and say which complexity will pass. You can do this before you write code. You can read large input fast, and you know when to use <code class="notranslate">long long</code>. You also know which old topics you must revise.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>How the course runs: 16 problems a week, Core 10, Extra 6, contest every Thursday.</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td><strong>Idea 1: the complexity budget.</strong> Read the limits first. Use the table below.</td>
+</tr>
+<tr>
+<td>30–45</td>
+<td><strong>Idea 2: one problem, three speeds.</strong> Count pairs with sum k.</td>
+</tr>
+<tr>
+<td>45–55</td>
+<td><strong>Idea 3: fast input and overflow.</strong></td>
+</tr>
+<tr>
+<td>55–65</td>
+<td>The five steps for every contest problem.</td>
+</tr>
+<tr>
+<td>65–105</td>
+<td>Class task: the re-entry test.</td>
+</tr>
+<tr>
+<td>105–120</td>
+<td>Go through the test. Each student writes down one topic to revise.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · The complexity budget</h3>
+<p>A judge does about 10^8 simple steps in one second. This is a rough guide, not a promise.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Largest n</th>
+<th>Usually passes in 1–2 seconds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10–11</td>
+<td>O(n!)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>O(2^n · n)</td>
+</tr>
+<tr>
+<td>400</td>
+<td>O(n^3)</td>
+</tr>
+<tr>
+<td>5000</td>
+<td>O(n^2)</td>
+</tr>
+<tr>
+<td>2 · 10^5</td>
+<td>O(n log n)</td>
+</tr>
+<tr>
+<td>10^7</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td>10^12</td>
+<td>O(√n)</td>
+</tr>
+<tr>
+<td>10^18</td>
+<td>O(log n) or a formula</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two more checks:</p>
+<ul>
+<li><strong>Many test cases.</strong> Look for the line "the sum of n over all test cases". If it is there, use that sum as n. If it is not there, multiply by the number of tests.</li>
+<li><strong>Memory.</strong> An <code class="notranslate">int</code> is 4 bytes. An array of 10^6 <code class="notranslate">int</code> is about 4 MB. A 10^5 × 10^5 table does not fit.</li>
+</ul>
+<h3>Idea 2 · One problem, three speeds</h3>
+<p>Count the pairs i &lt; j with a[i] + a[j] = k.</p>
+<ol>
+<li>Two loops: O(n^2). Fine for n = 5000. Too slow for n = 2 · 10^5.</li>
+<li>Sort, then binary search for k − a[i]: O(n log n). Ask the class how to handle equal values.</li>
+<li>One pass with a map of the values already seen: O(n log n), and shorter.</li>
+</ol>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">countPairs</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">long</span> <span class="pl-k">long</span> k) {
+    map&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>, <span class="pl-k">long</span> <span class="pl-k">long</span>&gt; seen;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> pairs = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) {
+        <span class="pl-k">auto</span> it = seen.<span class="pl-c1">find</span>(k - x);
+        <span class="pl-k">if</span> (it != seen.<span class="pl-c1">end</span>()) pairs += it-&gt;<span class="pl-smi">second</span>;
+        seen[x]++;
+    }
+    <span class="pl-k">return</span> pairs;
+}</pre></div>
+<p>Trace a = 1 3 2 2, k = 4. The answer is 2: the pair (1, 3) and the pair (2, 2).</p>
+<h3>Idea 3 · Fast input and overflow</h3>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-c1">ios::sync_with_stdio</span>(<span class="pl-c1">false</span>);
+    cin.<span class="pl-c1">tie</span>(<span class="pl-c1">nullptr</span>);
+
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span>&amp; x : a) cin &gt;&gt; x;
+
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) sum += x;
+    cout &lt;&lt; sum &lt;&lt; <span class="pl-s"><span class="pl-pds">'</span><span class="pl-cce">\n</span><span class="pl-pds">'</span></span>;
+}</pre></div>
+<ul>
+<li>Use <code class="notranslate">'\n'</code>, not <code class="notranslate">endl</code>. <code class="notranslate">endl</code> empties the output buffer every time, and this is slow.</li>
+<li>After these two lines, do not mix <code class="notranslate">cin</code> with <code class="notranslate">scanf</code>, or <code class="notranslate">cout</code> with <code class="notranslate">printf</code>.</li>
+<li>An <code class="notranslate">int</code> holds up to about 2.1 · 10^9. The sum of 2 · 10^5 values of 10^9 is 2 · 10^14. Use <code class="notranslate">long long</code>.</li>
+<li><code class="notranslate">long long p = a * b;</code> is still wrong when a and b are <code class="notranslate">int</code>. Write <code class="notranslate">1LL * a * b</code>.</li>
+</ul>
+<h3>The five steps for every contest problem</h3>
+<ol>
+<li>Read the statement and the limits. Write down the largest n.</li>
+<li>Work the sample by hand.</li>
+<li>Say the idea and its complexity in one sentence.</li>
+<li>Write the code. Test the samples, then the smallest case, then an extreme case.</li>
+<li>Submit. If the verdict is wrong, read your code before you submit again.</li>
+</ol>
+<p>If you have no idea after 20 minutes, read the next problem.</p>
+<h2>3 · Class task</h2>
+<p><strong>The re-entry test.</strong> 40 minutes, alone, no notes and no internet. Write the complexity as a comment on the first line of each program.</p>
+<p><strong>A · Far twins.</strong> Given n (1 ≤ n ≤ 2 · 10^5) and n integers (−10^9 to 10^9). Print the largest j − i with a[i] = a[j]. Print 0 if no value repeats.</p>
+<p>Input <code class="notranslate">6</code> then <code class="notranslate">4 7 4 7 9 4</code>. Output <code class="notranslate">5</code>.</p>
+<p><strong>B · Closest pair of values.</strong> Given n (2 ≤ n ≤ 2 · 10^5) and n integers (−10^9 to 10^9). Print the smallest difference between two elements at different positions.</p>
+<p>Input <code class="notranslate">4</code> then <code class="notranslate">10 -3 4 9</code>. Output <code class="notranslate">1</code>.</p>
+<p><strong>C · Fewest roads.</strong> Given n cities and m two-way roads (1 ≤ n ≤ 2 · 10^5, 0 ≤ m ≤ 2 · 10^5). Print the smallest number of roads from city 1 to city n. Print −1 if there is no way.</p>
+<p>Input <code class="notranslate">5 5</code>, then the roads <code class="notranslate">1 2</code>, <code class="notranslate">2 3</code>, <code class="notranslate">3 5</code>, <code class="notranslate">1 4</code>, <code class="notranslate">4 5</code>. Output <code class="notranslate">2</code>.</p>
+<p><strong>Done</strong> means: at least two programs give the right output on the sample and on one extra case from the teacher. Each has the correct complexity in its first line. A student who solves fewer than two is not failed. That student gets a revision topic (see section 7).</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C01.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is 10 problems: the 4 contest problems and rows 1–6 below. Extra is rows 7–12.</p>
+<p>Where a row says "not checked", only the Codeforces tags are known. The tags can be wrong.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1203/C" rel="nofollow">1203C Common Divisors</a></td>
+<td>1300</td>
+<td>tags: implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/352/B" rel="nofollow">352B Jeff and Periods</a></td>
+<td>1300</td>
+<td>Group the positions by value with a map, then check that the gaps are equal</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1705/C" rel="nofollow">1705C Mark and His Unfinished Essay</a></td>
+<td>1400</td>
+<td>tags: brute force, implementation (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/group-anagrams/" rel="nofollow">LC 49 Group Anagrams</a></td>
+<td>Medium</td>
+<td>Group words with a map; the key is the sorted word</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/sort-the-jumbled-numbers/" rel="nofollow">LC 2191 Sort the Jumbled Numbers</a></td>
+<td>Medium</td>
+<td>Sort by a key you compute; keep the order of ties</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1092" rel="nofollow">Two Sets (CSES, Introductory Problems)</a></td>
+<td>own</td>
+<td>Check if it is possible first, then build the answer</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2/A" rel="nofollow">2A Winner</a></td>
+<td>1500</td>
+<td>tags: hashing, implementation (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1506/E" rel="nofollow">1506E Restoring the Permutation</a></td>
+<td>1500</td>
+<td>tags: constructive algorithms, implementation (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1527/C" rel="nofollow">1527C Sequence Pair Weight</a></td>
+<td>1600</td>
+<td>tags: hashing, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/reverse-words-in-a-string/" rel="nofollow">LC 151 Reverse Words in a String</a></td>
+<td>Medium</td>
+<td>Split a string into words; handle extra spaces</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/sort-list/" rel="nofollow">LC 148 Sort List</a></td>
+<td>Medium</td>
+<td>Merge sort on a linked list (revision)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1755" rel="nofollow">Palindrome Reorder (CSES, Introductory Problems)</a></td>
+<td>own</td>
+<td>Count letters; at most one odd count</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hints for the LeetCode rows</h3>
+<ul>
+<li><strong>LC 49:</strong> two words are in the same group when their sorted letters are equal. Use the sorted word as the map key.</li>
+<li><strong>LC 2191:</strong> work out the new value of each number once. Then sort by it. Equal values must keep their old order. Be careful with the number 0.</li>
+<li><strong>LC 151:</strong> first use a <code class="notranslate">stringstream</code>. Then try it by reversing the whole string and each word.</li>
+<li><strong>LC 148:</strong> find the middle with slow and fast pointers. Cut the list there. Sort both halves and merge them.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can look at the limits and name a complexity that will pass.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the fast input lines from memory.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when a sum or a product needs <code class="notranslate">long long</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can use a map with a key that I build myself.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I know which old topic I must revise, and I have started.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><em>The expected answers for the test are in the teacher's copy.</em></p>
+<p><strong>What to do with the result</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>The student missed</th>
+<th>Revise this week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code class="notranslate">map</code> and counting</td>
+</tr>
+<tr>
+<td>B</td>
+<td>sorting and integer limits</td>
+</tr>
+<tr>
+<td>C</td>
+<td>adjacency list and BFS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Starting to type before reading the limits. Ask "what is n?" every time a student calls for help.</li>
+<li>Clearing a large array in every test case when the number of tests is also large.</li>
+<li>Computing in <code class="notranslate">int</code> and storing the result in <code class="notranslate">long long</code>.</li>
+<li>Using <code class="notranslate">map[key]</code> only to check if a key exists. This adds the key. Use <code class="notranslate">find</code> or <code class="notranslate">count</code>.</li>
+</ul>
+<p><strong>If time is short:</strong> skip the binary search version in Idea 2. Do not cut the test. It shows who needs help before week 2.</p>
+<p><strong>Ladder rows:</strong> only 352B has been checked against accepted code. Read the other ladder problems before you give hints on them.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

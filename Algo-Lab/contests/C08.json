@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 8,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "2178C",
+   "title": "First or Second",
+   "url": "https://codeforces.com/problemset/problem/2178/C",
+   "rating": "1200",
+   "trains": "tags: dp, greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1200B",
+   "title": "Block Adventure",
+   "url": "https://codeforces.com/problemset/problem/1200/B",
+   "rating": "1200",
+   "trains": "Greedy with one running number",
+   "source": "code-read band"
+  },
+  {
+   "slot": "C",
+   "id": "998B",
+   "title": "Cutting",
+   "url": "https://codeforces.com/problemset/problem/998/B",
+   "rating": "1200",
+   "trains": "tags: dp, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

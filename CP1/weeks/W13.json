@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 13,
+ "topic": "Two pointers and the sliding window",
+ "band": "1000",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1077B",
+   "title": "Disturbed People",
+   "url": "https://codeforces.com/problemset/problem/1077/B",
+   "rating": "1000",
+   "trains": "Scan three neighbours at a time and fix a bad pattern at once",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "733A",
+   "title": "Grasshopper And the String",
+   "url": "https://codeforces.com/problemset/problem/733/A",
+   "rating": "1000",
+   "trains": "Longest gap between marked positions; count the virtual end too",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1027A",
+   "title": "Palindromic Twist",
+   "url": "https://codeforces.com/problemset/problem/1027/A",
+   "rating": "1000",
+   "trains": "Compare mirrored letters from both ends; the gap must be 0 or 2",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1073B",
+   "title": "Vasya and Books",
+   "url": "https://codeforces.com/problemset/problem/1073/B",
+   "rating": "1000",
+   "trains": "One pointer that only moves forward answers every query",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "725A",
+   "title": "Jumping Ball",
+   "url": "https://codeforces.com/problemset/problem/725/A",
+   "rating": "1000",
+   "trains": "Scan in from the left end and from the right end",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1040A",
+   "title": "Palindrome Dance",
+   "url": "https://codeforces.com/problemset/problem/1040/A",
+   "rating": "1000",
+   "trains": "Pair mirrored positions and pay the cheaper colour",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1199A",
+   "title": "City Day",
+   "url": "https://codeforces.com/problemset/problem/1199/A",
+   "rating": "1000",
+   "trains": "Check each day against a window on both sides; clamp at the ends",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1139B",
+   "title": "Chocolates",
+   "url": "https://codeforces.com/problemset/problem/1139/B",
+   "rating": "1000",
+   "trains": "Sweep from right to left with a running cap; use long long",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "499A",
+   "title": "Watching a movie",
+   "url": "https://codeforces.com/problemset/problem/499/A",
+   "rating": "1000",
+   "trains": "Skip in whole blocks; the remainder is what is left to watch",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "507A",
+   "title": "Amr and Music",
+   "url": "https://codeforces.com/problemset/problem/507/A",
+   "rating": "1000",
+   "trains": "Sort (cost, index) pairs, then take the cheapest while the budget lasts",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1203A",
+   "title": "Circle of Students",
+   "url": "https://codeforces.com/problemset/problem/1203/A",
+   "rating": "1000",
+   "trains": "Walk around a ring in both directions with wraparound",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "672B",
+   "title": "Different is Good",
+   "url": "https://codeforces.com/problemset/problem/672/B",
+   "rating": "1000",
+   "trains": "Count distinct letters; more than 26 letters is impossible",
+   "source": "code-read bank"
+  }
+ ]
+}

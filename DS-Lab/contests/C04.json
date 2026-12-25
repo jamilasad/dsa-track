@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 4,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1221A",
+   "title": "2048 Game",
+   "url": "https://codeforces.com/problemset/problem/1221/A",
+   "rating": "1000",
+   "trains": "tags: brute force, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2120B",
+   "title": "Square Pool",
+   "url": "https://codeforces.com/problemset/problem/2120/B",
+   "rating": "1000",
+   "trains": "tags: geometry (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1107B",
+   "title": "Digital root",
+   "url": "https://codeforces.com/problemset/problem/1107/B",
+   "rating": "1000",
+   "trains": "tags: math, number theory (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

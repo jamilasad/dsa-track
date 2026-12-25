@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 10 — Queue, circular queue, deque, priority queue · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W10.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W10</div>
+<div class="weeknav"><a href="W09.html">← Week 9</a><a href="../contests/C10.html">Thursday contest 10</a><a href="../Task_List.html">Task list</a><a href="W11.html">Week 11 →</a></div>
+<main>
+<h1>CSE-2322 · Week 10 — Queue, circular queue, deque, priority queue</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>build a circular queue on an array that is right when it is empty and when it is full</li>
+<li>build a deque that adds and removes at both ends</li>
+<li>build a priority queue in two ways, and say which operation is slow in each</li>
+<li>choose between a stack, a queue, a deque and a priority queue for a given task</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–35</td>
+<td><strong>Lab Test 2</strong> (4 marks): stack, queue, recursion</td>
+</tr>
+<tr>
+<td>35–55</td>
+<td>Idea 1: from the plain queue to the circular queue</td>
+</tr>
+<tr>
+<td>55–90</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>90–100</td>
+<td>Idea 2: the deque</td>
+</tr>
+<tr>
+<td>100–115</td>
+<td>Idea 3: the priority queue, and the STL versions</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p>The queue part of the test uses only what the theory class has covered: push, pop, front, and a trace. The test sets are in <code class="notranslate">Exam_Bank.md</code>.</p>
+<p><strong>Idea 1 — The circular queue (20 min).</strong> Draw an array of 5 cells. <code class="notranslate">f</code> is the index of the front. <code class="notranslate">r</code> is the index of the rear. Push 5 values, then pop 2. The plain queue says it is full, but 2 cells are free. So let <code class="notranslate">r</code> go back to 0.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">if</span> (r == N - <span class="pl-c1">1</span>) r = <span class="pl-c1">0</span>;
+<span class="pl-k">else</span> r++;</pre></div>
+<p>The short form is <code class="notranslate">r = (r + 1) % N</code>.</p>
+<p>The rules for this course:</p>
+<ul>
+<li>Empty: <code class="notranslate">f == -1</code> (and <code class="notranslate">r == -1</code>).</li>
+<li>Full: <code class="notranslate">(r + 1) % N == f</code>.</li>
+<li>The first push sets both <code class="notranslate">f</code> and <code class="notranslate">r</code> to 0.</li>
+<li>When the last value is popped, set both back to -1.</li>
+</ul>
+<p>Ask: "If we do not use -1, what do <code class="notranslate">f</code> and <code class="notranslate">r</code> look like when the queue is full? And when it is empty?" They can look the same. There are three ways out: use -1 for empty, keep a count, or leave one cell unused. We use -1.</p>
+<p>Trace this on the board with <code class="notranslate">N = 5</code>: push 10, 20, 30, 40, 50, pop, pop, push 60, push 70. At the end <code class="notranslate">f = 2</code> and <code class="notranslate">r = 1</code>. The array is <code class="notranslate">60 70 30 40 50</code>. The queue is full. The order from the front is 30, 40, 50, 60, 70.</p>
+<p><strong>Idea 2 — The deque (10 min).</strong> A deque adds and removes at both ends. Two of its four operations are the queue's own: push at the rear and pop at the front. The other two move an index backwards:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">if</span> (f == <span class="pl-c1">0</span>) f = N - <span class="pl-c1">1</span>;      <span class="pl-c"><span class="pl-c">//</span> before a push at the front</span>
+<span class="pl-k">else</span> f--;</pre></div>
+<p>The short form is <code class="notranslate">f = (f - 1 + N) % N</code>. Without <code class="notranslate">+ N</code>, the result is -1 when <code class="notranslate">f</code> is 0.</p>
+<p><strong>Idea 3 — The priority queue (15 min).</strong> The value with the best priority leaves first. Here a smaller number is a better priority. Equal priorities leave in the order they came. Compare two simple ways:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Way</th>
+<th>Push</th>
+<th>Pop</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array, not sorted</td>
+<td>put at the end, O(1)</td>
+<td>search for the best, O(n)</td>
+</tr>
+<tr>
+<td>Linked list, kept sorted</td>
+<td>walk to the right place, O(n)</td>
+<td>remove the head, O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Week 14 builds the heap, where both are O(log n).</p>
+<p>Now show the STL versions. Use them in problems only after your own version works.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">queue&lt;<span class="pl-k">int</span>&gt; q;            <span class="pl-c"><span class="pl-c">//</span> push, front, pop</span>
+deque&lt;<span class="pl-k">int</span>&gt; d;            <span class="pl-c"><span class="pl-c">//</span> push_front, push_back, pop_front, pop_back</span>
+priority_queue&lt;<span class="pl-k">int</span>&gt; pq;  <span class="pl-c"><span class="pl-c">//</span> push, top, pop; the LARGEST is on top</span></pre></div>
+<h2>3 · Class task</h2>
+<p><strong>A circular queue class.</strong> Write a class <code class="notranslate">Queue</code> on an array of size 5. Keep <code class="notranslate">f</code>, <code class="notranslate">r</code> and the array private. Give it <code class="notranslate">push(x)</code>, <code class="notranslate">pop()</code>, <code class="notranslate">front()</code>, <code class="notranslate">isEmpty()</code> and <code class="notranslate">isFull()</code>. A push on a full queue prints <code class="notranslate">full</code>. A pop on an empty queue prints <code class="notranslate">empty</code>.</p>
+<p>This is the shape to fill in:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">class</span> <span class="pl-en">Queue</span> {
+    <span class="pl-k">static</span> <span class="pl-k">const</span> <span class="pl-k">int</span> N = <span class="pl-c1">5</span>;
+    <span class="pl-k">int</span> a[N];
+    <span class="pl-k">int</span> f = -<span class="pl-c1">1</span>, r = -<span class="pl-c1">1</span>;
+
+<span class="pl-k">public:</span>
+    <span class="pl-k">bool</span> <span class="pl-en">isEmpty</span>() { <span class="pl-k">return</span> f == -<span class="pl-c1">1</span>; }
+    <span class="pl-k">bool</span> <span class="pl-en">isFull</span>() { <span class="pl-k">return</span> (r + <span class="pl-c1">1</span>) % N == f; }
+    <span class="pl-k">void</span> <span class="pl-en">push</span>(<span class="pl-k">int</span> x);   <span class="pl-c"><span class="pl-c">//</span> full? first value? then move r</span>
+    <span class="pl-k">void</span> <span class="pl-en">pop</span>();         <span class="pl-c"><span class="pl-c">//</span> empty? last value? then move f</span>
+    <span class="pl-k">int</span> <span class="pl-en">front</span>();        <span class="pl-c"><span class="pl-c">//</span> use only when not empty</span>
+};</pre></div>
+<p><strong>Done means</strong> all four tests pass in front of the teacher:</p>
+<ol>
+<li>Pop on a new queue prints <code class="notranslate">empty</code>.</li>
+<li>Push 10, 20, 30, 40, 50. Then push 60 prints <code class="notranslate">full</code>.</li>
+<li>Pop twice, then push 60 and 70. Then pop until empty. The values leave as 30, 40, 50, 60, 70.</li>
+<li>After that, push 80 works, and <code class="notranslate">front()</code> gives 80.</li>
+</ol>
+<p>The student must also say where <code class="notranslate">f</code> and <code class="notranslate">r</code> are after test 3's two pushes (<code class="notranslate">f = 2</code>, <code class="notranslate">r = 1</code>).</p>
+<h2>4 · Thursday contest</h2>
+<p>See <a href="../contests/C10.html">contests/C10.md</a>.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W10-T1 · Priority queue on an array and on a linked list (below)</td>
+<td>own</td>
+<td>Build one structure in two ways; keep arrival order for equal priorities</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W10-T2 · Deque on a circular array (below)</td>
+<td>own</td>
+<td>Move an index both ways around an array</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W10-T3 · Queue on a linked list (below)</td>
+<td>own</td>
+<td>Head and tail pointers; the last-node case</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/implement-queue-using-stacks/" rel="nofollow">LC 232 · Implement Queue using Stacks</a></td>
+<td>Easy</td>
+<td>Build a queue from two stacks</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/number-of-students-unable-to-eat-lunch/" rel="nofollow">LC 1700 · Number of Students Unable to Eat Lunch</a></td>
+<td>Easy</td>
+<td>Simulate a queue; know when to stop</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1923/B" rel="nofollow">1923B · Monsters Attack!</a></td>
+<td>1100</td>
+<td>tags: dp, greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1492/B" rel="nofollow">1492B · Card Deck</a></td>
+<td>1100</td>
+<td>tags: data structures, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/design-circular-queue/" rel="nofollow">LC 622 · Design Circular Queue</a></td>
+<td>Medium</td>
+<td>Your own circular queue, checked by a judge</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/last-stone-weight/" rel="nofollow">LC 1046 · Last Stone Weight</a></td>
+<td>Easy</td>
+<td>Use a priority queue to take the largest</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W10-T4 · First non-repeating character in a stream (below)</td>
+<td>own</td>
+<td>A queue together with a count array</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1793/C" rel="nofollow">1793C · Dora and Search</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, data structures, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1790/D" rel="nofollow">1790D · Matryoshkas</a></td>
+<td>1200</td>
+<td>tags: data structures, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1364/A" rel="nofollow">1364A · XXXXX</a></td>
+<td>1200</td>
+<td>tags: brute force, data structures, number theory, two pointers (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces rows are the rating track. They need not match this week's topic. Their tags come from Codeforces and nobody has checked them. The three extra ones are rated 1200. They have the tag "data structures".</p>
+<h3>The own tasks</h3>
+<p><strong>DS-W10-T1 · Priority queue, two ways.</strong> Each item has a priority <code class="notranslate">pr</code> and an <code class="notranslate">id</code>. A smaller <code class="notranslate">pr</code> leaves first. Equal priorities leave in the order they came. Write it once on an array that is not sorted. Write it again on a linked list that is kept sorted. Each one has <code class="notranslate">push(pr, id)</code>, <code class="notranslate">pop()</code> and <code class="notranslate">isEmpty()</code>.<br>
+Check: push (1, 13), (2, 17), (1, 3), (1, 5), (4, 33). Then pop until empty. Both versions give the ids 13, 3, 5, 17, 33. Write one line on which operation is slow in each version.</p>
+<p><strong>DS-W10-T2 · Deque on a circular array.</strong> Use an array of size 5. Write <code class="notranslate">pushFront</code>, <code class="notranslate">pushBack</code>, <code class="notranslate">popFront</code>, <code class="notranslate">popBack</code>, <code class="notranslate">isEmpty</code> and <code class="notranslate">isFull</code>.<br>
+Check: <code class="notranslate">pushBack(1)</code>, <code class="notranslate">pushBack(2)</code>, <code class="notranslate">pushFront(3)</code>, <code class="notranslate">pushFront(4)</code>, <code class="notranslate">pushBack(5)</code>. The order from the front is 4, 3, 1, 2, 5, and the deque is full. Then <code class="notranslate">popFront</code>, <code class="notranslate">popBack</code>, <code class="notranslate">pushFront(6)</code>. The order is 6, 3, 1, 2.</p>
+<p><strong>DS-W10-T3 · Queue on a linked list.</strong> Keep two pointers, <code class="notranslate">head</code> and <code class="notranslate">tail</code>. Push at the tail and pop at the head. Both must be O(1). Delete the node on every pop.<br>
+Check: push 1, 2, 3, pop three times, then push 4. The front is 4 and the program does not crash. The case to think about: what must happen to <code class="notranslate">tail</code> when the last node is removed?</p>
+<p><strong>DS-W10-T4 · First character that does not repeat, in a stream.</strong> Read a string of small letters, one letter at a time. After each letter, print the first letter so far that has appeared only once. Print <code class="notranslate">#</code> if there is none. Use one queue and an array of 26 counts.<br>
+Check: <code class="notranslate">aabc</code> gives <code class="notranslate">a # b b</code>. <code class="notranslate">abab</code> gives <code class="notranslate">a a b #</code>.</p>
+<h3>Short hints for the LeetCode rows</h3>
+<ul>
+<li><strong>LC 232:</strong> use one stack for push and one for pop. Move the values only when the pop stack is empty.</li>
+<li><strong>LC 1700:</strong> use a queue for the students. Stop when everyone in the queue has refused the top sandwich.</li>
+<li><strong>LC 622:</strong> this is your class task with other names. Submit your own class. Do not use the STL queue.</li>
+<li><strong>LC 1046:</strong> take the two heaviest stones again and again. <code class="notranslate">priority_queue&lt;int&gt;</code> gives the largest first.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when a circular queue is empty and when it is full, using <code class="notranslate">f</code> and <code class="notranslate">r</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can trace a circular queue on paper after the rear goes back to 0.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a deque that never uses an index of -1 or <code class="notranslate">N</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a priority queue in two ways and compare their costs.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say which structure fits a task, and why.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li><code class="notranslate">isFull</code> is written as <code class="notranslate">r == N - 1</code>. This is the plain queue's rule. Test 3 finds it.</li>
+<li>The first push moves <code class="notranslate">r</code> to 0 but leaves <code class="notranslate">f</code> at -1. The queue then looks empty.</li>
+<li>The last pop does not set <code class="notranslate">f</code> and <code class="notranslate">r</code> back to -1. Test 4 finds it.</li>
+<li>The loop that prints the queue goes from <code class="notranslate">f</code> to <code class="notranslate">r</code> with <code class="notranslate">i &lt;= r</code>. It fails when <code class="notranslate">r &lt; f</code>. Start at <code class="notranslate">f</code>, stop after <code class="notranslate">r</code>, and move with <code class="notranslate">(i + 1) % N</code>.</li>
+<li>In the sorted list, a new item goes before items with the same priority. Then the order of arrival is lost. Walk past equal priorities.</li>
+<li>In T3, <code class="notranslate">tail</code> still points to a deleted node after the last pop.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Ask each student to say <code class="notranslate">f</code> and <code class="notranslate">r</code> aloud after each step.</li>
+<li>Some students use <code class="notranslate">queue&lt;int&gt;</code> inside their own class. This is not accepted for the class task, T1, T2 or T3. It is fine for T4.</li>
+<li><code class="notranslate">priority_queue&lt;int&gt;</code> gives the largest first. T1 wants the smallest first. Say this difference clearly.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>The lab test and the class task stay. Cut Idea 2 to the one line that moves <code class="notranslate">f</code> backwards.</li>
+<li>Show the priority queue table only. The code is home task T1.</li>
+<li>If the class task is not finished, mark tests 1 and 2 in class and the rest at the start of week 11.</li>
+</ul>
+<p><strong>Sources.</strong> The class task, T1 and T2 come from workbook row 142. T3 and T4 are written for this sheet. T4 follows an idea in the older lab plan (a queue with a frequency map). More practice, not counted: workbook rows 140 and 141, from Assiut Sheet H.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Computer Algorithms Lab — Mock Interview Guide · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/Mock_Interview_Guide.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / Mock Interview Guide</div>
+
+<main>
+<h1>CSE-2422 · Computer Algorithms Lab — Mock Interview Guide</h1>
+<p><strong>Week 14 · 10 marks (mock interview and viva) · covers weeks 1 to 13</strong></p>
+<p>This guide is for the teacher and the interviewers. Section 7 is the page for students. The format and the mark split are a proposal. Points for the course teacher are marked <strong>[Decide]</strong>.</p>
+<hr>
+<h2>1 · What the interview is for</h2>
+<p>A technical interview asks two things. Can you write a known algorithm on the spot? Can you explain why it works and what it costs? The interview tests both. Each student gets one <strong>pair</strong> of questions:</p>
+<ul>
+<li><strong>Implement:</strong> write one small algorithm from a blank file. No library version of it.</li>
+<li><strong>Explain:</strong> answer one question aloud about a different algorithm. No code.</li>
+</ul>
+<p>The student also answers one short viva question about a file in their own <code class="notranslate">own</code> folder.</p>
+<hr>
+<h2>2 · Format</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Step</th>
+<th align="right">Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draw</td>
+<td align="right">1</td>
+<td>The student draws a pair number, 1 to 10.</td>
+</tr>
+<tr>
+<td>Implement</td>
+<td align="right">7</td>
+<td>The student writes the code on a lab machine or on paper. The student talks while writing.</td>
+</tr>
+<tr>
+<td>Explain</td>
+<td align="right">3</td>
+<td>The interviewer asks the explain question and one follow-up.</td>
+</tr>
+<tr>
+<td>Viva</td>
+<td align="right">1</td>
+<td>The interviewer opens one file from the student's <code class="notranslate">own</code> folder and asks about one line.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>12</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>One interviewer can see 5 students in an hour, so 10 students in the 2-hour class.</li>
+<li>A whole section does not fit in one class with one interviewer. Options <strong>[Decide]</strong>:
+<ol>
+<li>The teacher and the teaching assistants interview in parallel during the week 14 class.</li>
+<li>The interviews are spread over the week 14 class and the Thursday slot. The week 14 contest then runs for the students who are waiting.</li>
+<li>Students write the implement part together in the first 20 minutes of the class. Then each student has a 5-minute explain and viva. This is the fastest. It is less like a real interview.</li>
+</ol>
+</li>
+<li>The week 14 class task (string matching) still has to be taught. With option 1 or 2 the teacher gives the first 40 minutes to it. <strong>[Decide]</strong></li>
+<li>A student who draws a pair may not swap it.</li>
+<li>The 10 pairs are given to the students in week 12. The interview is not a surprise. The student must be able to do all ten.</li>
+</ul>
+<hr>
+<h2>3 · Marks</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Part</th>
+<th align="right">Marks</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Implement</td>
+<td align="right">5</td>
+<td>2 for the main idea in code. 2 for correct code on the interviewer's small test. 1 for stating the time cost correctly.</td>
+</tr>
+<tr>
+<td>Explain</td>
+<td align="right">3</td>
+<td>1 for each marking point given in section 4, up to 3.</td>
+</tr>
+<tr>
+<td>Viva on the <code class="notranslate">own</code> folder</td>
+<td align="right">2</td>
+<td>1 if the folder has the files of weeks 1–13. 1 if the student explains the line asked.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>10</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules for the interviewer:</p>
+<ul>
+<li>Do not give a hint in the implement part. If the student is stuck for 2 minutes, say "tell me the idea in words" and mark the idea only.</li>
+<li>Small syntax slips do not lose marks on paper. Wrong logic does.</li>
+<li>Ask the follow-up even when the first answer is perfect.</li>
+<li>Write the mark and one line of feedback on the sheet in section 6 before the next student comes in.</li>
+</ul>
+<hr>
+<h2>4 · The ten pairs</h2>
+<p>Each pair has an implement task from one week and an explain question from another week.</p>
+<h3>Pair 1</h3>
+<p><strong>Implement (week 2):</strong> write <code class="notranslate">merge(a, lo, mid, hi)</code>. The halves <code class="notranslate">a[lo..mid]</code> and <code class="notranslate">a[mid+1..hi]</code> are sorted. Make <code class="notranslate">a[lo..hi]</code> sorted.<br>
+Look for: a temporary array; two indexes; the leftover part is copied; <code class="notranslate">&lt;=</code> so that equal items keep their order. Cost O(n).</p>
+<p><strong>Explain (week 2):</strong> what is the worst case of quicksort, and why do we pick the pivot at random?<br>
+Marking points: (1) worst case is O(n^2), when every split is 0 and n−1; (2) with a fixed pivot, sorted input causes it; (3) a random pivot gives O(n log n) expected time on every input.<br>
+Follow-up: is merge sort or quicksort stable?</p>
+<h3>Pair 2</h3>
+<p><strong>Implement (week 3):</strong> write <code class="notranslate">siftDown(a, n, i)</code> for a max-heap in an array, and <code class="notranslate">buildHeap(a, n)</code> that uses it.<br>
+Look for: children at <code class="notranslate">2i+1</code> and <code class="notranslate">2i+2</code>; swap with the larger child; repeat until no swap; <code class="notranslate">buildHeap</code> runs from <code class="notranslate">n/2 − 1</code> down to 0.</p>
+<p><strong>Explain (week 6):</strong> how does Huffman coding build its tree, and why can no code be the start of another code?<br>
+Marking points: (1) take the two smallest frequencies, join them under a new node, put the sum back, repeat; (2) a min-heap gives the two smallest, so the cost is O(n log n); (3) every character is a leaf, so no code is a prefix of another.<br>
+Follow-up: which character gets the shortest code?</p>
+<h3>Pair 3</h3>
+<p><strong>Implement (week 4):</strong> write a stable counting sort for an array of integers from 0 to k.<br>
+Look for: count array; prefix sums; fill the output from right to left. Cost O(n + k).</p>
+<p><strong>Explain (week 3):</strong> why does <code class="notranslate">buildHeap</code> cost O(n) and not O(n log n)?<br>
+Marking points: (1) <code class="notranslate">siftDown</code> costs the height of the node, not log n; (2) half of the nodes are leaves and cost nothing, a quarter cost 1, and so on; (3) the sum is at most a constant times n.<br>
+Follow-up: what does heapsort cost in total, and does it need extra memory?</p>
+<h3>Pair 4</h3>
+<p><strong>Implement (week 5):</strong> activity selection. Given n activities with start and finish times, print the largest number that do not overlap.<br>
+Look for: sort by finish time; keep the last finish time; take an activity if its start is not before it. Cost O(n log n).</p>
+<p><strong>Explain (week 4):</strong> radix sort uses counting sort for each digit. Why must that counting sort be stable?<br>
+Marking points: (1) radix sort goes from the last digit to the first; (2) when two numbers have the same current digit, their order from the earlier digits must be kept; (3) a correct small example, or a correct statement that an unstable sort breaks the earlier order.<br>
+Follow-up: what is the cost of radix sort on n numbers of d digits?</p>
+<h3>Pair 5</h3>
+<p><strong>Implement (week 7):</strong> coin change. Given coin values and an amount, print the smallest number of coins that make the amount, or −1. Use a table.<br>
+Look for: <code class="notranslate">dp[0] = 0</code>; other entries start as "infinite"; <code class="notranslate">dp[x] = min(dp[x − c] + 1)</code>; the −1 case. Cost O(amount × coins).</p>
+<p><strong>Explain (week 5):</strong> why is it correct to sort activities by finish time? Show that sorting by start time is wrong.<br>
+Marking points: (1) the activity that finishes first leaves the most room for the rest; (2) exchange argument: in any best answer, the first activity can be replaced by the one that finishes first, and the answer is still valid and no smaller; (3) a counterexample for start time, such as one long activity that starts first and covers two short ones.<br>
+Follow-up: does greedy work for 0/1 knapsack? Give an example.</p>
+<h3>Pair 6</h3>
+<p><strong>Implement (week 8):</strong> print the length of the longest common subsequence of two strings.<br>
+Look for: table of size (n+1) × (m+1); row 0 and column 0 are 0; equal characters give diagonal + 1; else the larger of up and left. Cost O(nm).</p>
+<p><strong>Explain (week 7):</strong> coins are 1, 3 and 4 and the amount is 6. What does greedy give? What is the best answer? What does this say about greedy and DP?<br>
+Marking points: (1) greedy takes 4 + 1 + 1, three coins; (2) the best is 3 + 3, two coins; (3) greedy keeps one choice, DP tries every last coin and reuses the answers of smaller amounts.<br>
+Follow-up: what is the difference between memoisation and tabulation?</p>
+<h3>Pair 7</h3>
+<p><strong>Implement (week 9):</strong> given an undirected graph with n nodes and m edges, print the smallest number of edges from node 1 to every node, or −1.<br>
+Look for: adjacency list; <code class="notranslate">dist</code> filled with −1; a queue; a node's distance is set once, when it is first seen. Cost O(n + m).</p>
+<p><strong>Explain (week 8):</strong> after the LCS table is filled, how do you print the subsequence itself?<br>
+Marking points: (1) start at the bottom-right cell; (2) if the two characters are equal, take the character and move diagonally; (3) else move to the larger of up and left; the result comes out reversed.<br>
+Follow-up: what does matrix chain multiplication's <code class="notranslate">dp[i][j]</code> mean?</p>
+<h3>Pair 8</h3>
+<p><strong>Implement (week 10):</strong> write union-find: <code class="notranslate">find(x)</code> with path compression and <code class="notranslate">unite(a, b)</code> that returns false if <code class="notranslate">a</code> and <code class="notranslate">b</code> are already together.<br>
+Look for: <code class="notranslate">parent[x] = x</code> at the start; <code class="notranslate">find</code> sets <code class="notranslate">parent[x]</code> to the root; <code class="notranslate">unite</code> joins roots, not the nodes themselves. Union by size is a bonus, not required.</p>
+<p><strong>Explain (week 9):</strong> why does BFS give the shortest path in an unweighted graph, and why does DFS not?<br>
+Marking points: (1) BFS visits nodes in order of distance: all at distance 1, then all at distance 2; (2) so the first time a node is seen is by a shortest path; (3) DFS follows one path deep and can reach a node by a long path first.<br>
+Follow-up: which one would you use to count connected components?</p>
+<h3>Pair 9</h3>
+<p><strong>Implement (week 11):</strong> Dijkstra. Given a directed graph with non-negative weights, print the shortest distance from node 1 to every node. <code class="notranslate">priority_queue</code> is allowed.<br>
+Look for: <code class="notranslate">dist</code> as <code class="notranslate">long long</code>, filled with a large value; a min-heap of (distance, node); skip a popped entry that is out of date; relax each edge. Cost O((n + m) log n).</p>
+<p><strong>Explain (week 10):</strong> how does Kruskal build a minimum spanning tree, and how does it know that an edge makes a cycle?<br>
+Marking points: (1) sort the edges by weight; (2) take an edge if its two ends are in different sets, using union-find; (3) stop after n − 1 edges; the cost is O(m log m) from the sort.<br>
+Follow-up: what is the difference between Kruskal and Prim?</p>
+<h3>Pair 10</h3>
+<p><strong>Implement (week 10):</strong> topological sort with in-degrees (Kahn's method). Print one valid order, or say that the graph has a cycle.<br>
+Look for: in-degree count; queue of nodes with in-degree 0; lower the in-degree of each neighbour; a cycle exists if fewer than n nodes are printed. Cost O(n + m).</p>
+<p><strong>Explain (week 11):</strong> why can Dijkstra give a wrong answer with a negative edge? What do we use then?<br>
+Marking points: (1) Dijkstra treats a popped node as final, and a negative edge can make it smaller later; (2) Bellman-Ford relaxes every edge n − 1 times, cost O(nm); (3) one more round that still improves a distance shows a negative cycle.<br>
+Follow-up: which algorithm gives shortest paths between all pairs, and what does it cost?</p>
+<h3>Spare explain questions</h3>
+<p>Use one of these if a student has heard the question from a friend that day.</p>
+<ul>
+<li>Week 1: when is insertion sort fast? (Nearly sorted input. It costs O(n + number of inversions).)</li>
+<li>Week 12: in Floyd-Warshall, which loop is the outer one and why? (The middle node k. After round k, <code class="notranslate">d[i][j]</code> is the best path that uses only the first k nodes in between.)</li>
+<li>Week 12: what does the sign of the cross product of AB and AC tell you? (Left turn, right turn, or the three points are on one line.)</li>
+<li>Week 13: after sorting by angle, when does Graham scan pop a point from its stack? (When the last two points and the new point do not make a left turn.)</li>
+</ul>
+<p>Geometry is only in the spare list. This is on purpose: week 13 is an open question.</p>
+<hr>
+<h2>5 · Before the day</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>When</th>
+<th>Who</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Week 12</td>
+<td>teacher</td>
+<td>Give the students section 7 and the list of the ten implement tasks and ten explain questions (without the marking points).</td>
+</tr>
+<tr>
+<td>Week 13</td>
+<td>teacher</td>
+<td>Choose the format option of section 2. Post the time slots.</td>
+</tr>
+<tr>
+<td>Week 13</td>
+<td>teacher and TAs</td>
+<td>Agree on the marking by marking one volunteer together.</td>
+</tr>
+<tr>
+<td>Week 14</td>
+<td>each interviewer</td>
+<td>Bring ten numbered cards, this guide, a small test input for each implement task, and the mark sheets.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The small test inputs are not written in this guide. Each interviewer should prepare one input of about 6 items for each implement task, with the answer worked by hand.</p>
+<hr>
+<h2>6 · Mark sheet (one line per student)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Student ID</th>
+<th align="right">Pair</th>
+<th align="right">Implement /5</th>
+<th align="right">Explain /3</th>
+<th align="right">Viva /2</th>
+<th align="right">Total /10</th>
+<th>One line of feedback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td align="right"></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Write the student ID only. Do not write names on a sheet that leaves the room.</p>
+<hr>
+<h2>7 · For the student</h2>
+<ul>
+<li>In week 14 you have a 12-minute interview. It carries 10 marks.</li>
+<li>You draw one number. You write one small algorithm from a blank file in 7 minutes. Then you answer one question aloud about a different algorithm.</li>
+<li>You know the ten tasks and the ten questions from week 12. Practise all ten.</li>
+<li>Talk while you write. Say what each part of the code does.</li>
+<li>When you finish, say the time cost without being asked.</li>
+<li>If you are stuck, say your idea in words. An idea earns marks. Silence earns none.</li>
+<li>Bring your <code class="notranslate">own</code> folder with one file for each task of weeks 1 to 13. The interviewer will open one file and ask about one line.</li>
+<li>Practise with a friend. One writes, one asks "why?" at every step. Then change places.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

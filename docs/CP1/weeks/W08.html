@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 08 — Mid contest. Debugging and stress testing · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W08.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W08</div>
+<div class="weeknav"><a href="W07.html">← Week 7</a><a href="../contests/C08.html">Thursday contest 8</a><a href="../Task_List.html">Task list</a><a href="W09.html">Week 9 →</a></div>
+<main>
+<h1>CSE-1230 · Week 08 — Mid contest. Debugging and stress testing</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>find their own bug with small tests, before asking for help;</li>
+<li>write a slow but sure solution, and use it to check a fast one;</li>
+<li>use random small tests to find a case that breaks their code;</li>
+<li>show in the mid contest what they learned in weeks 1–7.</li>
+</ul>
+<p>The home list is shorter this week. It has 8 problems, not 12.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Mid contest rules: 900, 900, 1000. Remind students how to read a verdict</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: the checklist after a wrong answer</td>
+</tr>
+<tr>
+<td>30–65</td>
+<td>Idea 2: the stress test</td>
+</tr>
+<tr>
+<td>65–105</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>105–120</td>
+<td>Quick review of weeks 1–7: one question for each week</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 — what to do after a wrong answer (20 min)</h3>
+<p>Do these in order. Do not change the code at random and submit again.</p>
+<ol>
+<li><strong>Read the statement again.</strong> Check the output format and the limits.</li>
+<li><strong>Test the smallest input.</strong> Try <code class="notranslate">n = 1</code>. Try all values equal. Try 0 and negative values if they are allowed.</li>
+<li><strong>Test the largest input.</strong> Can a sum or a product pass 2 × 10⁹? Use <code class="notranslate">long long</code>.</li>
+<li><strong>Check what is reset.</strong> With many test cases, every counter and array must start clean for each test.</li>
+<li><strong>Print the middle values.</strong> Print to <code class="notranslate">cerr</code>, and compare with your work on paper.</li>
+<li><strong>Stress test</strong>, if you still cannot see the bug.</li>
+</ol>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Verdict</th>
+<th>Look here first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wrong answer</td>
+<td>Logic, edge cases, overflow, output format</td>
+</tr>
+<tr>
+<td>Time limit exceeded</td>
+<td>Count the steps of your loops against the limits. Look for a loop that never ends</td>
+</tr>
+<tr>
+<td>Runtime error</td>
+<td>Index outside the array, division or <code class="notranslate">%</code> by zero</td>
+</tr>
+<tr>
+<td>Compilation error</td>
+<td>Read the first error message only. Fix it, then compile again</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 2 — the stress test (35 min)</h3>
+<p>The example task: given <code class="notranslate">a[0..n-1]</code>, with <code class="notranslate">n</code> at least 2, find the largest <code class="notranslate">a[j] - a[i]</code> with <code class="notranslate">i &lt; j</code>.</p>
+<p>A student says: "It is the maximum minus the minimum." That passes many tests. Is it right? We do not argue. We test.</p>
+<p>A stress test has four parts:</p>
+<ol>
+<li><code class="notranslate">slow</code> — a simple solution that we trust. It tries every pair.</li>
+<li><code class="notranslate">fast</code> — the solution we want to submit.</li>
+<li>A generator of <strong>small</strong> random tests.</li>
+<li>A loop that stops at the first difference and prints the test.</li>
+</ol>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">slow</span>(vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; a) {
+    <span class="pl-k">int</span> n = a.<span class="pl-c1">size</span>();
+    <span class="pl-k">long</span> <span class="pl-k">long</span> best = a[<span class="pl-c1">1</span>] - a[<span class="pl-c1">0</span>];
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> j = i + <span class="pl-c1">1</span>; j &lt; n; j++)
+            best = <span class="pl-c1">max</span>(best, a[j] - a[i]);
+    <span class="pl-k">return</span> best;
+}
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">fast</span>(vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; a) {          <span class="pl-c"><span class="pl-c">//</span> the wrong idea</span>
+    <span class="pl-k">long</span> <span class="pl-k">long</span> mx = a[<span class="pl-c1">0</span>], mn = a[<span class="pl-c1">0</span>];
+    <span class="pl-k">for</span> (<span class="pl-k">long</span> <span class="pl-k">long</span> x : a) {
+        mx = <span class="pl-c1">max</span>(mx, x);
+        mn = <span class="pl-c1">min</span>(mn, x);
+    }
+    <span class="pl-k">return</span> mx - mn;
+}
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-c1">srand</span>(<span class="pl-c1">1</span>);                                  <span class="pl-c"><span class="pl-c">//</span> same tests every run</span>
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> test = <span class="pl-c1">1</span>; test &lt;= <span class="pl-c1">10000</span>; test++) {
+        <span class="pl-k">int</span> n = <span class="pl-c1">rand</span>() % <span class="pl-c1">4</span> + <span class="pl-c1">2</span>;                <span class="pl-c"><span class="pl-c">//</span> 2 to 5 values</span>
+        vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">a</span>(n);
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) a[i] = <span class="pl-c1">rand</span>() % <span class="pl-c1">10</span> + <span class="pl-c1">1</span>;
+        <span class="pl-k">if</span> (<span class="pl-c1">slow</span>(a) != <span class="pl-c1">fast</span>(a)) {
+            cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>Test <span class="pl-pds">"</span></span> &lt;&lt; test &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>: n = <span class="pl-pds">"</span></span> &lt;&lt; n &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+            <span class="pl-k">for</span> (<span class="pl-k">long</span> <span class="pl-k">long</span> x : a) cout &lt;&lt; x &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+            cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span>slow <span class="pl-pds">"</span></span> &lt;&lt; <span class="pl-c1">slow</span>(a) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>, fast <span class="pl-pds">"</span></span> &lt;&lt; <span class="pl-c1">fast</span>(a) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+            <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+        }
+    }
+    cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>No difference found<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Run it. It stops on a test with 5 values or fewer. Now the bug is easy to see: the maximum can come <strong>before</strong> the minimum.</p>
+<p>The corrected <code class="notranslate">fast</code> keeps the smallest value seen so far:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">fast</span>(vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; a) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> best = a[<span class="pl-c1">1</span>] - a[<span class="pl-c1">0</span>], mn = a[<span class="pl-c1">0</span>];
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">1</span>; j &lt; (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>(); j++) {
+        best = <span class="pl-c1">max</span>(best, a[j] - mn);
+        mn = <span class="pl-c1">min</span>(mn, a[j]);
+    }
+    <span class="pl-k">return</span> best;
+}</pre></div>
+<p>Run the loop again. It prints <code class="notranslate">No difference found</code>. This is strong evidence, not a proof. Small tests do not show overflow or slow code, so check those by hand.</p>
+<h2>3 · Class task</h2>
+<p><strong>Break it, then fix it.</strong> The task is: count the pairs <code class="notranslate">i &lt; j</code> with <code class="notranslate">a[i] == a[j]</code>. The function below is wrong. Do not fix it by looking at it. Find a failing test first.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">fast</span>(vector&lt;<span class="pl-k">int</span>&gt; a) {
+    <span class="pl-c1">sort</span>(a.<span class="pl-c1">begin</span>(), a.<span class="pl-c1">end</span>());
+    <span class="pl-k">long</span> <span class="pl-k">long</span> pairs = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>(); i++)
+        <span class="pl-k">if</span> (a[i] == a[i - <span class="pl-c1">1</span>]) pairs++;
+    <span class="pl-k">return</span> pairs;
+}</pre></div>
+<p>Steps:</p>
+<ol>
+<li>Write <code class="notranslate">slow</code> with two loops.</li>
+<li>Write the generator. Use <code class="notranslate">n</code> from 1 to 5 and values from 1 to 3.</li>
+<li>Run the loop until it prints a failing test.</li>
+<li>Write in one sentence why the code fails.</li>
+<li>Fix <code class="notranslate">fast</code>. Run 10,000 tests again.</li>
+</ol>
+<p><strong>Done means:</strong> the student shows a failing test, says the reason, and shows <code class="notranslate">No difference found</code> after the fix.</p>
+<p><strong>For the teacher.</strong> The code fails when a value appears three or more times. For <code class="notranslate">1 1 1</code> the right answer is 3 and the code gives 2. One good fix: count the size <code class="notranslate">c</code> of each group of equal values and add <code class="notranslate">c * (c - 1) / 2</code>, with <code class="notranslate">c</code> as <code class="notranslate">long long</code>.</p>
+<h2>4 · Thursday contest</h2>
+<p>This week it is the mid contest: 900, 900, 1000, for 15 marks. See <code class="notranslate">contests/C08.md</code>. Problems A, B and C are the exam. D is extra practice with no marks.</p>
+<h2>5 · Home task list</h2>
+<p>All 8 are for revision. Core is slots 1–4. Extra is slots 5–8. The tags come from Codeforces and nobody has checked them. Read the statement and choose the technique yourself.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/96/A" rel="nofollow">96A Football</a></td>
+<td>900</td>
+<td>tags: implementation, strings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1850/D" rel="nofollow">1850D Balanced Round</a></td>
+<td>900</td>
+<td>tags: brute force, greedy, implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1883/B" rel="nofollow">1883B Chemistry</a></td>
+<td>900</td>
+<td>tags: strings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1343/A" rel="nofollow">1343A Candies</a></td>
+<td>900</td>
+<td>tags: brute force, math (not checked)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1875/A" rel="nofollow">1875A Jellyfish and Undertale</a></td>
+<td>900</td>
+<td>tags: brute force, greedy (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1855/B" rel="nofollow">1855B Longest Divisors Interval</a></td>
+<td>900</td>
+<td>tags: brute force, combinatorics, greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1668/B" rel="nofollow">1668B Social Distance</a></td>
+<td>900</td>
+<td>tags: greedy, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1818/B" rel="nofollow">1818B Indivisible</a></td>
+<td>900</td>
+<td>tags: constructive algorithms (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to use this list.</strong> Before you code, write one line: "I think this needs …". After you solve it, check if you were right. If you get a wrong answer, use the checklist from class before you ask for help.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can name the six steps to take after a wrong answer.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a slow solution that I trust.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a random test loop in under 10 minutes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a small failing test and explain it.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain my own solutions from weeks 1–7.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The random tests are too big. A failing test with 100 values teaches nothing. Keep <code class="notranslate">n</code> at 5 or less and the values small.</li>
+<li>The values have too wide a range. Equal values then almost never appear, and the bug stays hidden.</li>
+<li><code class="notranslate">slow</code> uses the same idea as <code class="notranslate">fast</code>. Both are then wrong together. <code class="notranslate">slow</code> must try everything.</li>
+<li><code class="notranslate">fast</code> changes the array before the failing test is printed. Pass the vector by value, as the code here does.</li>
+<li><code class="notranslate">rand() % 10</code> gives 0 to 9. Add 1 for 1 to 10.</li>
+<li>The student submits the stress test file. Submit only the solution, with normal input and output.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Do not find the bug for the student. Ask: "What is the smallest input you tried?"</li>
+<li>In the mid contest, answer questions about the statement only. Give no hints.</li>
+<li>After the mid contest, ask each student to stress test one problem they got wrong.</li>
+<li>The home problems are known only by their tags. The TA should solve the four Core problems before helping with them.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip the review at the end.</li>
+<li>Show the wrong <code class="notranslate">fast</code> and the failing test. Give the corrected version as a handout.</li>
+<li>Never skip the class task. Students learn this only by doing it.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CP1 frame — CSE-1230 Competitive Programming 1 · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/FRAME.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP1/00_Course_Plan.html">CP1</a> / FRAME</div>
+
+<main>
+<h1>CP1 frame — CSE-1230 Competitive Programming 1</h1>
+<p>Semester 2. 1 credit, 2 hours a week. Students have passed C programming (CSE-1121/1122). They take object-oriented programming in C++ in the same semester. Many still struggle with nested loops and arrays.</p>
+<p><strong>Band:</strong> Codeforces 800 → 1000. An 1100 problem is a bonus, not a requirement.<br>
+<strong>Language:</strong> C++17. STL is taught as a tool only: <code class="notranslate">vector</code>, <code class="notranslate">string</code>, <code class="notranslate">sort</code>, <code class="notranslate">map</code>, <code class="notranslate">set</code>, <code class="notranslate">pair</code>.<br>
+<strong>CP1 does not teach:</strong> recursion, binary search, stack and queue as structures, the sieve, geometry, DP, graphs. Data Structures and Algorithms own those.<br>
+<strong>What it hands on:</strong> the six habits, casework, counting, sort-then-scan, greedy by exchange, prefix sums, gcd and divisors, a checked Codeforces handle.</p>
+<h2>The six habits (teach before any algorithm)</h2>
+<p>Early exit on the decisive condition · accumulate while reading, store nothing · running max/min in one pass · <code class="notranslate">min</code>/<code class="notranslate">max</code> instead of if-chains · <code class="notranslate">long long</code> for sums · 1-indexing and sentinel values. These come from Jamil's reading of 384 problems at 800–1000 (<code class="notranslate">_shared/sources/CONCEPT_ROADMAP.md</code> §4).</p>
+<h2>Weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Ladder rating</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reading a problem, input and output, overflow, the six habits</td>
+<td>800</td>
+<td>Handle check. How to read a verdict</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Casework and early exit</td>
+<td>800</td>
+<td>Casework is one problem in three at this level</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Brute force enumeration: fix one variable, loop the other</td>
+<td>800, 900</td>
+<td>Read the limits first</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Frequency counting: array as a counter, <code class="notranslate">map</code>, <code class="notranslate">set</code></td>
+<td>900</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sorting then one scan; custom comparators; <code class="notranslate">pair</code></td>
+<td>900</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Greedy by exchange</td>
+<td>900</td>
+<td>Say why the greedy choice is safe</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Number theory 1: divisibility, gcd and lcm, primes and divisors to √n</td>
+<td>900</td>
+<td>Two of the home problems are number theory</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mid contest. Debugging and stress testing</td>
+<td>900, 1000</td>
+<td>Mid contest: 900, 900, 1000. Lighter home list</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Simulation, run-length encoding, string scanning</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Constructive patterns</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Parity and invariants. Number theory 2: modular arithmetic</td>
+<td>1000</td>
+<td>Two of the home problems are number theory</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Prefix sums and precomputation</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Two pointers and the sliding window</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Bits and subsets; working backwards</td>
+<td>1000, a few 1100</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Revision, contest strategy, final contest</td>
+<td>900, 1000, 1100</td>
+<td>Final contest: 900, 1000, 1000, 1100</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Slots each week</h2>
+<p>16 = <strong>4 contest + 12 home</strong>. Home: all 12 are <code class="notranslate">ladder</code> from <code class="notranslate">Wnn_home.csv</code> (in weeks 7 and 11 mark two of them <code class="notranslate">topic</code>). <strong>Core = the 4 contest + 6 home. Extra = 6 home.</strong> Put the lower-rated and code-read problems in Core.<br>
+Week 8: home list is 8 (4 core, 4 extra), all revision. Week 15: home list is 8.</p>
+<p><code class="notranslate">W00_C_taster.csv</code> is for the lead only: pick 20 very easy 800s that the C course gives in its last four weeks.</p>
+<h2>Marks (proposed; department pattern is CIE 70 = attendance 10 + continuous 60, final 30)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+<td>Department rule</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td>20</td>
+<td>13 contests, best 10 count, 2 each</td>
+<td>1 for solving one, 2 for solving three. Supervised</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td>15</td>
+<td>1 a week</td>
+<td>Read from the Codeforces handle on Sunday night. All-or-nothing for the week</td>
+</tr>
+<tr>
+<td>Viva on your own code</td>
+<td>10</td>
+<td>weeks 6 and 12</td>
+<td>Explain two of your own solves. A solve you cannot explain is struck, with that week's mark</td>
+</tr>
+<tr>
+<td>Mid contest</td>
+<td>15</td>
+<td>week 8</td>
+<td>900, 900, 1000</td>
+</tr>
+<tr>
+<td>Final contest</td>
+<td>30</td>
+<td>week 15</td>
+<td>900, 1000, 1000, 1100</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rules to print in week 1: an exam not sat scores zero, with one make-up sitting in week 15 on a certificate. One Codeforces handle, never changed. The running total is published every Monday and can be disputed that week only. Extra problems earn no marks; they are what an A+ student does, and they show on the tracker.</p>
+<h2>Who does what</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Session</th>
+<th>Chunk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">lead</code></td>
+<td><code class="notranslate">00_Course_Plan.md</code>, <code class="notranslate">Lab_Manual.md</code>, and <code class="notranslate">C_Taster_20.md</code> from <code class="notranslate">W00_C_taster.csv</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">w01-02</code> … <code class="notranslate">w13-14</code></td>
+<td>Two weeks each: <code class="notranslate">weeks/Wnn.md</code> + <code class="notranslate">weeks/Wnn.json</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">w15</code></td>
+<td>Week 15, plus <code class="notranslate">Exam_Bank.md</code>: two spare mid sets and two spare final sets, taken only from <code class="notranslate">W08_home.csv</code> and <code class="notranslate">W15_home.csv</code> rows you did not use, plus a one-page revision sheet of the term's techniques</td>
+</tr>
+<tr>
+<td><code class="notranslate">contests</code></td>
+<td><code class="notranslate">contests/C01 … C15</code> (<code class="notranslate">.md</code> + <code class="notranslate">.json</code>), 4 problems each from <code class="notranslate">Wnn_contest.csv</code>, and <code class="notranslate">contests/TA_Guide.md</code></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

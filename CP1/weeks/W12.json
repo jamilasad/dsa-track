@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 12,
+ "topic": "Prefix sums and precomputation",
+ "band": "1000",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1277A",
+   "title": "Happy Birthday, Polycarp!",
+   "url": "https://codeforces.com/problemset/problem/1277/A",
+   "rating": "1000",
+   "trains": "Generate the 81 numbers made of one repeated digit, then count",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "893B",
+   "title": "Beautiful Divisors",
+   "url": "https://codeforces.com/problemset/problem/893/B",
+   "rating": "1000",
+   "trains": "Generate the few special numbers first, then test each as a divisor",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "620B",
+   "title": "Grandfather Dovlet’s calculator",
+   "url": "https://codeforces.com/problemset/problem/620/B",
+   "rating": "1000",
+   "trains": "A small table of segments per digit, then sum over the range",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "357A",
+   "title": "Group of Students",
+   "url": "https://codeforces.com/problemset/problem/357/A",
+   "rating": "1000",
+   "trains": "Move a cut point and keep a running sum for both groups",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1469B",
+   "title": "Red and Blue",
+   "url": "https://codeforces.com/problemset/problem/1469/B",
+   "rating": "1000",
+   "trains": "The best prefix sum of each of two arrays",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "978C",
+   "title": "Letters",
+   "url": "https://codeforces.com/problemset/problem/978/C",
+   "rating": "1000",
+   "trains": "Prefix sums of block sizes, then find the block of each query",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "14B",
+   "title": "Young Photographer",
+   "url": "https://codeforces.com/problemset/problem/14/B",
+   "rating": "1000",
+   "trains": "Overlap of many segments: largest left end, smallest right end",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1374C",
+   "title": "Move Brackets",
+   "url": "https://codeforces.com/problemset/problem/1374/C",
+   "rating": "1000",
+   "trains": "Running balance and its minimum",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "777A",
+   "title": "Shell Game",
+   "url": "https://codeforces.com/problemset/problem/777/A",
+   "rating": "1000",
+   "trains": "Swaps repeat with period six, so reduce n mod 6 (week 11 link)",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "742A",
+   "title": "Arpa’s hard exam and Mehrdad’s naive cheat",
+   "url": "https://codeforces.com/problemset/problem/742/A",
+   "rating": "1000",
+   "trains": "Last digits repeat with period four (week 11 link)",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1237A",
+   "title": "Balanced Rating Changes",
+   "url": "https://codeforces.com/problemset/problem/1237/A",
+   "rating": "1000",
+   "trains": "Halve the numbers and alternate the rounding on odds (parity)",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1447B",
+   "title": "Numbers Box",
+   "url": "https://codeforces.com/problemset/problem/1447/B",
+   "rating": "1000",
+   "trains": "The parity of the count of negatives never changes (invariant)",
+   "source": "code-read bank"
+  }
+ ]
+}

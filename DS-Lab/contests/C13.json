@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 13,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "2228B",
+   "title": "Remilia Plays Soku",
+   "url": "https://codeforces.com/problemset/problem/2228/B",
+   "rating": "1100",
+   "trains": "tags: games, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2183B",
+   "title": "Yet Another MEX Problem",
+   "url": "https://codeforces.com/problemset/problem/2183/B",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "2146B",
+   "title": "Merging the Sets",
+   "url": "https://codeforces.com/problemset/problem/2146/B",
+   "rating": "1100",
+   "trains": "tags: greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

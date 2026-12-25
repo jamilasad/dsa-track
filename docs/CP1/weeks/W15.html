@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 15 — Revision, contest strategy, final contest · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W15.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W15</div>
+<div class="weeknav"><a href="W14.html">← Week 14</a><a href="../contests/C15.html">Thursday contest 15</a><a href="../Task_List.html">Task list</a></div>
+<main>
+<h1>CSE-1230 · Week 15 — Revision, contest strategy, final contest</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>look at the limits of a problem and name two or three techniques to try;</li>
+<li>follow a fixed time plan in a two-hour contest;</li>
+<li>find a wrong answer with small tests, without guessing.</li>
+</ul>
+<p>No new technique is taught this week.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Final contest rules: time, place, one handle, what is allowed. Answer questions</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: read the limits, then choose a technique</td>
+</tr>
+<tr>
+<td>30–50</td>
+<td>Idea 2: the two-hour contest plan</td>
+</tr>
+<tr>
+<td>50–70</td>
+<td>Idea 3: what to do after "Wrong answer"</td>
+</tr>
+<tr>
+<td>70–110</td>
+<td>Class task (section 3)</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Each student writes down their weakest topic and one old problem to solve again</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 — read the limits first</h3>
+<p>Count one simple operation as one step. About 10^8 steps fit in one second. This is a rough rule.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Limit on n</th>
+<th>What usually fits</th>
+<th>Techniques from this course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>up to about 500</td>
+<td>n³</td>
+<td>Three loops</td>
+</tr>
+<tr>
+<td>up to about 5000</td>
+<td>n²</td>
+<td>Fix one variable, loop the other</td>
+</tr>
+<tr>
+<td>up to about 2·10^5</td>
+<td>n or n log n</td>
+<td>One scan, sort then scan, <code class="notranslate">map</code>, prefix sums, two pointers</td>
+</tr>
+<tr>
+<td>up to about 10^12 (one number)</td>
+<td>√n</td>
+<td>Divisors, prime check</td>
+</tr>
+<tr>
+<td>up to about 10^18 (one number)</td>
+<td>a formula, or a loop over the digits</td>
+<td>Casework, parity, gcd</td>
+</tr>
+</tbody>
+</table></div>
+<p>If there are many test cases, look for the limit on the sum of n. If there is none, multiply by the number of tests.</p>
+<p>Then ask what the statement is about:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>The problem talks about</th>
+<th>Try first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum of a segment, many questions</td>
+<td>Prefix sums</td>
+</tr>
+<tr>
+<td>"How many times", "distinct"</td>
+<td>Counter array, <code class="notranslate">map</code>, <code class="notranslate">set</code></td>
+</tr>
+<tr>
+<td>The order does not matter</td>
+<td>Sort, then one scan</td>
+</tr>
+<tr>
+<td>Equal characters side by side</td>
+<td>Runs</td>
+</tr>
+<tr>
+<td>"Can we reach", "is it possible"</td>
+<td>Parity, or something that never changes</td>
+</tr>
+<tr>
+<td>"Print any answer"</td>
+<td>Build a simple pattern for small n, then extend it</td>
+</tr>
+<tr>
+<td>Best contiguous part with a limit</td>
+<td>Sliding window</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 2 — the two-hour plan</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Time</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10 min</td>
+<td>Read all the problems. Write one line for each: the limits and a first idea</td>
+</tr>
+<tr>
+<td>10–35 min</td>
+<td>Solve the easiest one. Test the samples before you submit</td>
+</tr>
+<tr>
+<td>35–100 min</td>
+<td>Take the next easiest. If there is no progress for 20 minutes, change problem</td>
+</tr>
+<tr>
+<td>100–115 min</td>
+<td>Go back to the problem that is closest to finished</td>
+</tr>
+<tr>
+<td>Last 5 min</td>
+<td>Submit only code that passes the samples. Start nothing new</td>
+</tr>
+</tbody>
+</table></div>
+<p>Problems are ordered by expected difficulty. That order can be wrong for you. The number of people who solved each one is a good guide.</p>
+<h3>Idea 3 — after "Wrong answer"</h3>
+<p>Check in this order:</p>
+<ol>
+<li>Is a sum or a product larger than an <code class="notranslate">int</code> can hold? Use <code class="notranslate">long long</code>.</li>
+<li>Try n = 1. Try all values equal. Try the smallest and the largest values.</li>
+<li>Are arrays and counters cleared for each test case?</li>
+<li>Does a loop read <code class="notranslate">a[i+1]</code> or <code class="notranslate">a[i-1]</code> outside the array?</li>
+<li>Is the last run or last group counted after the loop ends?</li>
+<li>Read the statement again, slowly.</li>
+<li>Write a slow brute force and compare the two on small random inputs (week 8).</li>
+</ol>
+<p>Worked example for point 5. Print the length of the longest run of equal characters.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    string s;
+    cin &gt;&gt; s;
+    <span class="pl-k">int</span> best = <span class="pl-c1">0</span>, run = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; (<span class="pl-k">int</span>)s.<span class="pl-c1">size</span>(); i++) {
+        <span class="pl-k">if</span> (i &gt; <span class="pl-c1">0</span> &amp;&amp; s[i] == s[i - <span class="pl-c1">1</span>]) run++;
+        <span class="pl-k">else</span> run = <span class="pl-c1">1</span>;
+        best = <span class="pl-c1">max</span>(best, run);   <span class="pl-c"><span class="pl-c">//</span> update every step, so the last run is counted</span>
+    }
+    cout &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Show the broken version too: move the <code class="notranslate">max</code> line inside the <code class="notranslate">else</code>, before <code class="notranslate">run = 1</code>. Ask the class for an input that breaks it. <code class="notranslate">abbb</code> does: the answer is 3, and the broken code prints 1.</p>
+<h2>3 · Class task</h2>
+<p><strong>Even numbers in a range.</strong> You are given n numbers and q questions. Each question gives l and r (positions start at 1). Print how many of the numbers at positions l to r are even. Then print the sum of those even numbers.</p>
+<p>Limits: n and q up to 2·10^5. Each number is from 1 to 10^9.</p>
+<p>Input:</p>
+<pre class="notranslate"><code class="notranslate">5 3
+4 7 2 9 6
+1 3
+2 2
+1 5
+</code></pre>
+<p>Output:</p>
+<pre class="notranslate"><code class="notranslate">2 6
+0 0
+3 12
+</code></pre>
+<p>This is the course's own task. It uses limits, parity, prefix sums and <code class="notranslate">long long</code> together.</p>
+<p>Steps:</p>
+<ol>
+<li>Write a brute force that loops from l to r for each question.</li>
+<li>Say why it is too slow: up to 2·10^5 × 2·10^5 = 4·10^10 steps.</li>
+<li>Write the fast version with two prefix arrays: a count and a sum.</li>
+<li>Compare the two versions on small inputs.</li>
+</ol>
+<p><strong>Done means:</strong> the sample matches, the sum is <code class="notranslate">long long</code>, each question is answered without a loop, and the student can say why <code class="notranslate">[l, r]</code> is <code class="notranslate">p[r] - p[l-1]</code>.</p>
+<p>Teacher's solution:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-c1">ios::sync_with_stdio</span>(<span class="pl-c1">false</span>);
+    cin.<span class="pl-c1">tie</span>(<span class="pl-c1">nullptr</span>);
+    <span class="pl-k">int</span> n, q;
+    cin &gt;&gt; n &gt;&gt; q;
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">cnt</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">sum</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> x;
+        cin &gt;&gt; x;
+        cnt[i] = cnt[i - <span class="pl-c1">1</span>];
+        sum[i] = sum[i - <span class="pl-c1">1</span>];
+        <span class="pl-k">if</span> (x % <span class="pl-c1">2</span> == <span class="pl-c1">0</span>) {
+            cnt[i]++;
+            sum[i] += x;
+        }
+    }
+    <span class="pl-k">while</span> (q--) {
+        <span class="pl-k">int</span> l, r;
+        cin &gt;&gt; l &gt;&gt; r;
+        cout &lt;&lt; cnt[r] - cnt[l - <span class="pl-c1">1</span>] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; sum[r] - sum[l - <span class="pl-c1">1</span>] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C15.md.</p>
+<h2>5 · Home task list</h2>
+<p>8 problems: 4 Core and 4 Extra. All are revision. Do the Core before the final contest on Thursday.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1971/C" rel="nofollow">1971C Clock and Strings</a></td>
+<td>900</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1941/C" rel="nofollow">1941C Rudolf and the Ugly String</a></td>
+<td>900</td>
+<td>tags: dp, greedy, strings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1927/B" rel="nofollow">1927B Following the String</a></td>
+<td>900</td>
+<td>tags: constructive algorithms, greedy, strings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2132/B" rel="nofollow">2132B The Secret Number</a></td>
+<td>900</td>
+<td>tags: math (not checked)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1359/A" rel="nofollow">1359A Berland Poker</a></td>
+<td>1000</td>
+<td>tags: brute force, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2123/C" rel="nofollow">2123C Prefix Min and Suffix Max</a></td>
+<td>1000</td>
+<td>tags: brute force, data structures (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2114/C" rel="nofollow">2114C Need More Arrays</a></td>
+<td>1000</td>
+<td>tags: dp, greedy (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2093/C" rel="nofollow">2093C Simple Repetition</a></td>
+<td>1000</td>
+<td>tags: math, number theory (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tags come from Codeforces and nobody here has checked them. Decide the technique yourself before you look at the tags.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can read the limits and say whether an n² solution will pass.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can name a technique to try for sums, counts, runs, parity and "print any answer".</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can follow the two-hour plan and leave a problem after 20 minutes without progress.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a small input that breaks a wrong solution.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain any of my own accepted solutions this term.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li><strong>Common mistakes:</strong> staying on one problem for an hour; using <code class="notranslate">int</code> for a sum; not clearing a counter between test cases; forgetting the last run after a loop.</li>
+<li><strong>Watch for:</strong> students who code before they read the limits. Ask them "what is n?" first.</li>
+<li><strong>Watch for:</strong> students who submit again and again after a wrong answer. Send them to the list in Idea 3.</li>
+<li><strong>If time is short:</strong> skip the first half of Idea 3 and keep the worked example. Do not skip the contest plan or the class task.</li>
+<li><strong>Home list:</strong> all 8 problems are known by their Codeforces tags only. Read each one before you give a hint.</li>
+<li><strong>Tag to note:</strong> 1941C and 2114C carry the tag "dp". CP1 does not teach DP. Both also carry the tag "greedy". Read them first and tell students which way to go.</li>
+<li><strong>Make-up sitting:</strong> it is also in this week, for students with a certificate. Spare sets are in <code class="notranslate">Exam_Bank.md</code>. Do not share that file with students.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

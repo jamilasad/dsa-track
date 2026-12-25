@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 02 — Prefix sums and difference arrays · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W02.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W02</div>
+<div class="weeknav"><a href="W01.html">← Week 1</a><a href="../contests/C02.html">Thursday contest 2</a><a href="../Task_List.html">Task list</a><a href="W03.html">Week 3 →</a></div>
+<main>
+<h1>CSE-2430 · Week 02 — Prefix sums and difference arrays</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can answer many range-sum questions in O(1) each. You can do the same on a grid. You can add a value to many ranges with a difference array. You can join a prefix sum with a map to find a subarray with a given sum.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Warm-up. n = 2 · 10^5 numbers and q = 2 · 10^5 range sums. How many steps does a loop per query take? (About 4 · 10^10. Too slow.)</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td><strong>Idea 1: prefix sum.</strong> Draw the array, write p under it, answer two queries by hand.</td>
+</tr>
+<tr>
+<td>25–40</td>
+<td><strong>Idea 1 on a grid.</strong> Draw the four rectangles.</td>
+</tr>
+<tr>
+<td>40–60</td>
+<td><strong>Idea 2: prefix sum with a set.</strong> Is there a subarray with sum k?</td>
+</tr>
+<tr>
+<td>60–75</td>
+<td><strong>Idea 3: difference array.</strong> Many range updates, then one pass.</td>
+</tr>
+<tr>
+<td>75–110</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Go through the common mistakes. Read the home list.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · Prefix sum</h3>
+<p>Let p[i] be the sum of the first i elements, with p[0] = 0. Then the sum from l to r is p[r] − p[l − 1]. Positions start at 1.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-en">p</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) p[i] = p[i - <span class="pl-c1">1</span>] + a[i];
+<span class="pl-k">long</span> <span class="pl-k">long</span> sum = p[r] - p[l - <span class="pl-c1">1</span>];</pre></div>
+<p>Trace a = 3 1 4 1 5. Then p = 0 3 4 8 9 14. The sum from 2 to 4 is 9 − 3 = 6.</p>
+<p><strong>On a grid.</strong> p[i][j] is the sum of the rectangle from (1, 1) to (i, j).</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">1</span>; j &lt;= m; j++)
+        p[i][j] = g[i][j] + p[i - <span class="pl-c1">1</span>][j] + p[i][j - <span class="pl-c1">1</span>] - p[i - <span class="pl-c1">1</span>][j - <span class="pl-c1">1</span>];
+
+<span class="pl-c"><span class="pl-c">//</span> rectangle from (r1, c1) to (r2, c2)</span>
+<span class="pl-k">long</span> <span class="pl-k">long</span> sum = p[r2][c2] - p[r1 - <span class="pl-c1">1</span>][c2] - p[r2][c1 - <span class="pl-c1">1</span>] + p[r1 - <span class="pl-c1">1</span>][c1 - <span class="pl-c1">1</span>];</pre></div>
+<p>The top-left part is taken away twice, so it is added back once.</p>
+<h3>Idea 2 · Prefix sum with a set</h3>
+<p>A subarray that ends at i has sum k when an earlier prefix equals p[i] − k. So keep the earlier prefixes in a set.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">hasSubarrayWithSum</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">long</span> <span class="pl-k">long</span> k) {
+    set&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; seen;
+    seen.<span class="pl-c1">insert</span>(<span class="pl-c1">0</span>);              <span class="pl-c"><span class="pl-c">//</span> the empty prefix</span>
+    <span class="pl-k">long</span> <span class="pl-k">long</span> p = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) {
+        p += x;
+        <span class="pl-k">if</span> (seen.<span class="pl-c1">count</span>(p - k)) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+        seen.<span class="pl-c1">insert</span>(p);
+    }
+    <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+}</pre></div>
+<p>Trace a = 2 −1 3, k = 2. The first prefix is 2, and 2 − 2 = 0 is in the set. The answer is yes.</p>
+<p>Then ask: what must we store to <strong>count</strong> the subarrays? What must we store to find the <strong>longest</strong> one? Do not answer. These are home problems.</p>
+<h3>Idea 3 · Difference array</h3>
+<p>To add v to every position from l to r, change only two cells. After all the updates, one prefix pass gives the final array.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-en">d</span>(n + <span class="pl-c1">2</span>, <span class="pl-c1">0</span>);
+<span class="pl-k">while</span> (q--) {
+    <span class="pl-k">int</span> l, r;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> v;
+    cin &gt;&gt; l &gt;&gt; r &gt;&gt; v;
+    d[l] += v;
+    d[r + <span class="pl-c1">1</span>] -= v;
+}
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) d[i] += d[i - <span class="pl-c1">1</span>];   <span class="pl-c"><span class="pl-c">//</span> d[i] is now the final value</span></pre></div>
+<p>Trace n = 5. Add 2 on 1–3 and add 5 on 3–4. The cells become 2 0 5 −2 −5. The prefix pass gives 2 2 7 5 0.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>You have</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fixed array, many range sums</td>
+<td>prefix sum</td>
+</tr>
+<tr>
+<td>Many range adds, then read at the end</td>
+<td>difference array</td>
+</tr>
+<tr>
+<td>Adds and sums mixed together</td>
+<td>neither one; it needs a stronger structure</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3 · Class task</h2>
+<p><strong>Busy counter.</strong> A shop is open for n minutes (1 ≤ n ≤ 2 · 10^5). There are q customers (1 ≤ q ≤ 2 · 10^5). Customer i stays from minute l to minute r, both included. Print two things:</p>
+<ol>
+<li>The largest number of customers in the shop at the same minute.</li>
+<li>The first minute when this happens.</li>
+</ol>
+<p>Input <code class="notranslate">6 3</code>, then <code class="notranslate">1 4</code>, <code class="notranslate">3 6</code>, <code class="notranslate">4 5</code>. Output <code class="notranslate">3 4</code>.</p>
+<p>Then write a slow version with two loops. Compare the two programs on 100 small random tests.</p>
+<p><strong>Done</strong> means: the sample is right, the fast version is O(n + q), and both versions agree on the random tests. The student can say why the second cell is r + 1 and not r.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C02.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is 10 problems: the 4 contest problems and rows 1–6 below. Extra is rows 7–12.</p>
+<p>Where a row says "not checked", only the Codeforces tags are known. The tags can be wrong.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1381/A1" rel="nofollow">1381A1 Prefix Flip (Easy Version)</a></td>
+<td>1300</td>
+<td>tags: constructive algorithms, data structures, strings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1365/C" rel="nofollow">1365C Rotation Matching</a></td>
+<td>1400</td>
+<td>Store the position of each value, then count how many values need the same shift</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2014/D" rel="nofollow">2014D Robert Hood and Mrs Hood</a></td>
+<td>1400</td>
+<td>tags: brute force, data structures, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/subarray-sum-equals-k/" rel="nofollow">LC 560 Subarray Sum Equals K</a></td>
+<td>Medium</td>
+<td>Prefix sum with a map of counts</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/car-pooling/" rel="nofollow">LC 1094 Car Pooling</a></td>
+<td>Medium</td>
+<td>Difference array over the stops</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1652" rel="nofollow">Forest Queries (CSES, Range Queries)</a></td>
+<td>own</td>
+<td>Prefix sum on a grid</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/276/C" rel="nofollow">276C Little Girl and Maximum Sum</a></td>
+<td>1500</td>
+<td>Difference array to count how often each position is used, then sort both and pair big with big</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1426/D" rel="nofollow">1426D Non-zero Segments</a></td>
+<td>1500</td>
+<td>tags: constructive algorithms, data structures, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1234/D" rel="nofollow">1234D Distinct Characters Queries</a></td>
+<td>1600</td>
+<td>tags: data structures (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/contiguous-array/" rel="nofollow">LC 525 Contiguous Array</a></td>
+<td>Medium</td>
+<td>Prefix sum with the first position of each value</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/product-of-array-except-self/" rel="nofollow">LC 238 Product of Array Except Self</a></td>
+<td>Medium</td>
+<td>Prefix products and suffix products</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1662" rel="nofollow">Subarray Divisibility (CSES, Sorting and Searching)</a></td>
+<td>own</td>
+<td>Count equal prefix remainders; fix negative remainders</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Hints for the LeetCode rows</h3>
+<ul>
+<li><strong>LC 560:</strong> use the class idea with a map. Store how many times each prefix has appeared. Start with prefix 0 seen once.</li>
+<li><strong>LC 1094:</strong> a passenger leaves at <code class="notranslate">to</code>, so the seat is free at <code class="notranslate">to</code>. Subtract at <code class="notranslate">to</code>, not at <code class="notranslate">to + 1</code>.</li>
+<li><strong>LC 525:</strong> count a 0 as −1. Then you need the longest subarray with sum 0. Store the first position of each prefix.</li>
+<li><strong>LC 238:</strong> the answer at i is (product on the left) × (product on the right). Do not divide.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a prefix sum with p[0] = 0 and get the ends right the first time.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the grid version and explain the part that is added back.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can add a value to many ranges with a difference array.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a subarray with sum k with one pass and a set or a map.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when I need a prefix sum and when I need a difference array.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Using r in place of r + 1 in the difference array. Ask for a trace with one update of length 1.</li>
+<li>Making the array too small. It needs n + 2 cells, because r + 1 can be n + 1.</li>
+<li>Forgetting the empty prefix 0 in Idea 2. Then a subarray that starts at the first element is missed.</li>
+<li>Putting the new prefix in the set before the check. With k = 0 this always says yes.</li>
+<li>Keeping prefix sums in <code class="notranslate">int</code>.</li>
+<li>Using a sliding window for LC 560. The array can have negative numbers, so the window does not work.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>LC 1094 and the class task end their ranges in different ways. Ask each student to say if the right end is included.</li>
+<li>A student who missed tasks in the week 1 test should do the Core first and leave the Extra.</li>
+</ul>
+<p><strong>If time is short:</strong> show the grid picture and leave the grid code for home. <em>Forest Queries</em> practises it. Do not skip the difference array. It is the new skill at 1400.</p>
+<p><strong>Ladder rows:</strong> only 1365C and 276C have been checked against accepted code. The other rows come from the Codeforces tags, so they may not use this week's topic. 276C is the best ladder problem for this week. Give it first to a student who finishes the Core.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

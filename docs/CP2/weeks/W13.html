@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 13 — DP 2: grids and strings; a first bitmask DP · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W13.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W13</div>
+<div class="weeknav"><a href="W12.html">← Week 12</a><a href="../contests/C13.html">Thursday contest 13</a><a href="../Task_List.html">Task list</a><a href="W14.html">Week 14 →</a></div>
+<main>
+<h1>CSE-2430 · Week 13 — DP 2: grids and strings; a first bitmask DP</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>write a grid DP and say in what order the cells are filled;</li>
+<li>use one two-string table for three kinds of answer: a minimum, a yes/no, and a count;</li>
+<li>write a DP whose state is a set, stored as the bits of an integer.</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<p>DP was taught in the Algorithms course. Do not teach it again from zero. Practise it.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Questions from last week's list</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: grid DP and the fill order</td>
+</tr>
+<tr>
+<td>30–50</td>
+<td>Idea 2: one table for two strings</td>
+</tr>
+<tr>
+<td>50–75</td>
+<td>Idea 3: a set as a number</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Home list and Thursday contest</td>
+</tr>
+</tbody>
+</table></div>
+<p>For every DP, the student answers four questions before typing:</p>
+<ol>
+<li>What does <code class="notranslate">dp[...]</code> mean, in one sentence?</li>
+<li>Which smaller states does it use?</li>
+<li>What are the start values?</li>
+<li>In what order do I fill it, and where is the answer?</li>
+</ol>
+<h3>Idea 1 · Grid DP and the fill order (20 min)</h3>
+<p>A grid has coins in each cell. A cell with <code class="notranslate">-1</code> is blocked. You start at the top left. You move only right or down. Collect as many coins as you can on the way to the bottom right.</p>
+<p><code class="notranslate">dp[i][j]</code> = the most coins on a path that ends at cell <code class="notranslate">(i, j)</code>. The path came from above or from the left.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-k">int</span> <span class="pl-c1">NO</span> = -<span class="pl-c1">1000000000</span>;        <span class="pl-c"><span class="pl-c">//</span> "this cell cannot be reached"</span>
+vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-en">dp</span>(n, vector&lt;<span class="pl-k">int</span>&gt;(m, <span class="pl-c1">NO</span>));
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">0</span>; j &lt; m; j++) {
+        <span class="pl-k">if</span> (a[i][j] == -<span class="pl-c1">1</span>) <span class="pl-k">continue</span>;
+        <span class="pl-k">if</span> (i == <span class="pl-c1">0</span> &amp;&amp; j == <span class="pl-c1">0</span>) { dp[i][j] = a[i][j]; <span class="pl-k">continue</span>; }
+        <span class="pl-k">int</span> best = <span class="pl-c1">NO</span>;
+        <span class="pl-k">if</span> (i &gt; <span class="pl-c1">0</span>) best = <span class="pl-c1">max</span>(best, dp[i-<span class="pl-c1">1</span>][j]);
+        <span class="pl-k">if</span> (j &gt; <span class="pl-c1">0</span>) best = <span class="pl-c1">max</span>(best, dp[i][j-<span class="pl-c1">1</span>]);
+        <span class="pl-k">if</span> (best != <span class="pl-c1">NO</span>) dp[i][j] = best + a[i][j];
+    }</pre></div>
+<p>Fill this one by hand. <code class="notranslate">X</code> is blocked. <code class="notranslate">–</code> cannot be reached.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Grid</th>
+<th>dp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">1 2 X</code></td>
+<td><code class="notranslate">1 3 X</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">3 X 4</code></td>
+<td><code class="notranslate">4 X –</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">1 5 2</code></td>
+<td><code class="notranslate">5 10 12</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The cell with 4 is free, but no path reaches it. This is why we need <code class="notranslate">NO</code>. The value 0 would be wrong.</p>
+<p><strong>Ask:</strong> what if we may move in all four directions, but only to a larger number? Now there is no simple loop order. Use DFS and store the answer of each cell. It cannot go round in a circle, because the numbers always grow. This is the idea of LC 329.</p>
+<h3>Idea 2 · One table for two strings (20 min)</h3>
+<p><code class="notranslate">dp[i][j]</code> is about the first <code class="notranslate">i</code> letters of <code class="notranslate">a</code> and the first <code class="notranslate">j</code> letters of <code class="notranslate">b</code>. Look at the last letters. Decide what to do with them.</p>
+<p><strong>Edit distance.</strong> You may insert, delete or change one letter. Find the fewest steps that turn <code class="notranslate">a</code> into <code class="notranslate">b</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> n = a.size(), m = b.size();
+vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-en">dp</span>(n + <span class="pl-c1">1</span>, vector&lt;<span class="pl-k">int</span>&gt;(m + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>));
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt;= n; i++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">0</span>; j &lt;= m; j++) {
+        <span class="pl-k">if</span> (i == <span class="pl-c1">0</span>) dp[i][j] = j;
+        <span class="pl-k">else</span> <span class="pl-k">if</span> (j == <span class="pl-c1">0</span>) dp[i][j] = i;
+        <span class="pl-k">else</span> <span class="pl-k">if</span> (a[i-<span class="pl-c1">1</span>] == b[j-<span class="pl-c1">1</span>]) dp[i][j] = dp[i-<span class="pl-c1">1</span>][j-<span class="pl-c1">1</span>];
+        <span class="pl-k">else</span> dp[i][j] = <span class="pl-c1">1</span> + <span class="pl-c1">min</span>({dp[i-<span class="pl-c1">1</span>][j], dp[i][j-<span class="pl-c1">1</span>], dp[i-<span class="pl-c1">1</span>][j-<span class="pl-c1">1</span>]});
+    }</pre></div>
+<p>Test it: <code class="notranslate">kitten</code> and <code class="notranslate">sitting</code> give 3. <code class="notranslate">cat</code> and <code class="notranslate">cut</code> give 1.</p>
+<p>The same table shape gives other answers. Only the meaning and the join change.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Question</th>
+<th>Type of <code class="notranslate">dp</code></th>
+<th>How to join the choices</th>
+<th>Empty strings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fewest steps?</td>
+<td><code class="notranslate">int</code></td>
+<td><code class="notranslate">min</code></td>
+<td>0</td>
+</tr>
+<tr>
+<td>Is it possible?</td>
+<td><code class="notranslate">bool</code></td>
+<td><code class="notranslate">or</code></td>
+<td>true</td>
+</tr>
+<tr>
+<td>How many ways?</td>
+<td><code class="notranslate">long long</code></td>
+<td><code class="notranslate">+</code></td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 3 · A set as a number (25 min)</h3>
+<p>There are <code class="notranslate">n</code> people and <code class="notranslate">n</code> jobs. <code class="notranslate">cost[i][j]</code> is the cost when person <code class="notranslate">i</code> does job <code class="notranslate">j</code>. Each person does one job. Each job is done once. Find the smallest total. Here <code class="notranslate">n</code> is at most 20.</p>
+<p><strong>Ask first.</strong> Trying every order takes <code class="notranslate">n!</code> steps. For <code class="notranslate">n = 20</code> that is about 2 · 10^18. What do we need to remember about the people who already chose? Only <strong>which jobs are taken</strong>. The order does not matter.</p>
+<p>Store the taken jobs as bits. For 4 jobs, <code class="notranslate">mask = 0101</code> means jobs 0 and 2 are taken.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Need</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is job <code class="notranslate">j</code> in the set?</td>
+<td><code class="notranslate">mask &amp; (1 &lt;&lt; j)</code></td>
+</tr>
+<tr>
+<td>Add job <code class="notranslate">j</code></td>
+<td><code class="notranslate">mask | (1 &lt;&lt; j)</code></td>
+</tr>
+<tr>
+<td>How many are in the set?</td>
+<td><code class="notranslate">__builtin_popcount(mask)</code></td>
+</tr>
+<tr>
+<td>The full set</td>
+<td><code class="notranslate">(1 &lt;&lt; n) - 1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code class="notranslate">dp[mask]</code> = the smallest cost when the first people have taken exactly the jobs in <code class="notranslate">mask</code>. The next person is the number of 1 bits in <code class="notranslate">mask</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-k">int</span> <span class="pl-c1">INF</span> = <span class="pl-c1">1000000000</span>;
+vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">dp</span>(<span class="pl-c1">1</span> &lt;&lt; n, <span class="pl-c1">INF</span>);
+dp[<span class="pl-c1">0</span>] = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> mask = <span class="pl-c1">0</span>; mask &lt; (<span class="pl-c1">1</span> &lt;&lt; n); mask++) {
+    <span class="pl-k">int</span> person = <span class="pl-c1">__builtin_popcount</span>(mask);
+    <span class="pl-k">if</span> (person == n) <span class="pl-k">continue</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> job = <span class="pl-c1">0</span>; job &lt; n; job++) {
+        <span class="pl-k">if</span> (mask &amp; (<span class="pl-c1">1</span> &lt;&lt; job)) <span class="pl-k">continue</span>;
+        <span class="pl-k">int</span> next = mask | (<span class="pl-c1">1</span> &lt;&lt; job);
+        dp[next] = <span class="pl-c1">min</span>(dp[next], dp[mask] + cost[person][job]);
+    }
+}
+<span class="pl-c"><span class="pl-c">//</span> the answer is dp[(1 &lt;&lt; n) - 1]</span></pre></div>
+<p>Dry run with costs <code class="notranslate">3 2 7</code>, <code class="notranslate">5 1 3</code>, <code class="notranslate">2 7 2</code>. The answer is 6 (3 + 1 + 2).</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>mask</th>
+<th>000</th>
+<th>001</th>
+<th>010</th>
+<th>011</th>
+<th>100</th>
+<th>101</th>
+<th>110</th>
+<th>111</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dp</td>
+<td>0</td>
+<td>3</td>
+<td>2</td>
+<td>4</td>
+<td>7</td>
+<td>6</td>
+<td>5</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Order.</strong> Adding a job makes the number larger. So counting <code class="notranslate">mask</code> upwards is a correct order.</p>
+<p><strong>Time.</strong> 2^n · n. For <code class="notranslate">n = 20</code> this is about 20 million steps. When a limit says <code class="notranslate">n &lt;= 20</code>, think of a mask.</p>
+<p><strong>A mask without DP.</strong> Sometimes you only list all subsets. Codeforces 962C (Make a Square, 1400) tries every set of digits to delete and tests what is left. Show it if there is time.</p>
+<h2>3 · Class task</h2>
+<p><strong>Visit every shop.</strong> There are <code class="notranslate">n</code> shops, numbered from 0. <code class="notranslate">d[i][j]</code> is the time to go from shop <code class="notranslate">i</code> to shop <code class="notranslate">j</code>. Start at shop 0. Visit every shop exactly once. You do not come back. Print the smallest total time.</p>
+<p>Limits: <code class="notranslate">1 &lt;= n &lt;= 15</code>, <code class="notranslate">0 &lt;= d[i][j] &lt;= 1000</code>.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">4</code>, then rows <code class="notranslate">0 2 3 9</code>, <code class="notranslate">2 0 2 1</code>, <code class="notranslate">3 2 0 9</code>, <code class="notranslate">9 1 9 0</code></td>
+<td><code class="notranslate">6</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The best route is 0 → 2 → 1 → 3, which costs 3 + 2 + 1. "Always go to the nearest shop" gives 0 → 1 → 3 → 2, which costs 12.</p>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>the student can say the state aloud: <code class="notranslate">dp[mask][last]</code> = smallest time when the visited shops are <code class="notranslate">mask</code> and we stand at <code class="notranslate">last</code>;</li>
+<li>the sample gives 6, and <code class="notranslate">n = 1</code> gives 0;</li>
+<li>the student can say why <code class="notranslate">dp[mask]</code> alone is not enough;</li>
+<li>the student can say the time: 2^n · n · n.</li>
+</ul>
+<p>Core of the answer, for the teacher:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-en">dp</span>(<span class="pl-c1">1</span> &lt;&lt; n, vector&lt;<span class="pl-k">int</span>&gt;(n, <span class="pl-c1">INF</span>));
+dp[<span class="pl-c1">1</span>][<span class="pl-c1">0</span>] = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> mask = <span class="pl-c1">1</span>; mask &lt; (<span class="pl-c1">1</span> &lt;&lt; n); mask++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> last = <span class="pl-c1">0</span>; last &lt; n; last++) {
+        <span class="pl-k">if</span> (dp[mask][last] == <span class="pl-c1">INF</span>) <span class="pl-k">continue</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> to = <span class="pl-c1">0</span>; to &lt; n; to++) {
+            <span class="pl-k">if</span> (mask &amp; (<span class="pl-c1">1</span> &lt;&lt; to)) <span class="pl-k">continue</span>;
+            <span class="pl-k">int</span> next = mask | (<span class="pl-c1">1</span> &lt;&lt; to);
+            dp[next][to] = <span class="pl-c1">min</span>(dp[next][to], dp[mask][last] + d[last][to]);
+        }
+    }
+<span class="pl-c"><span class="pl-c">//</span> the answer is the smallest value in dp[(1 &lt;&lt; n) - 1]</span></pre></div>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C13.md</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1660/C" rel="nofollow">1660C Get an Even String</a></td>
+<td>1300</td>
+<td>tags: dp, greedy, strings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/550/B" rel="nofollow">550B Preparing Olympiad</a></td>
+<td>1400</td>
+<td>tags: bitmasks, brute force (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1095/C" rel="nofollow">1095C Powers Of Two</a></td>
+<td>1400</td>
+<td>Binary form of n: count the 1 bits, then split a power of two into two halves (not a bitmask DP)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/delete-operation-for-two-strings/" rel="nofollow">LC 583 Delete Operation for Two Strings</a></td>
+<td>Medium</td>
+<td>Two-string table; keep the longest common part</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/interleaving-string/" rel="nofollow">LC 97 Interleaving String</a></td>
+<td>Medium</td>
+<td>Two-string table with a yes/no answer; it is also a grid walk</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1690" rel="nofollow">CSES 1690 Hamiltonian Flights (CSES, Graph Algorithms)</a></td>
+<td>—</td>
+<td>Bitmask DP with the last city; the class task, but counting routes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/455/A" rel="nofollow">455A Boredom</a></td>
+<td>1500</td>
+<td>tags: dp (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1385/D" rel="nofollow">1385D a-Good String</a></td>
+<td>1500</td>
+<td>tags: bitmasks, brute force, divide and conquer, dp, implementation (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/706/C" rel="nofollow">706C Hard problem</a></td>
+<td>1600</td>
+<td>tags: dp, strings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/longest-increasing-path-in-a-matrix/" rel="nofollow">LC 329 Longest Increasing Path in a Matrix</a></td>
+<td>Hard</td>
+<td>Grid DP with no fixed loop order; DFS with memory</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/distinct-subsequences/" rel="nofollow">LC 115 Distinct Subsequences</a></td>
+<td>Hard</td>
+<td>Two-string table that counts ways</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1653" rel="nofollow">CSES 1653 Elevator Rides (CSES, Dynamic Programming)</a></td>
+<td>—</td>
+<td>Bitmask DP that stores a pair: rides, and weight in the last ride</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do the Core first. A good order is LC 583, LC 97, CSES 1690, then the ladder. Do CSES 1690 soon after the class task, because the state is the same.</p>
+<p>"Not checked" means that only the Codeforces tags are known. Tags are sometimes wrong. Do not trust the tag as a hint.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what <code class="notranslate">dp[i][j]</code> means in one sentence before I write code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why a cell that cannot be reached must not hold 0.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can change a two-string table from "minimum" to "yes/no" and to "how many ways".</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can test a bit, add a bit and count the bits of a mask.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write <code class="notranslate">dp[mask][last]</code> and give its time.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Grid: the first row and first column read outside the array.</li>
+<li>Strings: mixing row <code class="notranslate">i</code> of the table with letter <code class="notranslate">a[i-1]</code>.</li>
+<li>Counting: the start value for empty strings is 0. It must be 1.</li>
+<li>Mask: writing <code class="notranslate">mask &amp; 1 &lt;&lt; j == 0</code>. The <code class="notranslate">==</code> is done first. Write <code class="notranslate">(mask &amp; (1 &lt;&lt; j)) == 0</code>.</li>
+<li>Mask: using <code class="notranslate">1 &lt;&lt; n</code> states when <code class="notranslate">n</code> is 30 or more. The array does not fit.</li>
+</ul>
+<p><strong>Hints for the home list</strong></p>
+<ul>
+<li>LC 583: the letters that stay form the longest common subsequence. The answer is <code class="notranslate">n + m - 2 * LCS</code>.</li>
+<li>LC 97: <code class="notranslate">dp[i][j]</code> = can the first <code class="notranslate">i</code> letters of <code class="notranslate">s1</code> and the first <code class="notranslate">j</code> of <code class="notranslate">s2</code> make the first <code class="notranslate">i + j</code> of <code class="notranslate">s3</code>? Check the lengths first.</li>
+<li>CSES 1690: count routes, so join with <code class="notranslate">+</code> and take the modulo. Every route ends at the last city. Skip masks that contain the last city but are not full. Two cities can have more than one flight between them.</li>
+<li>1095C: <code class="notranslate">n</code> needs at least as many powers as it has 1 bits, and at most <code class="notranslate">n</code> powers. Between these limits, split a power into two halves until there are <code class="notranslate">k</code>. Codeforces tags it "bitmasks", but there is no subset DP in it.</li>
+<li>LC 329: DFS from each cell, and store the answer of each cell.</li>
+<li>LC 115: if the letters match, add two cases: use this letter, or skip it. If they do not match, only skip.</li>
+<li>CSES 1653: for each mask store the pair (rides, weight in the last ride). A smaller pair is better.</li>
+<li>For the other ladder problems, read the problem and the editorial before you give a hint.</li>
+</ul>
+<p><strong>What to watch.</strong> Many students start typing at once. Ask for the one-sentence meaning first. If they cannot say it, the code will not work.</p>
+<p><strong>If time is short.</strong> Cut Idea 2 to the small table of three questions, because edit distance is known from Algorithms. Keep Idea 3 and the class task in full. They are the new part.</p>
+<p><strong>Weaker group.</strong> Use the assignment code from Idea 3 as the class task, typed from a blank file. Give "Visit every shop" as homework.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

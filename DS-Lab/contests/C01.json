@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 1,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "732B",
+   "title": "Cormen --- The Best Friend Of a Man",
+   "url": "https://codeforces.com/problemset/problem/732/B",
+   "rating": "1000",
+   "trains": "Fix violations at the latest possible position",
+   "source": "code-read band"
+  },
+  {
+   "slot": "B",
+   "id": "2132C1",
+   "title": "The Cunning Seller (easy version)",
+   "url": "https://codeforces.com/problemset/problem/2132/C1",
+   "rating": "1000",
+   "trains": "tags: greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "2051C",
+   "title": "Preparing for the Exam",
+   "url": "https://codeforces.com/problemset/problem/2051/C",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

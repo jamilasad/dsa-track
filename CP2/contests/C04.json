@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 4,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "2242C",
+   "title": "Unstable Elements",
+   "url": "https://codeforces.com/problemset/problem/2242/C",
+   "rating": "1300",
+   "trains": "tags: brute force, data structures, implementation, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "982B",
+   "title": "Bus of Characters",
+   "url": "https://codeforces.com/problemset/problem/982/B",
+   "rating": "1300",
+   "trains": "tags: data structures, greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1679C",
+   "title": "Rooks Defenders",
+   "url": "https://codeforces.com/problemset/problem/1679/C",
+   "rating": "1400",
+   "trains": "tags: data structures, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "845C",
+   "title": "Two TVs",
+   "url": "https://codeforces.com/problemset/problem/845/C",
+   "rating": "1500",
+   "trains": "tags: data structures, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

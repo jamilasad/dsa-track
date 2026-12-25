@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 14 — Heaps and top-K, tries, bit tricks; interview craft · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W14.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W14</div>
+<div class="weeknav"><a href="W13.html">← Week 13</a><a href="../contests/C14.html">Thursday contest 14</a><a href="../Task_List.html">Task list</a><a href="W15.html">Week 15 →</a></div>
+<main>
+<h1>CSE-2430 · Week 14 — Heaps and top-K, tries, bit tricks; interview craft</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>keep the best <code class="notranslate">k</code> items of a long list with a heap of size <code class="notranslate">k</code>;</li>
+<li>build a trie and use it for prefix questions;</li>
+<li>use xor and single bits to replace a slow loop;</li>
+<li>solve one Medium problem aloud, in the six interview steps.</li>
+</ul>
+<p><strong>Mock interviews start this week.</strong> They carry 10 marks over weeks 14 and 15.</p>
+<h2>2 · In class (2 hours)</h2>
+<p>Heaps and tries were taught in Data Structures. Here the student chooses the right one and explains the choice.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Questions from last week's list</td>
+</tr>
+<tr>
+<td>5–20</td>
+<td>Idea 1: top-K with a small heap</td>
+</tr>
+<tr>
+<td>20–40</td>
+<td>Idea 2: trie</td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>Idea 3: bit tricks</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Interview craft: the teacher solves one problem aloud</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Home list, contest, mock interview times</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · Top-K with a small heap (15 min)</h3>
+<p><strong>Ask first.</strong> We read one million numbers. We need only the 3 largest. Must we sort everything? Which of our 3 numbers do we throw away when a better one comes?</p>
+<p>We throw away the <strong>smallest</strong> of the three. So we need a heap with the smallest on top.</p>
+<pre lang="cpp" class="notranslate"><code class="notranslate">priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;   // smallest on top
+for (int x : a) {
+    pq.push(x);
+    if ((int)pq.size() &gt; k) pq.pop();
+}
+// pq now holds the k largest; pq.top() is the k-th largest
+</code></pre>
+<p>For <code class="notranslate">5 1 9 3 7 2</code> with <code class="notranslate">k = 3</code>:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>read</th>
+<th>5</th>
+<th>1</th>
+<th>9</th>
+<th>3</th>
+<th>7</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>heap after</td>
+<td>5</td>
+<td>1 5</td>
+<td>1 5 9</td>
+<td>3 5 9</td>
+<td>5 7 9</td>
+<td>5 7 9</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Time is <code class="notranslate">n log k</code>. Memory is <code class="notranslate">k</code>.</li>
+<li><strong>Rule:</strong> for the <code class="notranslate">k</code> largest, use a min-heap. For the <code class="notranslate">k</code> smallest, use a max-heap.</li>
+<li>Sorting is fine when all the data is there and <code class="notranslate">n</code> is small. Say this in an interview too.</li>
+</ul>
+<h3>Idea 2 · Trie (20 min)</h3>
+<p>A trie stores words letter by letter. Words with the same start share the same path. One node stands for one prefix.</p>
+<pre lang="cpp" class="notranslate"><code class="notranslate">struct Trie {
+    vector&lt;array&lt;int, 26&gt;&gt; next;
+    vector&lt;bool&gt; isWord;
+
+    Trie() { addNode(); }
+
+    int addNode() {
+        array&lt;int, 26&gt; empty;
+        empty.fill(-1);
+        next.push_back(empty);
+        isWord.push_back(false);
+        return next.size() - 1;
+    }
+
+    void insert(const string &amp;s) {
+        int cur = 0;
+        for (char ch : s) {
+            int k = ch - 'a';
+            if (next[cur][k] == -1) {
+                int id = addNode();
+                next[cur][k] = id;
+            }
+            cur = next[cur][k];
+        }
+        isWord[cur] = true;
+    }
+
+    int walk(const string &amp;s) {        // the node after s, or -1
+        int cur = 0;
+        for (char ch : s) {
+            cur = next[cur][ch - 'a'];
+            if (cur == -1) return -1;
+        }
+        return cur;
+    }
+};
+</code></pre>
+<p>Draw the trie for <code class="notranslate">car</code>, <code class="notranslate">card</code>, <code class="notranslate">care</code>, <code class="notranslate">cat</code>, <code class="notranslate">dog</code>. It has 10 nodes, with the root.</p>
+<ul>
+<li><code class="notranslate">walk("ca")</code> finds a node, but <code class="notranslate">ca</code> is not a word. This is why we need <code class="notranslate">isWord</code>.</li>
+<li><code class="notranslate">walk("cow")</code> gives -1.</li>
+<li>Time for one word is its length. It does not depend on how many words are stored.</li>
+</ul>
+<p><strong>Hash set or trie?</strong> For "is this exact word here?", a hash set is simpler. For "which words start with this?", or a search that grows one letter at a time, use a trie.</p>
+<h3>Idea 3 · Bit tricks (15 min)</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Fact</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">x ^ x = 0</code> and <code class="notranslate">x ^ 0 = x</code></td>
+<td>Equal numbers cancel</td>
+</tr>
+<tr>
+<td>If <code class="notranslate">a ^ b = x</code> then <code class="notranslate">b = a ^ x</code></td>
+<td>We know the partner we are looking for</td>
+</tr>
+<tr>
+<td><code class="notranslate">x &amp; (x - 1)</code> removes the lowest 1 bit</td>
+<td>For <code class="notranslate">x &gt; 0</code>, the result is 0 only for a power of two</td>
+</tr>
+<tr>
+<td><code class="notranslate">(x &gt;&gt; i) &amp; 1</code></td>
+<td>Read bit <code class="notranslate">i</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">prefix[r] ^ prefix[l-1]</code></td>
+<td>The xor of a range, like a prefix sum</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Worked idea A: find the partner.</strong> Count the pairs with <code class="notranslate">a[i] ^ a[j] = x</code>. For each number, the partner must be <code class="notranslate">a[i] ^ x</code>. Look it up in a map.</p>
+<pre lang="cpp" class="notranslate"><code class="notranslate">map&lt;int, int&gt; seen;
+long long pairs = 0;
+for (int v : a) {
+    pairs += seen[v ^ x];
+    seen[v]++;
+}
+</code></pre>
+<p>For <code class="notranslate">1 2 3 2 1</code> and <code class="notranslate">x = 3</code> the answer is 4. This is the idea of Codeforces 742B (1500).</p>
+<p><strong>Worked idea B: look at each bit alone.</strong> In <code class="notranslate">&amp;</code>, <code class="notranslate">|</code> and <code class="notranslate">^</code>, one bit does not change another. So solve the problem for one bit, then join the bits. In Codeforces 677C (1500), each 0 bit of the result can come from 3 pairs of bits: <code class="notranslate">00</code>, <code class="notranslate">01</code>, <code class="notranslate">10</code>. A 1 bit comes only from <code class="notranslate">11</code>. So the answer is 3 multiplied by itself once for each 0 bit.</p>
+<h3>Interview craft (20 min)</h3>
+<p>An interviewer cannot see your thoughts. You must say them. Use the same six steps each time.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Time in a 12-minute interview</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Repeat</td>
+<td>Say the problem in your own words</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>2. Ask</td>
+<td>Ask about limits, empty input and equal values</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>3. Example</td>
+<td>Do one small example by hand</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>4. Plan</td>
+<td>Say the simple way and its time. Say what is slow. Give a better way, and wait for a "yes"</td>
+<td>2–3 min</td>
+</tr>
+<tr>
+<td>5. Code</td>
+<td>Write it in clean pieces. Say what each piece does</td>
+<td>4–5 min</td>
+</tr>
+<tr>
+<td>6. Test</td>
+<td>Walk through your example line by line. Then try an edge case. Say time and memory</td>
+<td>2 min</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are the steps in <code class="notranslate">Mock_Interview_Guide.md</code>. The interviewer marks against them.</p>
+<p>The teacher does all six steps aloud on one problem: <strong>"Give the k most frequent numbers in an array."</strong></p>
+<ul>
+<li>Slow answer: count with a map, then sort by count.</li>
+<li>Better answer: count with a map, then keep a heap of size <code class="notranslate">k</code>.</li>
+<li>Edge cases: <code class="notranslate">k</code> equals the number of different values; two values have the same count.</li>
+</ul>
+<p>Useful sentences: "I will start with the simple way." "The slow part is this loop." "Let me test it on the example." "I am stuck here, so I will try a smaller case."</p>
+<h2>3 · Class task</h2>
+<p><strong>Search box.</strong> There are <code class="notranslate">n</code> different words. Each word has a count of how often people search it. You get <code class="notranslate">q</code> prefixes. For each prefix, print the 3 words with the highest count that start with it. If two counts are equal, the word that is first in the dictionary comes first. If fewer than 3 words match, print all of them. If no word matches, print <code class="notranslate">none</code>.</p>
+<p>Limits: <code class="notranslate">n, q &lt;= 100000</code>. All words together have at most 500000 letters, and so do all prefixes together. Only the letters a–z are used.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">6 4</code>, then <code class="notranslate">car 5</code>, <code class="notranslate">card 9</code>, <code class="notranslate">care 5</code>, <code class="notranslate">cat 2</code>, <code class="notranslate">dog 7</code>, <code class="notranslate">cart 1</code>, then <code class="notranslate">car</code>, <code class="notranslate">ca</code>, <code class="notranslate">do</code>, <code class="notranslate">x</code></td>
+<td><code class="notranslate">card car care</code>, <code class="notranslate">card car care</code>, <code class="notranslate">dog</code>, <code class="notranslate">none</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Work in pairs. For the first 10 minutes nobody types. One student is the interviewer. The other does steps 1 to 4 aloud. Then both write the code.</p>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>steps 1 to 4 were said aloud before any code;</li>
+<li>the sample is right, with the tie between <code class="notranslate">car</code> and <code class="notranslate">care</code>;</li>
+<li>the program does not visit all words again for each prefix;</li>
+<li>the student can give the time for one prefix: its length.</li>
+</ul>
+<p>One good answer: each trie node keeps a list of its best 3 words. During an insert, add the word to the list of each node on its path, sort that small list, and remove the last one if there are 4.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C14.md</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1926/D" rel="nofollow">1926D Vlad and Division</a></td>
+<td>1300</td>
+<td>tags: bitmasks, greedy (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1913/C" rel="nofollow">1913C Game with Multiset</a></td>
+<td>1300</td>
+<td>tags: binary search, bitmasks, brute force, greedy (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1918/C" rel="nofollow">1918C XOR-distance</a></td>
+<td>1400</td>
+<td>tags: bitmasks, greedy, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/top-k-frequent-words/" rel="nofollow">LC 692 Top K Frequent Words</a></td>
+<td>Medium</td>
+<td>Count with a map, then a heap of size k with a tie rule</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/" rel="nofollow">LC 211 Design Add and Search Words Data Structure</a></td>
+<td>Medium</td>
+<td>Trie; DFS over all children when the letter is a dot</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1731" rel="nofollow">CSES 1731 Word Combinations (CSES, Dynamic Programming)</a></td>
+<td>—</td>
+<td>Walk a trie from each position to feed a 1-D DP</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1722/G" rel="nofollow">1722G Even-Odd XOR</a></td>
+<td>1500</td>
+<td>tags: bitmasks, constructive algorithms, greedy (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1551/C" rel="nofollow">1551C Interesting Story</a></td>
+<td>1500</td>
+<td>tags: greedy, sortings, strings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1395/C" rel="nofollow">1395C Boboniu and Bit Operations</a></td>
+<td>1600</td>
+<td>tags: bitmasks, brute force, dp, greedy (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/find-median-from-data-stream/" rel="nofollow">LC 295 Find Median from Data Stream</a></td>
+<td>Hard</td>
+<td>Two heaps that hold the lower and the upper half</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/word-search-ii/" rel="nofollow">LC 212 Word Search II</a></td>
+<td>Hard</td>
+<td>One trie of all words, and one DFS over the board</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1655" rel="nofollow">CSES 1655 Maximum Xor Subarray (CSES, Advanced Techniques)</a></td>
+<td>—</td>
+<td>Prefix xor, and a trie of bits</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do the Core first. A good order is LC 692, LC 211, CSES 1731, then the ladder.</p>
+<p>Solve LC 692 aloud, in the six steps. Use a timer. 25 minutes is fine for a first try. This is your practice for the mock interview.</p>
+<p>"Not checked" means that only the Codeforces tags are known. Tags are sometimes wrong. Do not trust the tag as a hint.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why the <code class="notranslate">k</code> largest need a heap with the smallest on top.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a trie from a blank file.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when a hash set is better than a trie.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a xor partner with a map.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can solve one Medium problem aloud in the six steps.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Top-K: using a max-heap of size <code class="notranslate">k</code>. It throws away the best item.</li>
+<li>Tie rules: the comparison in a <code class="notranslate">priority_queue</code> is the reverse of the one in <code class="notranslate">sort</code>. Test it on two items with equal counts.</li>
+<li>Trie: forgetting <code class="notranslate">isWord</code>, so a prefix is reported as a word.</li>
+<li>Trie: <code class="notranslate">next[cur][k] = addNode()</code> in one line is unsafe here. <code class="notranslate">addNode</code> can move the vector in memory. Save the new index first, as in the class code.</li>
+<li>Bits: <code class="notranslate">x &amp; 1 == 0</code> is read as <code class="notranslate">x &amp; (1 == 0)</code>. Write <code class="notranslate">(x &amp; 1) == 0</code>.</li>
+<li>Bits: <code class="notranslate">1 &lt;&lt; 40</code> is too big for <code class="notranslate">int</code>. Write <code class="notranslate">1LL &lt;&lt; 40</code>.</li>
+</ul>
+<p><strong>Hints for the home list</strong></p>
+<ul>
+<li>LC 692: a higher count is better. For equal counts, the smaller word is better. The item on top of the heap is the worst one we keep.</li>
+<li>LC 211: for a dot, try every child that exists. For a letter, go to one child.</li>
+<li>CSES 1731: <code class="notranslate">dp[i]</code> = number of ways to build the text from position <code class="notranslate">i</code> to the end. Walk the trie from <code class="notranslate">i</code>. Each time you reach a word end, add the <code class="notranslate">dp</code> value after it. Take the modulo.</li>
+<li>LC 295: a max-heap holds the lower half and a min-heap holds the upper half. Their sizes differ by at most 1.</li>
+<li>LC 212: put all words in one trie. Run a DFS from each cell, and stop when the trie has no such child. Remove a word after it is found.</li>
+<li>CSES 1655: the xor of a subarray is the xor of two prefix values. Put the prefix values in a trie of bits. For each value, try to take the opposite bit, from the highest bit down.</li>
+<li>All six ladder problems are known only by their tags. Read the problem and the editorial before you give a hint.</li>
+</ul>
+<p><strong>Mock interviews</strong></p>
+<ul>
+<li>Each student solves one new problem aloud and explains one problem from their own Core list. The total is 10 marks.</li>
+<li>See <code class="notranslate">Mock_Interview_Guide.md</code> in the CP2 folder for the marking and the time options. The time for each student is not decided yet.</li>
+<li>This class plan leaves no class time for interviews. If they must run in class this week, run them during the class task.</li>
+</ul>
+<p><strong>What to watch.</strong> Quiet students lose marks even when the code is right. Ask them "What are you thinking now?". Do not give the idea away.</p>
+<p><strong>If time is short.</strong> Give Idea 3 as reading, but keep the xor partner. Do not cut the interview craft part. In the class task, accept one best word for each prefix instead of 3.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

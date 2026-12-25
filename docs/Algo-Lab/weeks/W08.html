@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 08 — DP on two sequences: LCS and matrix chain · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W08.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W08</div>
+<div class="weeknav"><a href="W07.html">← Week 7</a><a href="../contests/C08.html">Thursday contest 8</a><a href="../Task_List.html">Task list</a><a href="W09.html">Week 9 →</a></div>
+<main>
+<h1>CSE-2422 · Week 08 — DP on two sequences: LCS and matrix chain</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can fill a 2-D DP table for LCS and walk back to print the subsequence.<br>
+You can find the minimum cost of a matrix chain and print the brackets.<br>
+This week has <strong>Graded contest 1</strong> (4 marks).</p>
+<h2>2 · In class (2 hours)</h2>
+<p>Matrix chain is taught in the theory course in this same week. Hold this lab after those lectures if you can.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Min</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–20</td>
+<td>LCS of <code class="notranslate">AGGTAB</code> and <code class="notranslate">GXTXAYB</code>. Fill the table by hand. The answer is 4 (<code class="notranslate">GTAB</code>).</td>
+</tr>
+<tr>
+<td>20–35</td>
+<td>LCS in code.</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>Walk back through the table and recover <code class="notranslate">GTAB</code>.</td>
+</tr>
+<tr>
+<td>50–70</td>
+<td>Matrix chain: count the multiplications of two orders by hand. No code yet.</td>
+</tr>
+<tr>
+<td>70–80</td>
+<td>Matrix chain in code.</td>
+</tr>
+<tr>
+<td>80–120</td>
+<td>Class task.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — LCS.</strong> <code class="notranslate">dp[i][j]</code> = LCS length of the first <code class="notranslate">i</code> letters of <code class="notranslate">a</code> and the first <code class="notranslate">j</code> letters of <code class="notranslate">b</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> n = a.size(), m = b.size();
+vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-en">dp</span>(n + <span class="pl-c1">1</span>, vector&lt;<span class="pl-k">int</span>&gt;(m + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>));
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">1</span>; j &lt;= m; j++)
+        <span class="pl-k">if</span> (a[i-<span class="pl-c1">1</span>] == b[j-<span class="pl-c1">1</span>]) dp[i][j] = dp[i-<span class="pl-c1">1</span>][j-<span class="pl-c1">1</span>] + <span class="pl-c1">1</span>;
+        <span class="pl-k">else</span> dp[i][j] = max(dp[i-<span class="pl-c1">1</span>][j], dp[i][j-<span class="pl-c1">1</span>]);</pre></div>
+<p><strong>Idea 2 — walk back.</strong> Start at the last cell. Follow where each value came from.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">string ans;
+<span class="pl-k">int</span> i = n, j = m;
+<span class="pl-k">while</span> (i &gt; <span class="pl-c1">0</span> &amp;&amp; j &gt; <span class="pl-c1">0</span>) {
+    <span class="pl-k">if</span> (a[i-<span class="pl-c1">1</span>] == b[j-<span class="pl-c1">1</span>]) { ans += a[i-<span class="pl-c1">1</span>]; i--; j--; }
+    <span class="pl-k">else</span> <span class="pl-k">if</span> (dp[i-<span class="pl-c1">1</span>][j] &gt;= dp[i][j-<span class="pl-c1">1</span>]) i--;
+    <span class="pl-k">else</span> j--;
+}
+<span class="pl-en">reverse</span>(ans.begin(), ans.end());</pre></div>
+<p><strong>Idea 3 — matrix chain.</strong> Matrix <code class="notranslate">i</code> has size <code class="notranslate">p[i-1] × p[i]</code>. Take <code class="notranslate">p = {40, 20, 30, 10, 30}</code> (matrices A, B, C, D).<br>
+<code class="notranslate">((AB)C)D</code> costs 48000 multiplications. <code class="notranslate">(A(BC))D</code> costs 26000.<br>
+<code class="notranslate">dp[l][r]</code> = minimum cost to multiply matrices <code class="notranslate">l</code> to <code class="notranslate">r</code>. Try every place <code class="notranslate">k</code> for the last split.<br>
+Fill by chain length, short chains first.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-c"><span class="pl-c">//</span> p has n+1 numbers; dp and cut are (n+1) x (n+1), dp starts as 0</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> len = <span class="pl-c1">2</span>; len &lt;= n; len++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> l = <span class="pl-c1">1</span>; l + len - <span class="pl-c1">1</span> &lt;= n; l++) {
+        <span class="pl-k">int</span> r = l + len - <span class="pl-c1">1</span>;
+        dp[l][r] = <span class="pl-c1">LLONG_MAX</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> k = l; k &lt; r; k++) {
+            <span class="pl-k">long</span> <span class="pl-k">long</span> cost = dp[l][k] + dp[k+<span class="pl-c1">1</span>][r] + p[l-<span class="pl-c1">1</span>] * p[k] * p[r];
+            <span class="pl-k">if</span> (cost &lt; dp[l][r]) { dp[l][r] = cost; cut[l][r] = k; }
+        }
+    }</pre></div>
+<p>Here <code class="notranslate">p</code> is a <code class="notranslate">vector&lt;long long&gt;</code>. LCS takes O(nm) time. Matrix chain takes O(n³) time and O(n²) memory.</p>
+<h2>3 · Class task</h2>
+<ol>
+<li>Implement LCS and print the subsequence itself.</li>
+<li>Implement matrix chain. Print the minimum cost <strong>and</strong> the brackets.</li>
+</ol>
+<p><strong>Done</strong> means the rebuilt answer is correct, not only the number.<br>
+Test with <code class="notranslate">AGGTAB</code>, <code class="notranslate">GXTXAYB</code> (4, <code class="notranslate">GTAB</code>) and <code class="notranslate">p = {40, 20, 30, 10, 30}</code> (26000, <code class="notranslate">((A(BC))D)</code>).</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C08.md</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1485/B" rel="nofollow">1485B Replace and Keep Sorted</a></td>
+<td>1200</td>
+<td>tags: dp, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2182/C" rel="nofollow">2182C Production of Snowmen</a></td>
+<td>1200</td>
+<td>tags: brute force, combinatorics, dp (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/unique-paths/" rel="nofollow">LC 62 Unique Paths</a></td>
+<td>Medium</td>
+<td>The simplest 2-D table</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/longest-common-subsequence/" rel="nofollow">LC 1143 Longest Common Subsequence</a></td>
+<td>Medium</td>
+<td>The syllabus algorithm, judged</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1639" rel="nofollow">CSES 1639 Edit Distance (CSES, Dynamic Programming)</a></td>
+<td>—</td>
+<td>A second two-sequence table with three choices</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>ALG-W08-T1 LCS with reconstruction</td>
+<td>—</td>
+<td>From a blank file. Print the subsequence, not only the length</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>ALG-W08-T2 Matrix chain: cost and brackets</td>
+<td>—</td>
+<td>From a blank file. Print the minimum cost and the bracket string</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1245/B" rel="nofollow">1245B Restricted RPS</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, dp, greedy (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1140/D" rel="nofollow">1140D Minimum Triangulation</a></td>
+<td>1200</td>
+<td>tags: dp, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2244/D" rel="nofollow">2244D Yaroslav and Productivity</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, dp, greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/maximum-profit-in-job-scheduling/" rel="nofollow">LC 1235 Maximum Profit in Job Scheduling</a></td>
+<td>Hard</td>
+<td>Sort by end time; DP with binary search</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/regular-expression-matching/" rel="nofollow">LC 10 Regular Expression Matching</a></td>
+<td>Hard</td>
+<td>Two-string table; handle . and *</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>ALG-W08-T3 LCS length with two rows</td>
+<td>—</td>
+<td>Cut memory from O(nm) to O(m); test it against T1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do LC 62 before LC 1143. LC 1235 and LC 10 are Hard. They are Extra.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can fill an LCS table by hand.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can walk back through the table and print the subsequence.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why matrix chain is filled by chain length.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can print the brackets from the split table.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can give the time and memory of both algorithms.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>LCS: mixing up index <code class="notranslate">i</code> of the table with letter <code class="notranslate">a[i-1]</code>.</li>
+<li>Walk back: the string comes out reversed.</li>
+<li>Matrix chain: the loops go over <code class="notranslate">l</code> then <code class="notranslate">r</code>, so a smaller chain is not ready yet.</li>
+<li>Matrix chain: using <code class="notranslate">p[l]</code> where <code class="notranslate">p[l-1]</code> is needed.</li>
+<li>Confusing a subsequence with a substring.</li>
+</ul>
+<p><strong>Brackets.</strong> A short recursive function is enough: if <code class="notranslate">l == r</code> print the matrix name; else print <code class="notranslate">(</code>, the left part up to <code class="notranslate">cut[l][r]</code>, the right part, then <code class="notranslate">)</code>.</p>
+<p><strong>What to watch.</strong> The exam asks for the reconstruction. Do not accept only the length.</p>
+<p><strong>If time is short.</strong> Show matrix chain by hand and give its code as own task ALG-W08-T2. Do the LCS class task fully.</p>
+<p><strong>Hard problems.</strong> LC 1235: sort jobs by end time, then DP with binary search for the last job that does not overlap. LC 10: <code class="notranslate">dp[i][j]</code> = does the first <code class="notranslate">i</code> letters of the text match the first <code class="notranslate">j</code> of the pattern; take care with <code class="notranslate">*</code>.</p>
+<p><a href="https://leetcode.com/problems/longest-increasing-subsequence/" rel="nofollow">LC 300 Longest Increasing Subsequence</a> is not on the home list. Give it to fast students. O(n²) is enough; O(n log n) is a challenge.</p>
+<p>The ladder problems are chosen by tags only. They are not checked. Read them before you give a hint.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

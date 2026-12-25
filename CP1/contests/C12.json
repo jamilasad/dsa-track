@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 12,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "230A",
+   "title": "Dragons",
+   "url": "https://codeforces.com/problemset/problem/230/A",
+   "rating": "1000",
+   "trains": "Sort, then process in order",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "476A",
+   "title": "Dreamoon and Stairs",
+   "url": "https://codeforces.com/problemset/problem/476/A",
+   "rating": "1000",
+   "trains": "Smallest count that is a multiple",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "1676D",
+   "title": "X-Sum",
+   "url": "https://codeforces.com/problemset/problem/1676/D",
+   "rating": "1000",
+   "trains": "Precompute diagonal sums",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "670B",
+   "title": "Game of Robots",
+   "url": "https://codeforces.com/problemset/problem/670/B",
+   "rating": "1000",
+   "trains": "Find the block that holds position k",
+   "source": "code-read bank"
+  }
+ ]
+}

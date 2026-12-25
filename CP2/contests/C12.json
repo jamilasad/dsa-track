@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 12,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1984C1",
+   "title": "Magnitude (Easy Version)",
+   "url": "https://codeforces.com/problemset/problem/1984/C1",
+   "rating": "1300",
+   "trains": "tags: dp, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1466C",
+   "title": "Canine poetry",
+   "url": "https://codeforces.com/problemset/problem/1466/C",
+   "rating": "1300",
+   "trains": "tags: dp, greedy, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1644C",
+   "title": "Increase Subarray Sums",
+   "url": "https://codeforces.com/problemset/problem/1644/C",
+   "rating": "1400",
+   "trains": "tags: brute force, dp, greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1304C",
+   "title": "Air Conditioner",
+   "url": "https://codeforces.com/problemset/problem/1304/C",
+   "rating": "1500",
+   "trains": "tags: dp, greedy, implementation, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

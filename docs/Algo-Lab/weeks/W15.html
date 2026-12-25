@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 15 — Number theory and backtracking; final · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W15.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W15</div>
+<div class="weeknav"><a href="W14.html">← Week 14</a><a href="../contests/C15.html">Thursday contest 15</a><a href="../Task_List.html">Task list</a></div>
+<main>
+<h1>CSE-2422 · Week 15 — Number theory and backtracking; final</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write extended Euclid, fast modular power and the sieve from a blank file.<br>
+A student can write a backtracking search with choose, explore, un-choose.<br>
+A student can solve N-Queens and test a diagonal in O(1).</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Min</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Say what the week holds: graded contest 2, and the final exam format.</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: Euclid, then extended Euclid. Trace (30, 18) on the board. Say what x and y are for.</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>Idea 2: modular power by squaring. Trace 3^13.</td>
+</tr>
+<tr>
+<td>50–60</td>
+<td>Sieve of Eratosthenes. Why the inner loop starts at i·i.</td>
+</tr>
+<tr>
+<td>60–80</td>
+<td>Idea 3: the backtracking template on permutations, then N-Queens for n = 4. Draw the tree.</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Fill the checkpoint.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Extended Euclid.</strong> It finds x and y with a·x + b·y = gcd(a, b). Here a and b are not negative.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">extGcd</span>(<span class="pl-k">int</span> a, <span class="pl-k">int</span> b, <span class="pl-k">int</span> &amp;x, <span class="pl-k">int</span> &amp;y) {
+    <span class="pl-k">if</span> (b == <span class="pl-c1">0</span>) { x = <span class="pl-c1">1</span>; y = <span class="pl-c1">0</span>; <span class="pl-k">return</span> a; }
+    <span class="pl-k">int</span> x1, y1;
+    <span class="pl-k">int</span> g = <span class="pl-c1">extGcd</span>(b, a % b, x1, y1);
+    x = y1;
+    y = x1 - (a / b) * y1;
+    <span class="pl-k">return</span> g;
+}</pre></div>
+<p>If gcd(a, m) = 1, then x is the inverse of a modulo m. Write it as <code class="notranslate">(x % m + m) % m</code>.</p>
+<p><strong>Modular power.</strong> Square the base. Halve the exponent. It takes O(log e) steps.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">power</span>(<span class="pl-k">long</span> <span class="pl-k">long</span> b, <span class="pl-k">long</span> <span class="pl-k">long</span> e, <span class="pl-k">long</span> <span class="pl-k">long</span> m) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> r = <span class="pl-c1">1</span> % m;
+    b %= m;
+    <span class="pl-k">while</span> (e &gt; <span class="pl-c1">0</span>) {
+        <span class="pl-k">if</span> (e &amp; <span class="pl-c1">1</span>) r = r * b % m;
+        b = b * b % m;
+        e &gt;&gt;= <span class="pl-c1">1</span>;
+    }
+    <span class="pl-k">return</span> r;
+}</pre></div>
+<p><strong>Sieve.</strong></p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">bool</span>&gt; <span class="pl-en">isPrime</span>(N + <span class="pl-c1">1</span>, <span class="pl-c1">true</span>);
+isPrime[<span class="pl-c1">0</span>] = isPrime[<span class="pl-c1">1</span>] = <span class="pl-c1">false</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">2</span>; (<span class="pl-k">long</span> <span class="pl-k">long</span>)i * i &lt;= N; i++)
+    <span class="pl-k">if</span> (isPrime[i])
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> j = i * i; j &lt;= N; j += i) isPrime[j] = <span class="pl-c1">false</span>;</pre></div>
+<p><strong>N-Queens.</strong> Put one queen in each row. Two squares share a diagonal when <code class="notranslate">r + c</code> is equal, or when <code class="notranslate">r - c</code> is equal.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> n = <span class="pl-c1">6</span>;
+<span class="pl-k">bool</span> col[<span class="pl-c1">20</span>], d1[<span class="pl-c1">40</span>], d2[<span class="pl-c1">40</span>];
+<span class="pl-k">int</span> pos[<span class="pl-c1">20</span>];
+
+<span class="pl-k">void</span> <span class="pl-en">place</span>(<span class="pl-k">int</span> r) {
+    <span class="pl-k">if</span> (r == n) {
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) cout &lt;&lt; pos[i] + <span class="pl-c1">1</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+        cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        <span class="pl-k">return</span>;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> c = <span class="pl-c1">0</span>; c &lt; n; c++) {
+        <span class="pl-k">if</span> (col[c] || d1[r + c] || d2[r - c + n]) <span class="pl-k">continue</span>;
+        col[c] = d1[r + c] = d2[r - c + n] = <span class="pl-c1">true</span>;   <span class="pl-c"><span class="pl-c">//</span> choose</span>
+        pos[r] = c;
+        <span class="pl-c1">place</span>(r + <span class="pl-c1">1</span>);                                <span class="pl-c"><span class="pl-c">//</span> explore</span>
+        col[c] = d1[r + c] = d2[r - c + n] = <span class="pl-c1">false</span>;  <span class="pl-c"><span class="pl-c">//</span> un-choose</span>
+    }
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>Five short programs, the syllabus items:</p>
+<ol>
+<li>Extended Euclid. Print x and y with a·x + b·y = gcd(a, b).</li>
+<li>Modular exponentiation.</li>
+<li>Sieve up to 10^6.</li>
+<li>Fractional knapsack.</li>
+<li>N-Queens. Print all solutions for n = 6.</li>
+</ol>
+<p><strong>Done</strong> means all five run. N-Queens prints 4 solutions. It prunes with the diagonal test. It does not check a full board at the end.<br>
+If time is short, mark program 5 first.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C15.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is slots 1–7. Extra is slots 8–13. The 3 contest problems are also Core.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/371/B" rel="nofollow">371B Fox Dividing Cheese</a></td>
+<td>1300</td>
+<td>tags: math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/876/B" rel="nofollow">876B Divisiblity of Differences</a></td>
+<td>1300</td>
+<td>tags: implementation, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/happy-number/" rel="nofollow">LC 202 Happy Number</a></td>
+<td>Easy</td>
+<td>Digit arithmetic and finding a repeating cycle</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/subsets/" rel="nofollow">LC 78 Subsets</a></td>
+<td>Medium</td>
+<td>Backtracking: choose, explore, un-choose</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1095" rel="nofollow">CSES 1095 CSES, Mathematics: Exponentiation</a></td>
+<td>Easy</td>
+<td>Modular exponentiation by squaring</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>Algo-W15-T1: Extended Euclid and modular inverse, from a blank file</td>
+<td>own</td>
+<td>Return gcd, x and y; use x to find an inverse</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>Algo-W15-T2: N-Queens: count solutions for n = 1 to 8</td>
+<td>own</td>
+<td>Prune with column and diagonal arrays</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/192/A" rel="nofollow">192A Funky Numbers</a></td>
+<td>1300</td>
+<td>tags: binary search, brute force, implementation (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/870/C" rel="nofollow">870C Maximum splitting</a></td>
+<td>1300</td>
+<td>tags: dp, greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2217/C" rel="nofollow">2217C Grid Covering</a></td>
+<td>1300</td>
+<td>tags: chinese remainder theorem, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/n-queens/" rel="nofollow">LC 51 N-Queens</a></td>
+<td>Hard</td>
+<td>The syllabus backtracking item, judged</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1624" rel="nofollow">CSES 1624 CSES, Introductory Problems: Chessboard and Queens</a></td>
+<td>Medium</td>
+<td>Backtracking with blocked squares</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>Algo-W15-T3: Sieve to 10^6 and fractional knapsack, from a blank file</td>
+<td>own</td>
+<td>Cross out multiples; sort items by value per weight</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces problems are known by their tags only. Nobody has checked what technique they need.</p>
+<p><strong>Own tasks.</strong></p>
+<ul>
+<li><strong>T1.</strong> Read a and m. Print gcd(a, m), x and y. If the gcd is 1, print the inverse of a modulo m. If not, print <code class="notranslate">no inverse</code>.</li>
+<li><strong>T2.</strong> Print the number of N-Queens solutions for each n from 1 to 8. Check: 1, 0, 0, 2, 10, 4, 40, 92.</li>
+<li><strong>T3.</strong> Print how many primes are at most 10^6 (check: 78498). Then solve fractional knapsack: read n, the capacity, and each item's value and weight. Print the best total value with 2 decimals.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write extended Euclid and check that a·x + b·y = gcd(a, b).</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can compute b^e mod m in O(log e).</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can build a sieve up to 10^6.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write choose, explore, un-choose without looking.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why fractional knapsack is greedy.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p>Common mistakes:</p>
+<ul>
+<li>Forgetting the un-choose step.</li>
+<li>Using <code class="notranslate">r - c</code> as an array index without adding n.</li>
+<li>Overflow in <code class="notranslate">b * b</code> when <code class="notranslate">int</code> is used. Use <code class="notranslate">long long</code>.</li>
+<li>Printing a negative inverse.</li>
+<li>Integer division in value per weight. Use <code class="notranslate">double</code>.</li>
+</ul>
+<p>Graded contest 2 (1200, 1300, 1300) is this week. It is 4 marks. Spare sets are in <code class="notranslate">../Exam_Bank.md</code>.<br>
+If time is short, skip the sieve trace. Keep N-Queens.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

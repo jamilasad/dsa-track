@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 5,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "801B",
+   "title": "Valued Keys",
+   "url": "https://codeforces.com/problemset/problem/801/B",
+   "rating": "900",
+   "trains": "Think about what the answer can be, then check it",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "745A",
+   "title": "Hongcow Learns the Cyclic Shift",
+   "url": "https://codeforces.com/problemset/problem/745/A",
+   "rating": "900",
+   "trains": "Count different strings",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "868A",
+   "title": "Bark to Unlock",
+   "url": "https://codeforces.com/problemset/problem/868/A",
+   "rating": "900",
+   "trains": "Try every ordered pair",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "820A",
+   "title": "Mister B and Book Reading",
+   "url": "https://codeforces.com/problemset/problem/820/A",
+   "rating": "900",
+   "trains": "Day by day simulation",
+   "source": "code-read bank"
+  }
+ ]
+}

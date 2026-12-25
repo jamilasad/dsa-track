@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 04 — Frequency counting: array as a counter, map, set · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W04.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W04</div>
+<div class="weeknav"><a href="W03.html">← Week 3</a><a href="../contests/C04.html">Thursday contest 4</a><a href="../Task_List.html">Task list</a><a href="W05.html">Week 5 →</a></div>
+<main>
+<h1>CSE-1230 · Week 04 — Frequency counting: array as a counter, <code class="notranslate">map</code>, <code class="notranslate">set</code></h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can count how many times each value appears, in one pass.<br>
+They can choose between an array, a <code class="notranslate">map</code> and a <code class="notranslate">set</code> by looking at the limits.<br>
+They can count equal pairs without two loops.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Two students explain one Week 3 solve each</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: an array as a counter</td>
+</tr>
+<tr>
+<td>30–50</td>
+<td>Idea 2: <code class="notranslate">map</code> and <code class="notranslate">set</code> when the values are large</td>
+</tr>
+<tr>
+<td>50–70</td>
+<td>Idea 3: count equal pairs in one pass</td>
+</tr>
+<tr>
+<td>70–110</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Show one good solution. Give out the home list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — An array as a counter (20 min).</strong> Example: <code class="notranslate">n</code> marks from 0 to 100. Which mark appears most often? Start with the slow way: for each mark, loop over the whole list. Then show that one array does all the counting in one pass.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">cnt</span>(<span class="pl-c1">101</span>, <span class="pl-c1">0</span>);
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+    <span class="pl-k">int</span> x;
+    cin &gt;&gt; x;
+    cnt[x]++;
+}
+<span class="pl-k">int</span> best = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> v = <span class="pl-c1">0</span>; v &lt;= <span class="pl-c1">100</span>; v++) {
+    <span class="pl-k">if</span> (cnt[v] &gt; cnt[best]) best = v;
+}</pre></div>
+<p>The index is the value. The content is how many times it came. The size is the largest value plus one. For small letters use <code class="notranslate">cnt[c - 'a']++</code> and size 26.</p>
+<p><strong>Idea 2 — <code class="notranslate">map</code> and <code class="notranslate">set</code> (20 min).</strong> Ask: "The values go up to 10^9. Can we make that array?" No, it is too big. A <code class="notranslate">map</code> keeps only the values that appear.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">map&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt; cnt;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) cnt[x]++;
+<span class="pl-k">for</span> (<span class="pl-k">auto</span> p : cnt) cout &lt;&lt; p.first &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; p.second &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>A <code class="notranslate">set</code> keeps each value once. <code class="notranslate">s.size()</code> is the number of different values. Both keep their values in increasing order.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Question</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How many times, values small (up to about 10^6)</td>
+<td>array</td>
+</tr>
+<tr>
+<td>How many times, values large or words</td>
+<td><code class="notranslate">map</code></td>
+</tr>
+<tr>
+<td>Only "did it appear?" or "how many different?"</td>
+<td><code class="notranslate">set</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 3 — Count equal pairs in one pass (20 min).</strong> How many pairs <code class="notranslate">i &lt; j</code> have <code class="notranslate">a[i] == a[j]</code>? Two loops are too slow for <code class="notranslate">n = 200,000</code>. When a value arrives, it makes one pair with each equal value already seen.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">map&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt; seen;
+<span class="pl-k">long</span> <span class="pl-k">long</span> pairs = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) {
+    pairs += seen[x];
+    seen[x]++;
+}</pre></div>
+<p>Trace <code class="notranslate">5 1 5 2 2 5</code> on the board. The amounts added are 0, 0, 1, 0, 1, 2. The answer is 4. Ask: "Why add first and count after?" (If we count first, the element makes a pair with itself.)</p>
+<h2>3 · Class task</h2>
+<p><strong>CP1-W04 class task: Number report.</strong> For each test, read <code class="notranslate">n</code> numbers and print four things on one line:<br>
+the number of different values, the highest frequency, the smallest value with that frequency, and the number of equal pairs <code class="notranslate">i &lt; j</code>.</p>
+<p>Input: <code class="notranslate">t</code> tests. Each test has <code class="notranslate">n</code>, then <code class="notranslate">n</code> numbers from 1 to 10^9. The sum of all <code class="notranslate">n</code> is at most 200,000.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td></td>
+</tr>
+<tr>
+<td>5 1 5 2 2 5</td>
+<td>3 3 5 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>7 7 9 9</td>
+<td>2 2 7 2</td>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+</tr>
+<tr>
+<td>1000000000</td>
+<td>1 1 1000000000 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>All three sample answers are right.</li>
+<li>The code has no loop over all pairs.</li>
+<li>The pair count is <code class="notranslate">long long</code>. The student can say why: 200,000 equal numbers make about 2 × 10^10 pairs.</li>
+<li>The <code class="notranslate">map</code> starts empty in each test.</li>
+</ol>
+<p>Mark it at the desk. If the first three numbers are right and the pair count is slow, the student is halfway.</p>
+<p>Solution for the teacher:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> t;
+    cin &gt;&gt; t;
+    <span class="pl-k">while</span> (t--) {
+        <span class="pl-k">int</span> n;
+        cin &gt;&gt; n;
+        map&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt; cnt;
+        <span class="pl-k">long</span> <span class="pl-k">long</span> pairs = <span class="pl-c1">0</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+            <span class="pl-k">int</span> x;
+            cin &gt;&gt; x;
+            pairs += cnt[x];
+            cnt[x]++;
+        }
+        <span class="pl-k">int</span> best = <span class="pl-c1">0</span>, value = <span class="pl-c1">0</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">auto</span> p : cnt) {
+            <span class="pl-k">if</span> (p.<span class="pl-smi">second</span> &gt; best) {
+                best = p.<span class="pl-smi">second</span>;
+                value = p.<span class="pl-smi">first</span>;
+            }
+        }
+        cout &lt;&lt; cnt.<span class="pl-c1">size</span>() &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; value &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; pairs &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+<p>The <code class="notranslate">map</code> gives values in increasing order. So <code class="notranslate">&gt;</code> keeps the smallest value when two frequencies are equal.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C04.md.</p>
+<h2>5 · Home task list</h2>
+<p>This list is the 900 rating ladder. It does not follow the topic of the week. The class task is the counting practice, so finish it at home if you did not finish it in the lab.</p>
+<p>Do the Core rows first. For "not checked" rows only the Codeforces tags are known, and tags are sometimes wrong.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1296/B" rel="nofollow">1296B Food Buying</a></td>
+<td>900</td>
+<td>Simulate a shrinking process; it ends fast</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1679/A" rel="nofollow">1679A AvtoBus</a></td>
+<td>900</td>
+<td>tags: brute force, greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1742/C" rel="nofollow">1742C Stripes</a></td>
+<td>900</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1607/B" rel="nofollow">1607B Odd Grasshopper</a></td>
+<td>900</td>
+<td>tags: math (not checked)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/567/A" rel="nofollow">567A Lineland Mail</a></td>
+<td>900</td>
+<td>tags: greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1606/A" rel="nofollow">1606A AB Balance</a></td>
+<td>900</td>
+<td>tags: strings (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1665/B" rel="nofollow">1665B Array Cloning Technique</a></td>
+<td>900</td>
+<td>tags: constructive algorithms, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1714/A" rel="nofollow">1714A Everyone Loves to Sleep</a></td>
+<td>900</td>
+<td>tags: implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1555/A" rel="nofollow">1555A PizzaForces</a></td>
+<td>900</td>
+<td>tags: brute force, math (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1833/B" rel="nofollow">1833B Restore the Weather</a></td>
+<td>900</td>
+<td>tags: greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1771/A" rel="nofollow">1771A Hossam and Combinatorics</a></td>
+<td>900</td>
+<td>tags: combinatorics, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1709/B" rel="nofollow">1709B Also Try Minecraft</a></td>
+<td>900</td>
+<td>tags: data structures, dp, implementation (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count values with an array and choose its size correctly.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when an array is too big and use a <code class="notranslate">map</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can use a <code class="notranslate">set</code> to find how many different values there are.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count equal pairs in one pass, with <code class="notranslate">long long</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain each of my Core solutions without looking at notes.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Making the array one too small: values 0 to 100 need size 101.</li>
+<li>Not clearing the counter for each new test.</li>
+<li>Clearing a very large array in every test. With many tests this is too slow.</li>
+<li>Using <code class="notranslate">int</code> for the number of pairs.</li>
+<li>Reading <code class="notranslate">cnt[x]</code> just to check if <code class="notranslate">x</code> exists. This adds <code class="notranslate">x</code> to the <code class="notranslate">map</code>. Use <code class="notranslate">cnt.count(x)</code>.</li>
+</ul>
+<p><strong>Watch</strong></p>
+<ul>
+<li>Some students mix up the value and its frequency. Ask: "What is the index? What is inside the box?"</li>
+<li><code class="notranslate">map</code> and <code class="notranslate">set</code> are tools here. Do not teach how they work inside. Data Structures does that.</li>
+<li>Only one home problem this week (1296B) was checked by reading solutions. The TA should solve the other Core problems before helping with them.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Show <code class="notranslate">set</code> in two minutes, inside Idea 2. Keep Idea 3 and the class task.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

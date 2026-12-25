@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 3,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1364B",
+   "title": "Most socially-distanced subsequence",
+   "url": "https://codeforces.com/problemset/problem/1364/B",
+   "rating": "1300",
+   "trains": "tags: greedy, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2112C",
+   "title": "Coloring Game",
+   "url": "https://codeforces.com/problemset/problem/2112/C",
+   "rating": "1300",
+   "trains": "tags: binary search, brute force, greedy, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1369C",
+   "title": "RationalLee",
+   "url": "https://codeforces.com/problemset/problem/1369/C",
+   "rating": "1400",
+   "trains": "tags: greedy, math, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1792C",
+   "title": "Min Max Sort",
+   "url": "https://codeforces.com/problemset/problem/1792/C",
+   "rating": "1500",
+   "trains": "tags: binary search, brute force, greedy, math, two pointers (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

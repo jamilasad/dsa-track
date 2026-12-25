@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 07 — Mid lab exam · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W07.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W07</div>
+<div class="weeknav"><a href="W06.html">← Week 6</a><a href="../contests/C07.html">Thursday contest 7</a><a href="../Task_List.html">Task list</a><a href="W08.html">Week 8 →</a></div>
+<main>
+<h1>CSE-2322 · Week 07 — Mid lab exam</h1>
+<h2>1 · Goal of the week</h2>
+<p>There is no new topic this week.<br>
+A student sits the mid lab exam (15 marks) on weeks 1 to 6.<br>
+The home list is short. It has 8 problems and all of it is revision.<br>
+By Sunday a student can write the array, string and linked list basics without notes.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Seats, login, compiler check. Read the rules aloud.</td>
+</tr>
+<tr>
+<td>10–100</td>
+<td>Mid lab exam, 90 minutes, on the machine.</td>
+</tr>
+<tr>
+<td>100–110</td>
+<td>Collect the files. Check that each file opens.</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Show one correct solution on the board. Read the home list.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exam sets are in <code class="notranslate">Exam_Bank.md</code>. Take one set for each lab group.</p>
+<p>The 90 minutes and the rules below are a proposal. The teacher decides.</p>
+<ul>
+<li>Closed book. No internet, no phone, no AI tool.</li>
+<li>The student writes their own list and array code. STL containers are not allowed for the structure under test.</li>
+<li>Part marks are given for code that compiles and does some of the steps.</li>
+</ul>
+<p><strong>What the exam can cover</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Weeks</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Cost of a loop; integer overflow; comparing floats</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Array insert, delete, search, bubble sort</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Two-dimensional arrays, row-major order, strings</td>
+</tr>
+<tr>
+<td>5–6</td>
+<td>Linked list: traverse, search, insert, delete, reverse, merge; the two-way list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>One idea to repeat before the exam: reverse a linked list.</strong> Do this on the board only if the class asks for it before exam day. Save the next node first. Then turn the link.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">Node* <span class="pl-en">reverseList</span>(Node* head) {
+    Node* prev = <span class="pl-c1">nullptr</span>;
+    Node* cur = head;
+    <span class="pl-k">while</span> (cur != <span class="pl-c1">nullptr</span>) {
+        Node* next = cur-&gt;<span class="pl-smi">next</span>;
+        cur-&gt;<span class="pl-smi">next</span> = prev;
+        prev = cur;
+        cur = next;
+    }
+    <span class="pl-k">return</span> prev;
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>The mid lab exam is the class task this week. There is no other task.</p>
+<p><strong>Done means:</strong> the student has handed in one <code class="notranslate">.cpp</code> file for each question, and each file compiles.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C07.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1669/D" rel="nofollow">1669D · Colorful Stamp</a></td>
+<td>1100</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W07-T1 · Array revision: insert, delete, bubble sort</td>
+<td>own</td>
+<td>Shift values in an array; count comparisons and swaps</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W07-T2 · String revision: no library functions</td>
+<td>own</td>
+<td>Walk a string by index; two pointers from both ends</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W07-T3 · Linked list revision: insert, delete, reverse</td>
+<td>own</td>
+<td>Change links safely, with the head as a special case</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/296/A" rel="nofollow">296A · Yaroslav and Permutations</a></td>
+<td>1100</td>
+<td>tags: greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1365/A" rel="nofollow">1365A · Matrix Game</a></td>
+<td>1100</td>
+<td>tags: games, greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1610/B" rel="nofollow">1610B · Kalindrome Array</a></td>
+<td>1100</td>
+<td>tags: greedy, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W07-T4 · Merge two sorted lists, then add the back links</td>
+<td>own</td>
+<td>Merge by moving links; turn a one-way list into a two-way list</td>
+</tr>
+</tbody>
+</table></div>
+<p>Do the three Core own tasks <strong>before</strong> the exam. Do the rest after it.<br>
+The Codeforces rows are the rating ladder. "Not checked" means only the Codeforces tags are known.<br>
+There is no LeetCode problem this week.</p>
+<h3>The own tasks</h3>
+<p>Write each one without notes. Give yourself 30 minutes for each.</p>
+<p><strong>DS-W07-T1 · Array revision.</strong> Read <code class="notranslate">n</code> (from 2 to 100) and <code class="notranslate">n</code> integers. Read a position <code class="notranslate">k</code> and a value <code class="notranslate">x</code>. Insert <code class="notranslate">x</code> at index <code class="notranslate">k</code>. Then read an index <code class="notranslate">d</code> and delete the value at <code class="notranslate">d</code>. Then bubble sort the array. Print the array after the insert, after the delete, and after each pass. At the end print <code class="notranslate">C</code>, the number of comparisons, and <code class="notranslate">D</code>, the number of swaps. Indexes start at 0. Do all <code class="notranslate">n - 1</code> passes. Do not stop early.</p>
+<pre lang="text" class="notranslate"><code class="notranslate">Input
+5
+7 3 9 1 5
+2 4
+0
+
+Output
+Insert: 7 3 4 9 1 5
+Delete: 3 4 9 1 5
+Pass 1: 3 4 1 5 9
+Pass 2: 3 1 4 5 9
+Pass 3: 1 3 4 5 9
+Pass 4: 1 3 4 5 9
+C = 10, D = 4
+</code></pre>
+<p><strong>DS-W07-T2 · String revision.</strong> Read one line with <code class="notranslate">getline</code>. Do not use <code class="notranslate">reverse</code>, <code class="notranslate">tolower</code> or <code class="notranslate">strlen</code>. You may use <code class="notranslate">s.size()</code> and <code class="notranslate">s[i]</code>. Print three things:</p>
+<ol>
+<li>the number of vowels, capital and small;</li>
+<li>the line in reverse order;</li>
+<li><code class="notranslate">Yes</code> if the line is a palindrome, or <code class="notranslate">No</code>. Ignore spaces. Treat capital and small letters as the same.</li>
+</ol>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Vowels</th>
+<th>Reverse</th>
+<th>Palindrome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">Never odd or even</code></td>
+<td>6</td>
+<td><code class="notranslate">neve ro ddo reveN</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code class="notranslate">Data Lab</code></td>
+<td>3</td>
+<td><code class="notranslate">baL ataD</code></td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DS-W07-T3 · Linked list revision.</strong> Use your own <code class="notranslate">Node</code>. Do not use an array or <code class="notranslate">std::list</code>. Start with an empty list and do these steps. Print the list after each step.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Step</th>
+<th>List after the step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert 10, 20, 30 at the end</td>
+<td><code class="notranslate">10 20 30</code></td>
+</tr>
+<tr>
+<td>Insert 5 at the front</td>
+<td><code class="notranslate">5 10 20 30</code></td>
+</tr>
+<tr>
+<td>Insert 15 after the value 10</td>
+<td><code class="notranslate">5 10 15 20 30</code></td>
+</tr>
+<tr>
+<td>Delete the value 5 (the head)</td>
+<td><code class="notranslate">10 15 20 30</code></td>
+</tr>
+<tr>
+<td>Delete the value 30 (the last node)</td>
+<td><code class="notranslate">10 15 20</code></td>
+</tr>
+<tr>
+<td>Delete the value 99 (not there)</td>
+<td><code class="notranslate">10 15 20</code></td>
+</tr>
+<tr>
+<td>Reverse</td>
+<td><code class="notranslate">20 15 10</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DS-W07-T4 · Merge, then add the back links.</strong> Build two sorted lists: <code class="notranslate">1 4 7</code> and <code class="notranslate">2 4 9 12</code>. Merge them into one sorted list by moving links. Do not make new nodes for the merge. The result is <code class="notranslate">1 2 4 4 7 9 12</code>. Give each node a <code class="notranslate">prev</code> pointer. Walk the merged list once and set every <code class="notranslate">prev</code>. Print the list forward. Then print it backward using only <code class="notranslate">prev</code>. The backward line is <code class="notranslate">12 9 7 4 4 2 1</code>. Test it again with one empty list.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can insert into an array and delete from it without losing a value.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can bubble sort by hand and count comparisons and swaps.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can check a palindrome with two indexes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can insert, delete and reverse in a linked list without notes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I know which exam question cost me the most marks, and I have done it again.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Array insert: shifting from the left. This copies one value over all the others. Shift from the right end.</li>
+<li>Bubble sort: letting <code class="notranslate">i + 1</code> go past the last index.</li>
+<li>Strings: using <code class="notranslate">cin &gt;&gt; s</code> for a line with spaces. It reads only the first word.</li>
+<li>Linked list delete: no special case for the head.</li>
+<li>Linked list delete: moving on from a node after it is deleted. Save <code class="notranslate">next</code> first.</li>
+<li>Reverse: returning the old head. It is now the last node.</li>
+<li>Merge: losing the rest of one list when the other list ends.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Test two machines and the compiler before the students come in.</li>
+<li>Keep the exam files. They are the best source for the first ten minutes of week 8.</li>
+<li>Write down who could not do the linked list question. Stacks on a linked list come next week, so help these students on Thursday.</li>
+</ul>
+<p><strong>If time is short:</strong> cut the board solution at the end. Show it in week 8. Do not cut exam time.</p>
+<p><strong>Home list:</strong> a student who did badly should do T1, T2 and T3 again before any ladder problem.</p>
+<p><strong>The Codeforces rows:</strong> all four come from the pool with tags only. Read each problem before you give a hint.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

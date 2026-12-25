@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 Data Structures Lab — Lab Manual (front matter) · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/Lab_Manual.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> / Lab Manual</div>
+
+<main>
+<h1>CSE-2322 Data Structures Lab — Lab Manual (front matter)</h1>
+<p>Status: draft. Items marked <strong>[Dept]</strong> need the department's approval. Items marked <strong>[Check]</strong> were written without the official syllabus text open and must be checked against it.</p>
+<h2>1 · Course identity</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course code</td>
+<td>CSE-2322</td>
+</tr>
+<tr>
+<td>Course title</td>
+<td>Data Structures Lab</td>
+</tr>
+<tr>
+<td>Credit</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Contact hours</td>
+<td>2 hours a week, 15 weeks</td>
+</tr>
+<tr>
+<td>Semester</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Theory course it follows</td>
+<td>CSE-2321 Data Structures</td>
+</tr>
+<tr>
+<td>Course before it</td>
+<td>CSE-1230 Competitive Programming 1</td>
+</tr>
+<tr>
+<td>Course after it</td>
+<td>CSE-2422 Computer Algorithms Lab</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>C++17</td>
+</tr>
+<tr>
+<td>Extra session</td>
+<td>A 2-hour practice contest every Thursday, run by a teaching assistant <strong>[Dept]</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2>2 · Rationale</h2>
+<p>A program is only as good as the way it stores its data. The theory course explains each data structure. This lab makes the student build each one by hand and then use it to solve problems.</p>
+<p>The lab has two tracks that run side by side.</p>
+<ul>
+<li><strong>The structure track.</strong> Each week the student writes one structure in C++ as a small class: array, linked list, stack, queue, binary search tree, heap, hash table. The library version is used only after the student's own version works.</li>
+<li><strong>The problem track.</strong> Each week the student solves problems on outside judges. The Codeforces ladder moves the student from the 1000 level to the 1100 level. LeetCode Easy problems give practice on the week's structure.</li>
+</ul>
+<p>The lab is the second step of a four-course ladder. The aim of the ladder is that a student can solve a Codeforces 1400 problem and pass a technical interview.</p>
+<h2>3 · Objectives</h2>
+<p>By the end of the lab the course aims to:</p>
+<ol>
+<li>Make the student able to build the linear structures by hand: array, linked list, stack and queue.</li>
+<li>Make the student able to build the non-linear structures by hand: binary search tree, heap and hash table.</li>
+<li>Teach the student to write a recursive function and trace it on the call stack.</li>
+<li>Teach the student to sort and to search, and to write a binary search with correct bounds.</li>
+<li>Teach the student to choose a structure for a problem and to give its cost in big-O.</li>
+<li>Build a weekly habit of problem solving, to the Codeforces 1100 level.</li>
+<li>Give the student one experience of building a small application with several structures.</li>
+</ol>
+<h2>4 · Course learning outcomes</h2>
+<h3>4.1 · The CLOs in the current syllabus</h3>
+<p>These three are copied from the older teaching plan, which took them from the syllabus. <strong>[Check]</strong> the wording against the syllabus.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>CLO</th>
+<th>Statement</th>
+<th>Bloom level</th>
+<th>Weight</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLO1</td>
+<td>Apply the basic concepts of linear data structures for solving different problems</td>
+<td>C3 Apply</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>CLO2</td>
+<td>Apply the basic concepts of non-linear data structures for manipulating hierarchical and connected data</td>
+<td>C3 Apply</td>
+<td>30%</td>
+</tr>
+<tr>
+<td>CLO3</td>
+<td>Develop an application addressing several data structures (PLO5)</td>
+<td>C3 Apply</td>
+<td>20%</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.2 · Proposed CLOs <strong>[Dept]</strong></h3>
+<p>The three CLOs above stay. The proposal makes each one easier to measure, and adds a fourth for the problem track. A change of CLO wording or weight needs the department's approval. Until then the lab reports against 4.1.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>CLO</th>
+<th>Proposed statement</th>
+<th>Bloom level</th>
+<th>Weeks</th>
+<th>Measured by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLO1</td>
+<td>Implement the linear data structures (array, linked list, stack, queue) in C++ and apply them to solve problems</td>
+<td>C3 Apply</td>
+<td>1–6, 8, 10</td>
+<td>Lab Test 1, Lab Test 2, mid lab exam, viva round 1</td>
+</tr>
+<tr>
+<td>CLO2</td>
+<td>Implement the non-linear data structures (binary search tree, heap, hash table) and apply them to hierarchical and keyed data</td>
+<td>C3 Apply</td>
+<td>13–15</td>
+<td>Final practical, viva round 2, project</td>
+</tr>
+<tr>
+<td>CLO3</td>
+<td>Develop a small application that combines several data structures, at least one of them non-linear, and present it</td>
+<td>C6 Create</td>
+<td>8–14</td>
+<td>Project: demonstration, report, questions</td>
+</tr>
+<tr>
+<td>CLO4</td>
+<td>Analyse a problem, choose a suitable structure or technique (recursion, sorting, binary search), and state its time cost</td>
+<td>C4 Analyse</td>
+<td>1, 9, 11, 12, all contests</td>
+<td>Thursday contests, weekly Core list</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes on the proposal:</p>
+<ul>
+<li>CLO3 is "Develop an application". On Bloom's scale that is Create (C6). The older plan records it as C3. <strong>[Dept]</strong> to choose.</li>
+<li>CLO2 is the weak point. Only three weeks carry it, and they are the last three. The project rule "at least one non-linear structure" is there to give CLO2 a second measurement.</li>
+<li>CLO4 is new. Without it, 24 of the 100 marks (contests and Core list) have no CLO of their own. If the department does not accept a fourth CLO, map those marks to CLO1.</li>
+</ul>
+<h3>4.3 · Marks by CLO (proposed)</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Marks</th>
+<th>CLO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td>12</td>
+<td>CLO4</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td>12</td>
+<td>CLO4</td>
+</tr>
+<tr>
+<td>Lab Test 1 — arrays and strings</td>
+<td>4</td>
+<td>CLO1</td>
+</tr>
+<tr>
+<td>Lab Test 2 — stack, queue, recursion</td>
+<td>4</td>
+<td>CLO1</td>
+</tr>
+<tr>
+<td>Viva round 1 (week 6)</td>
+<td>4</td>
+<td>CLO1</td>
+</tr>
+<tr>
+<td>Viva round 2 (week 13)</td>
+<td>4</td>
+<td>CLO2</td>
+</tr>
+<tr>
+<td>Mid lab exam</td>
+<td>15</td>
+<td>CLO1</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>20</td>
+<td>CLO3, with CLO2</td>
+</tr>
+<tr>
+<td>Final practical</td>
+<td>15</td>
+<td>CLO2, with CLO1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>5 · Content by week</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>The student builds or does</th>
+<th>Ladder</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Complexity, timing, and what a loop costs</td>
+<td>Counts loop runs. Times a program at three sizes. Registers judge handles</td>
+<td>1000</td>
+<td>Handle check</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How numbers are stored: ints, floats, and why <code class="notranslate">==</code> lies</td>
+<td>Prints bit patterns. Writes a float comparison with an epsilon</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>One-dimensional arrays</td>
+<td>Traverse, insert, delete, linear search, bubble sort</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Two-dimensional arrays, row-major order, strings</td>
+<td>Matrix traversal, transpose, address by row-major order, basic string work</td>
+<td>1000</td>
+<td>Lab Test 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Linked list 1</td>
+<td>Node and pointer. Create, display, search</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Linked list 2</td>
+<td>Insert, delete, reverse, merge. The two-way list</td>
+<td>1100</td>
+<td>Viva round 1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mid lab exam. No new topic</td>
+<td>Revision list of 8</td>
+<td>1100</td>
+<td>Mid lab exam</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Stack</td>
+<td>Stack on an array and on a linked list. Bracket matching. Postfix evaluation</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Recursion and the call stack</td>
+<td>Traces calls as stack frames. Factorial, Fibonacci, Tower of Hanoi</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Queue, circular queue, deque, priority queue</td>
+<td>Circular queue correct when empty and full. Deque. Priority queue on an array</td>
+<td>1100 + 1200–1300</td>
+<td>Lab Test 2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sorting</td>
+<td>Insertion, selection, counting and radix sort, each with a counter</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Searching</td>
+<td>Binary search. Lower and upper bound by hand. Search on the answer</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Trees and binary search trees</td>
+<td>BST insert, search, delete. Three traversals</td>
+<td>1100 + 1200–1300</td>
+<td>Viva round 2</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Heaps, heapsort and the priority queue</td>
+<td>Max-heap in an array. Delete the maximum. Heapsort</td>
+<td>1100 + 1200–1300</td>
+<td>Project demonstration</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Hashing and collision handling; the trie if time allows</td>
+<td>Hash table with linear probing and with chaining</td>
+<td>1100 + 1200–1300</td>
+<td>Final practical</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each week also has a Thursday contest of 3 problems and a home list. A normal week has 16 problems: Core 10 and Extra 6. Full detail is in <code class="notranslate">weeks/Wnn.md</code> and <code class="notranslate">contests/Cnn.md</code>.</p>
+<p>Graphs are not in this lab. <strong>[Check]</strong> If the syllabus lists graph traversal for the lab, it must be added or formally moved to CSE-2422.</p>
+<h2>6 · Assessment</h2>
+<h3>6.1 · Table</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Syllabus head</th>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+</tr>
+<tr>
+<td>Assignment and lab test (40)</td>
+<td>Thursday contests</td>
+<td>12</td>
+<td>12 contests, best 10, about 1.2 each</td>
+</tr>
+<tr>
+<td></td>
+<td>Weekly Core list</td>
+<td>12</td>
+<td>1 a week for 12 working weeks, read on Sunday night</td>
+</tr>
+<tr>
+<td></td>
+<td>Lab Test 1 — arrays and strings</td>
+<td>4</td>
+<td>week 4</td>
+</tr>
+<tr>
+<td></td>
+<td>Lab Test 2 — stack, queue, recursion</td>
+<td>4</td>
+<td>week 10</td>
+</tr>
+<tr>
+<td></td>
+<td>Viva on your own code</td>
+<td>8</td>
+<td>weeks 6 and 13, 4 each</td>
+</tr>
+<tr>
+<td>Mid lab</td>
+<td>Mid lab exam</td>
+<td>15</td>
+<td>week 7</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>Project</td>
+<td>20</td>
+<td>demonstrated in week 14</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>Final practical</td>
+<td>15</td>
+<td>week 15</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.2 · Notes</h3>
+<ul>
+<li>The syllabus table's column heading gives "Assignment/Lab test" as 10. Its totals row gives 40. This manual uses 40. <strong>[Dept]</strong> to confirm.</li>
+<li>The older workbook used project 15 and final 20. The syllabus says project 20 and final 15. This manual follows the syllabus.</li>
+<li>The split of the 40 marks into five parts is this plan's proposal. <strong>[Dept]</strong></li>
+<li>Lab tests, the mid lab exam and the final practical are done on the lab machine, closed book, with hand-written tasks. No judge is needed. The sets are in <code class="notranslate">Exam_Bank.md</code>.</li>
+<li>Proposed lengths: lab test 40 minutes, mid lab exam 60 minutes, final practical 90 minutes. The 60 and 90 come from the older teaching plan.</li>
+<li>The viva: the teacher opens one of the student's own accepted solutions, asks the student to explain it, and asks for one small change.</li>
+</ul>
+<h3>6.3 · Project</h3>
+<ul>
+<li>Groups of 2 or 3, formed by week 8. <strong>[Decide]</strong> the group size.</li>
+<li>A small application that uses several data structures. At least one must be non-linear (tree, heap or hash table).</li>
+<li>The structures are the student's own code, not STL.</li>
+<li>Week 14: demonstration, a short report, and questions to each member.</li>
+<li>Proposed split of the 20 marks: working program 8, correct use of structures 6, report 3, answers to questions 3. <strong>[Decide]</strong></li>
+</ul>
+<h2>7 · Lab rules</h2>
+<ol>
+<li>Bring the lab notebook and your judge handles every week.</li>
+<li>Write the structure yourself before using the STL version.</li>
+<li>C++17 only. No macros.</li>
+<li>The class task is marked in the lab, on the spot. It is not accepted later.</li>
+<li>You must be able to explain every line you submit.</li>
+<li>Copied code gets zero for both students.</li>
+<li>The week closes on Sunday night.</li>
+</ol>
+<h2>8 · Books and judges</h2>
+<h3>8.1 · Books <strong>[Check]</strong></h3>
+<p>I did not have the syllabus book list open. These are the standard books for this course. Replace this list with the syllabus list.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Use</th>
+<th>Book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text</td>
+<td>Seymour Lipschutz, <em>Data Structures</em> (Schaum's Outlines), McGraw-Hill</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Mark Allen Weiss, <em>Data Structures and Algorithm Analysis in C++</em>, Pearson</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Cormen, Leiserson, Rivest and Stein, <em>Introduction to Algorithms</em>, MIT Press</td>
+</tr>
+<tr>
+<td>Reference</td>
+<td>Reema Thareja, <em>Data Structures Using C</em>, Oxford University Press</td>
+</tr>
+</tbody>
+</table></div>
+<h3>8.2 · Course material</h3>
+<ul>
+<li>The CSE-2321 theory lessons on the course site (arrays, linked lists, stacks, queues, recursion, sorting, searching, trees, heaps).</li>
+<li>The weekly sheets <code class="notranslate">weeks/W01.md</code> … <code class="notranslate">weeks/W15.md</code>.</li>
+<li>The contest sheets <code class="notranslate">contests/C01.md</code> … <code class="notranslate">contests/C15.md</code> and <code class="notranslate">contests/TA_Guide.md</code>.</li>
+<li><code class="notranslate">Exam_Bank.md</code>.</li>
+</ul>
+<h3>8.3 · Judges</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Judge</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codeforces</td>
+<td>The rating ladder (1000, 1100, and 1200–1300 problems that need a structure)</td>
+</tr>
+<tr>
+<td>VJudge</td>
+<td>Hosting the Thursday contest</td>
+</tr>
+<tr>
+<td>LeetCode</td>
+<td>Topic practice, almost all Easy, about 55 in the semester</td>
+</tr>
+<tr>
+<td>Codeforces group (Assiut sheets), HackerRank, Codeforces EDU</td>
+<td>A few kept tasks from the older workbook. See <code class="notranslate">Workbook_Cut.md</code></td>
+</tr>
+<tr>
+<td>None (hand-marked)</td>
+<td>The class task, the lab tests, the mid lab exam, the final practical</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9 · Needs the department's approval</h2>
+<ol>
+<li>Assignment and lab test = 40 marks, and its split into contests 12, Core list 12, lab tests 8, viva 8.</li>
+<li>A Thursday contest outside the 2 credit hours, with a TA and a lab room.</li>
+<li>Marks for work done on outside judges.</li>
+<li>The proposed CLO wording, the fourth CLO, and the Bloom level of CLO3.</li>
+<li>Heaps in their own week (14) and hashing in week 15.</li>
+<li>Mid lab exam in week 7.</li>
+<li>The book list.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

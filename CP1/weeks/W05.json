@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 5,
+ "topic": "Sorting then one scan; custom comparators; pair",
+ "band": "900",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "412B",
+   "title": "Network Configuration",
+   "url": "https://codeforces.com/problemset/problem/412/B",
+   "rating": "900",
+   "trains": "Sort once, then read the k-th largest value directly",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "989A",
+   "title": "A Blend of Springtime",
+   "url": "https://codeforces.com/problemset/problem/989/A",
+   "rating": "900",
+   "trains": "Check every group of three neighbouring characters",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "981A",
+   "title": "Antipalindrome",
+   "url": "https://codeforces.com/problemset/problem/981/A",
+   "rating": "900",
+   "trains": "Try all substrings and keep the longest that is not a palindrome",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "879A",
+   "title": "Borya's Diagnosis",
+   "url": "https://codeforces.com/problemset/problem/879/A",
+   "rating": "900",
+   "trains": "Keep a running day; move each doctor's day past it by adding the period",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "616A",
+   "title": "Comparing Two Long Integers",
+   "url": "https://codeforces.com/problemset/problem/616/A",
+   "rating": "900",
+   "trains": "Remove leading zeros, compare lengths, then compare digit by digit",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "299B",
+   "title": "Ksusha the Squirrel",
+   "url": "https://codeforces.com/problemset/problem/299/B",
+   "rating": "900",
+   "trains": "Count the longest run of obstacles; reset the counter at a gap",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "160A",
+   "title": "Twins",
+   "url": "https://codeforces.com/problemset/problem/160/A",
+   "rating": "900",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "893A",
+   "title": "Chess For Three",
+   "url": "https://codeforces.com/problemset/problem/893/A",
+   "rating": "900",
+   "trains": "Simulation: track the two players; the third is fixed because the numbers sum to 6",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "622B",
+   "title": "The Time",
+   "url": "https://codeforces.com/problemset/problem/622/B",
+   "rating": "900",
+   "trains": "Clock arithmetic: carry with / 60, wrap the hours with % 24",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "834A",
+   "title": "The Useless Toy",
+   "url": "https://codeforces.com/problemset/problem/834/A",
+   "rating": "900",
+   "trains": "Put the arrows on a cycle of 4 and turn n % 4 steps",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "916A",
+   "title": "Jamie and Alarm Snooze",
+   "url": "https://codeforces.com/problemset/problem/916/A",
+   "rating": "900",
+   "trains": "Move the clock back step by step until a digit is 7",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "580A",
+   "title": "Kefa and First Steps",
+   "url": "https://codeforces.com/problemset/problem/580/A",
+   "rating": "900",
+   "trains": "tags: brute force, dp, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 9,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1428C",
+   "title": "ABBB",
+   "url": "https://codeforces.com/problemset/problem/1428/C",
+   "rating": "1100",
+   "trains": "tags: brute force, data structures, greedy, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2036C",
+   "title": "Anya and 1100",
+   "url": "https://codeforces.com/problemset/problem/2036/C",
+   "rating": "1100",
+   "trains": "tags: brute force, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1594B",
+   "title": "Special Numbers",
+   "url": "https://codeforces.com/problemset/problem/1594/B",
+   "rating": "1100",
+   "trains": "tags: bitmasks, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 5,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "600B",
+   "title": "Queries about less or equal elements",
+   "url": "https://codeforces.com/problemset/problem/600/B",
+   "rating": "1300",
+   "trains": "tags: binary search, data structures, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1703F",
+   "title": "Yet Another Problem About Pairs Satisfying an Inequality",
+   "url": "https://codeforces.com/problemset/problem/1703/F",
+   "rating": "1300",
+   "trains": "tags: binary search, data structures, dp, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1324D",
+   "title": "Pair of Topics",
+   "url": "https://codeforces.com/problemset/problem/1324/D",
+   "rating": "1400",
+   "trains": "tags: binary search, data structures, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "702C",
+   "title": "Cellular Network",
+   "url": "https://codeforces.com/problemset/problem/702/C",
+   "rating": "1500",
+   "trains": "tags: binary search, implementation, two pointers (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algo-Lab frame — CSE-2422 Computer Algorithms Lab · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/FRAME.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / FRAME</div>
+
+<main>
+<h1>Algo-Lab frame — CSE-2422 Computer Algorithms Lab</h1>
+<p>Semester 4. 1 credit, 2 hours a week. It runs beside the theory course CSE-2421. After the pathway change there is <strong>no competitive-programming course in this semester</strong>, so this lab carries the ladder, the contests and one mock interview.</p>
+<p><strong>Band:</strong> Codeforces <strong>1200 → 1300</strong>. Weeks 1–3 use 1100 as a bridge.<br>
+<strong>LeetCode:</strong> about 45 counted, mostly Medium, 4 Hard.<br>
+<strong>Rule of the lab:</strong> the <code class="notranslate">own</code> task implements the algorithm from a blank file; the LeetCode problem applies it.<br>
+<strong>What it hands on:</strong> greedy with a proof, DP, graph algorithms, union-find.</p>
+<p>Existing material to read first (do not edit it):</p>
+<ul>
+<li><code class="notranslate">../../00 Syllabus/02 Teaching Plans/CSE-2422_Teaching_Plan.md</code> — the 15-week lab plan. <strong>It already has a class task and a problem list for every week. Build on it; keep its week order.</strong></li>
+<li>The algorithm lesson pages being built in <code class="notranslate">../../06 Lecture Material/Algorithms build/</code> (read-only).</li>
+</ul>
+<h2>Weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Ladder rating</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Insertion sort, and the cost of a comparison</td>
+<td>1100</td>
+<td>Handle check if DS-Lab did not do it</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Merge sort and quicksort</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Heaps and heapsort</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Priority queues, counting sort, radix sort</td>
+<td>1200</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Greedy, and proving you may be greedy</td>
+<td>1200</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Huffman coding</td>
+<td>1200</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Dynamic programming: memoisation first</td>
+<td>1200</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>DP on two sequences: LCS and matrix chain</td>
+<td>1200</td>
+<td>Graded contest 1: 1100, 1200, 1200</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Graphs 1: representation, BFS, DFS</td>
+<td>1200</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Graphs 2: topological sort, union-find, Kruskal</td>
+<td>1300</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Graphs 3: Prim, Dijkstra, Bellman-Ford</td>
+<td>1300</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Floyd-Warshall, and the orientation test</td>
+<td>1300</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Graham scan</td>
+<td>1300</td>
+<td>Geometry is an open question; keep the week but mark it</td>
+</tr>
+<tr>
+<td>14</td>
+<td>String matching: naive and Rabin-Karp</td>
+<td>1300</td>
+<td>Mock interview this week</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Number theory and backtracking; final</td>
+<td>1300</td>
+<td>Graded contest 2: 1200, 1300, 1300</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Slots each week</h2>
+<p>16 = <strong>3 contest + 13 home</strong>. Home: <strong>5 ladder</strong> (<code class="notranslate">Wnn_home.csv</code>; where a row's tags match the week's topic, prefer it) + <strong>3 leetcode</strong> (<code class="notranslate">leetcode_pool.csv</code>, your week's rows; if your week has fewer than 3, add a well-known NeetCode problem on the week's topic and list it in your hand-back so duplicates can be checked) + <strong>2 topic</strong> (CSES problem set or Codeforces EDU, by name and section; give the link only if you are sure of it) + <strong>3 own</strong> (implementation drills from the teaching plan).<br>
+<strong>Core = 3 contest + 2 ladder + 2 leetcode + 1 topic + 2 own. Extra = the other 6.</strong><br>
+The 4 Hard LeetCode problems are Extra: LC 23 Merge k Sorted Lists (week 4), LC 1235 Maximum Profit in Job Scheduling (week 8), LC 10 Regular Expression Matching (week 8), LC 51 N-Queens (week 15).</p>
+<h2>Marks (the syllabus table: attendance 10, continuous 40, final exam or project 50, no mid-term)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+</tr>
+<tr>
+<td>Class task, marked in the lab</td>
+<td>10</td>
+<td>weekly, best 10, 1 each</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td>12</td>
+<td>13 contests, best 10, 1.2 each</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td>10</td>
+<td>read on Sunday night, best 10 weeks</td>
+</tr>
+<tr>
+<td>Graded contests 1 and 2</td>
+<td>8</td>
+<td>weeks 8 and 15, 4 each. These assess CLO2</td>
+</tr>
+<tr>
+<td>Final exam, part 1: implement</td>
+<td>20</td>
+<td>finals. One algorithm from the syllabus, from a blank file</td>
+</tr>
+<tr>
+<td>Final exam, part 2: solve</td>
+<td>20</td>
+<td>finals. Three problems: 1100, 1200, 1300</td>
+</tr>
+<tr>
+<td>Mock interview and viva</td>
+<td>10</td>
+<td>week 14</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Flag for Jamil: the syllabus has no mid-term for this lab. The SEE is "final exam or project"; this plan uses the exam and puts the interview inside it.</p>
+<h2>Who does what</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Session</th>
+<th>Chunk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">lead</code></td>
+<td><code class="notranslate">00_Course_Plan.md</code>, <code class="notranslate">Lab_Manual.md</code>, and <code class="notranslate">Mock_Interview_Guide.md</code> (format, 10 question pairs: one implement, one explain)</td>
+</tr>
+<tr>
+<td><code class="notranslate">w01-02</code> … <code class="notranslate">w13-14</code></td>
+<td>Two weeks each: <code class="notranslate">weeks/Wnn.md</code> + <code class="notranslate">weeks/Wnn.json</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">w15</code></td>
+<td>Week 15, plus <code class="notranslate">Exam_Bank.md</code>: two sets for each graded contest (from unused rows of <code class="notranslate">W08_home.csv</code> and <code class="notranslate">W15_home.csv</code>) and four implement-from-blank final tasks with marking points</td>
+</tr>
+<tr>
+<td><code class="notranslate">contests</code></td>
+<td><code class="notranslate">contests/C01 … C15</code> (<code class="notranslate">.md</code> + <code class="notranslate">.json</code>), 3 problems each from <code class="notranslate">Wnn_contest.csv</code>, and <code class="notranslate">contests/TA_Guide.md</code></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

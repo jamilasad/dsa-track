@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Competitive Programming 2 — Course Plan · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/00_Course_Plan.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP2/00_Course_Plan.html">CP2</a> / 00 Course Plan</div>
+
+<main>
+<h1>CSE-2430 · Competitive Programming 2 — Course Plan</h1>
+<p><strong>Version:</strong> the new version, placed in semester 5, after Data Structures and Algorithms.<br>
+<strong>Credit and time:</strong> 1 credit. One 2-hour class a week. One 2-hour Thursday contest a week, run by a teaching assistant (TA).<br>
+<strong>Length:</strong> 15 weeks.<br>
+<strong>Status:</strong> a draft for Jamil to review. Three points need the department's approval. They are listed in section 9.</p>
+<hr>
+<h2>1 · What this course is for</h2>
+<p>A student who finishes this course can do two things.</p>
+<ol>
+<li>Solve a Codeforces problem rated 1400 inside a contest.</li>
+<li>Pass a technical interview: solve one problem aloud and explain a solution clearly.</li>
+</ol>
+<p>The course does not teach new algorithms from zero. Linked lists, recursion, stacks, sorting, DP and graph algorithms are already taught in Data Structures and Algorithms. This course practises them under a clock.</p>
+<h2>2 · What the course receives and what it hands on</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Receives from CP1 (semester 2)</strong></td>
+<td>A student who solves Codeforces 800 to 1000. The student can read a statement, write clean C++ and use loops, arrays, strings and simple math.</td>
+</tr>
+<tr>
+<td><strong>Receives from Data Structures Lab (semester 3)</strong></td>
+<td>Codeforces 1100. Stack, queue, linked list, tree, heap, map and set, used in real problems.</td>
+</tr>
+<tr>
+<td><strong>Receives from Algorithms Lab (semester 4)</strong></td>
+<td>Codeforces 1200 to 1300. Sorting, binary search, greedy, DP, BFS, DFS and shortest paths, each written at least once.</td>
+</tr>
+<tr>
+<td><strong>This course owns</strong></td>
+<td>Codeforces <strong>1400 to 1600</strong>. About 50 LeetCode problems, mostly Medium, 11 Hard.</td>
+</tr>
+<tr>
+<td><strong>Hands on</strong></td>
+<td>A student who solves a 1400 and can pass a technical interview.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3 · Two tracks, kept apart on purpose</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Track</th>
+<th>Judge</th>
+<th>What it trains</th>
+<th>How it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rating track</strong></td>
+<td>Codeforces</td>
+<td>Thinking on a new problem under a clock</td>
+<td>The ladder at home and every Thursday contest. It does not have to match the week's topic.</td>
+</tr>
+<tr>
+<td><strong>Topic track</strong></td>
+<td>LeetCode, CSES, Codeforces EDU</td>
+<td>Knowing a pattern and using it quickly. This is the interview skill.</td>
+<td>Follows the week's topic.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Core and Extra.</strong></p>
+<ul>
+<li>Codeforces 1300 and 1400 are <strong>Core</strong>. Every student does them.</li>
+<li>Codeforces 1500 and 1600 are <strong>Extra</strong>. They are the A+ part.</li>
+<li>LeetCode Hard problems are always Extra.</li>
+<li>A weaker cohort can run the whole course on the Core alone.</li>
+</ul>
+<p>What arrives at each rating (from the reading of accepted solutions):</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Rating</th>
+<th>New skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1400</td>
+<td>Difference array. Offline precomputation. The first real DFS.</td>
+</tr>
+<tr>
+<td>1500</td>
+<td>Binary search on the answer. A canonical form used as a map key.</td>
+</tr>
+<tr>
+<td>1600</td>
+<td>Union-find read backwards. BFS on a graph that is never stored.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4 · The weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Note</th>
+<th>LeetCode Hard (Extra)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Contest discipline: reading limits, a complexity budget, fast input, a re-entry test</td>
+<td>Arrays and hashing warm-up on LeetCode</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prefix sums and difference arrays</td>
+<td>The 1400 skill</td>
+<td>—</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Two pointers and the sliding window</td>
+<td></td>
+<td>LC 76 Minimum Window Substring · LC 239 Sliding Window Maximum</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Monotonic stack and deque; stack and queue design</td>
+<td></td>
+<td>LC 84 Largest Rectangle in Histogram · LC 42 Trapping Rain Water</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Binary search on the answer</td>
+<td>The 1500 skill</td>
+<td>LC 4 Median of Two Sorted Arrays</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Greedy with a proof; sorting by a derived key; intervals</td>
+<td></td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Number theory for contests: modular inverse, nCr, using a sieve</td>
+<td></td>
+<td>—</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Mid contest</strong></td>
+<td>Problems: 1300, 1300, 1400. Home list is 8</td>
+<td>—</td>
+</tr>
+<tr>
+<td>9</td>
+<td>DFS and BFS on grids and on graphs that are never stored</td>
+<td></td>
+<td>LC 127 Word Ladder</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Union-find; offline queries read backwards</td>
+<td>The 1600 skill</td>
+<td>LC 778 Swim in Rising Water</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Shortest paths: multi-source BFS, 0-1 BFS, Dijkstra</td>
+<td></td>
+<td>—</td>
+</tr>
+<tr>
+<td>12</td>
+<td>DP 1: one-dimensional patterns, knapsack, LIS</td>
+<td></td>
+<td>LC 312 Burst Balloons</td>
+</tr>
+<tr>
+<td>13</td>
+<td>DP 2: grids and strings; a first bitmask DP</td>
+<td></td>
+<td>LC 329 Longest Increasing Path in a Matrix · LC 115 Distinct Subsequences</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Heaps and top-K, tries, bit tricks; interview craft</td>
+<td>Mock interviews start</td>
+<td>LC 295 Find Median from Data Stream · LC 212 Word Search II</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Backtracking and enumeration; mock interviews; <strong>final contest</strong></td>
+<td>Final contest: 1300, 1400, 1400, 1500</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>The weekly sheet for each week is <code class="notranslate">weeks/Wnn.md</code>. The contest for each week is <code class="notranslate">contests/Cnn.md</code>.</p>
+<h2>5 · The work in one week</h2>
+<p>A student is expected to practise about <strong>8 hours a week</strong>. The Thursday contest is inside those 8 hours.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Part</th>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class</td>
+<td>2 hours</td>
+<td>The teacher shows 2 or 3 worked ideas. Students do one class task. It is marked on the spot.</td>
+</tr>
+<tr>
+<td>Thursday contest</td>
+<td>2 hours</td>
+<td>4 problems. The TA runs it. A student should solve at least 3.</td>
+</tr>
+<tr>
+<td>Home</td>
+<td>about 4 hours</td>
+<td>The home task list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The 16 problems of a week</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th align="right">Count</th>
+<th align="right">Core</th>
+<th align="right">Extra</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thursday contest</td>
+<td align="right">4</td>
+<td align="right">4</td>
+<td align="right">0</td>
+<td>Codeforces: two at 1300, then 1400, then 1400 or 1500</td>
+</tr>
+<tr>
+<td>Ladder (home)</td>
+<td align="right">6</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td>Codeforces: 3 at 1300–1400 (Core), 3 at 1500–1600 (Extra)</td>
+</tr>
+<tr>
+<td>LeetCode (home)</td>
+<td align="right">4</td>
+<td align="right">2</td>
+<td align="right">2</td>
+<td>The week's topic. Hard problems are Extra</td>
+</tr>
+<tr>
+<td>Topic (home)</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td>CSES problem set or Codeforces EDU</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>16</strong></td>
+<td align="right"><strong>10</strong></td>
+<td align="right"><strong>6</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Week 8 is the mid contest week. Its home list is 8 problems: 4 Core and 4 Extra.</p>
+<p><strong>Floor and Full</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>What it means</th>
+<th align="right">In a week</th>
+<th align="right">In the semester</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Floor</strong></td>
+<td>A passing student. The Core every week.</td>
+<td align="right">10</td>
+<td align="right">about 150</td>
+</tr>
+<tr>
+<td><strong>Full</strong></td>
+<td>An A+ student. All problems.</td>
+<td align="right">16</td>
+<td align="right">about 240</td>
+</tr>
+</tbody>
+</table></div>
+<p>The exact totals are a little lower, because week 8 has a shorter home list. The tracker counts the exact numbers from the weekly JSON files.</p>
+<h2>6 · How Thursday works</h2>
+<ol>
+<li>The TA opens the contest at the fixed time. It runs for 2 hours. It has 4 problems, easiest first.</li>
+<li>Students work alone. They may use their own old code and the C++ reference. They may not use another person's code or an AI tool.</li>
+<li>In the first 10 minutes students read all four problems and the TA gives no hints. Later the TA may give a small hint to a student who is stuck for 20 minutes. The TA never gives code. The rules for hints are in <code class="notranslate">contests/TA_Guide.md</code>.</li>
+<li>A student should solve at least 3 of the 4.</li>
+<li>After the contest the student <strong>upsolves</strong>: solves at home every contest problem that was not solved in time. The contest problems are Core, so an upsolved problem still counts for the weekly Core list.</li>
+<li>There are 15 Thursdays. Week 8 is the mid contest and week 15 is the final contest. The other 13 are ordinary contests.</li>
+</ol>
+<h2>7 · Marks</h2>
+<p>The syllabus header gives: attendance 10, class test and assignment 40, mid-term 20, final 30. This plan fills the 40 with three parts.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th align="right">Marks</th>
+<th>When</th>
+<th>How it is marked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td align="right">10</td>
+<td>all term</td>
+<td>The university rule</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td align="right">15</td>
+<td>13 contests</td>
+<td>The best 10 count. 1.5 marks each.</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td align="right">15</td>
+<td>every week</td>
+<td>1 mark a week. Read on Sunday night.</td>
+</tr>
+<tr>
+<td>Mock interview</td>
+<td align="right">10</td>
+<td>weeks 14–15</td>
+<td>One problem solved aloud, one problem explained. See <code class="notranslate">Mock_Interview_Guide.md</code>.</td>
+</tr>
+<tr>
+<td>Mid contest</td>
+<td align="right">20</td>
+<td>week 8</td>
+<td>3 problems: 1300, 1300, 1400</td>
+</tr>
+<tr>
+<td>Final contest</td>
+<td align="right">30</td>
+<td>week 15 or the finals period</td>
+<td>4 problems: 1300, 1400, 1400, 1500</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How the 40 maps to the header:</strong> Thursday contests 15 + weekly Core list 15 + mock interview 10 = 40 (class test and assignment).</p>
+<p><strong>Notes on each part</strong></p>
+<ul>
+<li><strong>Thursday contests.</strong> The three worst contests are dropped. So a student may miss up to three Thursdays with no loss. The plan does not yet say how many problems earn the full 1.5. This is a decision for Jamil (section 9).</li>
+<li><strong>Weekly Core list.</strong> The check is on Sunday night. Codeforces problems are read from the student's handle. LeetCode problems are read from the student's profile. Each week a few students get a short viva on one problem they submitted. A student who cannot explain their own code loses that week's mark.</li>
+<li><strong>Mock interview.</strong> 10 marks. 5 for the problem solved aloud and 5 for the problem explained.</li>
+<li><strong>Mid and final contests.</strong> They are closed contests in the lab. No hints. The problem sets are in <code class="notranslate">Exam_Bank.md</code>.</li>
+</ul>
+<h2>8 · Rules</h2>
+<ol>
+<li><strong>One handle.</strong> Each student gives one Codeforces handle and one LeetCode profile in week 1. Only these are counted.</li>
+<li><strong>Your own work.</strong> Do not copy code. Do not submit code written by another person or by an AI tool. Reading an editorial after a real attempt is allowed. Then write the code yourself.</li>
+<li><strong>Viva.</strong> Any submitted problem may be asked in a viva. If you cannot explain it, it does not count.</li>
+<li><strong>Language.</strong> C++17. Plain code. <code class="notranslate">#include &lt;bits/stdc++.h&gt;</code> is fine. No long macro templates.</li>
+<li><strong>Deadline.</strong> The weekly Core list closes on Sunday night. Late work does not earn that week's mark, but it still counts in the tracker.</li>
+<li><strong>Upsolve.</strong> Solve the contest problems you missed. This is the most useful practice in the course.</li>
+<li><strong>Extra is optional.</strong> Extra problems earn no marks. They are for students who aim at A+ and at 1500–1600.</li>
+<li><strong>Ask early.</strong> A student who is stuck on a Core problem should ask the TA on Thursday.</li>
+</ol>
+<h2>9 · Points that need a decision or approval</h2>
+<p><strong>Need the department's approval</strong></p>
+<ol>
+<li><strong>The target rating.</strong> The official CLO2 says "Codeforces 1200-rated". This version aims at 1400. The CLO text must be changed.</li>
+<li><strong>The marks table.</strong> The syllabus's lab-pattern table prints 10 / 60 / 30. Its own header prints 10 / 40 / 20 / 30. This plan follows the header. The department must say which one is right.</li>
+<li><strong>The move to semester 5.</strong> It is not approved yet. Until it is, the cohort takes the course in semester 4. <code class="notranslate">Spring_2027_Bridge.md</code> shows how to run it for that cohort.</li>
+</ol>
+<p><strong>Need a decision from Jamil</strong></p>
+<ol start="4">
+<li><strong>Contest marks.</strong> How many solved problems earn the full 1.5 of a Thursday contest? A proposal: 3 or more solved = 1.5, 2 solved = 1.0, 1 solved = 0.5. Does an upsolved problem count here, or only for the Core list?</li>
+<li><strong>Weekly Core mark.</strong> How many of the 10 Core problems earn the 1 mark? A proposal: 8 of 10 = 1 mark, 5 to 7 = 0.5.</li>
+<li><strong>15 marks from 15 weeks.</strong> There are 15 weeks and 15 marks, but week 8 and week 15 are exam weeks. A proposal: count the best 13 weeks and scale to 15, or give the mark for the short week-8 list as well.</li>
+<li><strong>Final contest date.</strong> Week 15 or the finals period. Week 15 also holds mock interviews, so the finals period is safer.</li>
+<li><strong>Mock interview time.</strong> The interviews do not fit in two 2-hour classes for a full section. See the options in <code class="notranslate">Mock_Interview_Guide.md</code>.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

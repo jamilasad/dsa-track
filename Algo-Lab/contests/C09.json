@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 9,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "445A",
+   "title": "DZY Loves Chessboard",
+   "url": "https://codeforces.com/problemset/problem/445/A",
+   "rating": "1200",
+   "trains": "tags: dfs and similar, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "217A",
+   "title": "Ice Skating",
+   "url": "https://codeforces.com/problemset/problem/217/A",
+   "rating": "1200",
+   "trains": "tags: brute force, dfs and similar, dsu, graphs (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1311B",
+   "title": "WeirdSort",
+   "url": "https://codeforces.com/problemset/problem/1311/B",
+   "rating": "1200",
+   "trains": "Which positions can be sorted freely",
+   "source": "code-read band"
+  }
+ ]
+}

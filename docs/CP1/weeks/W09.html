@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 09 — Simulation, run-length encoding, string scanning · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W09.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W09</div>
+<div class="weeknav"><a href="W08.html">← Week 8</a><a href="../contests/C09.html">Thursday contest 9</a><a href="../Task_List.html">Task list</a><a href="W10.html">Week 10 →</a></div>
+<main>
+<h1>CSE-1230 · Week 09 — Simulation, run-length encoding, string scanning</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>turn a list of rules into code, one step at a time, with a few variables for the state</li>
+<li>check the limits first, and see when there are too many steps to simulate</li>
+<li>cut a string into runs of equal characters and use the runs</li>
+<li>compare each character with the one before it, without going outside the string</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Back to the mid contest: one common mistake, fixed on the board</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: simulation, and when not to simulate</td>
+</tr>
+<tr>
+<td>35–65</td>
+<td>Idea 2: run-length encoding</td>
+</tr>
+<tr>
+<td>65–85</td>
+<td>Idea 3: scanning neighbours in a string</td>
+</tr>
+<tr>
+<td>85–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — Simulation (25 min).</strong> Example: a robot starts at 0 on a line. A string of <code class="notranslate">L</code> and <code class="notranslate">R</code> moves it. Where does it stop, and how far right did it go?</p>
+<p>Ask first: "What must we remember after each step?" The answer is two numbers: the position and the best position so far.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    string s;
+    cin &gt;&gt; s;
+    <span class="pl-k">int</span> pos = <span class="pl-c1">0</span>, best = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">char</span> c : s) {
+        <span class="pl-k">if</span> (c == <span class="pl-s"><span class="pl-pds">'</span>R<span class="pl-pds">'</span></span>) pos++;
+        <span class="pl-k">else</span> pos--;
+        best = <span class="pl-c1">max</span>(best, pos);
+    }
+    cout &lt;&lt; pos &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Trace <code class="notranslate">RRLR</code> by hand: position 1, 2, 1, 2. The output is <code class="notranslate">2 2</code>.</p>
+<p>Now change the question. The robot repeats the same string <code class="notranslate">k</code> times, and <code class="notranslate">k</code> can be 10^9. Where does it stop? Simulating every step is too slow. One round always moves the robot by the same amount, so the answer is <code class="notranslate">k * pos</code>. Use <code class="notranslate">long long</code>.</p>
+<p>The rule to write on the board: <strong>count the steps before you simulate them.</strong> About 10^8 simple steps is the limit for one second.</p>
+<p><strong>Idea 2 — Run-length encoding (30 min).</strong> A <em>run</em> is a block of equal characters side by side. <code class="notranslate">aaabbc</code> has three runs: <code class="notranslate">a3</code>, <code class="notranslate">b2</code>, <code class="notranslate">c1</code>.</p>
+<p>Ask first: "How do we know a run has ended?" It ends when the next character is different, or when the string ends.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    string s;
+    cin &gt;&gt; s;
+    <span class="pl-k">int</span> n = s.<span class="pl-c1">size</span>();
+    vector&lt;pair&lt;<span class="pl-k">char</span>,<span class="pl-k">int</span>&gt;&gt; runs;
+    <span class="pl-k">int</span> i = <span class="pl-c1">0</span>;
+    <span class="pl-k">while</span> (i &lt; n) {
+        <span class="pl-k">int</span> j = i;
+        <span class="pl-k">while</span> (j &lt; n &amp;&amp; s[j] == s[i]) j++;
+        runs.<span class="pl-c1">push_back</span>({s[i], j - i});
+        i = j;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> r : runs) cout &lt;&lt; r.<span class="pl-smi">first</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; r.<span class="pl-smi">second</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Here <code class="notranslate">i</code> is the start of the run and <code class="notranslate">j</code> is the first place after it. The length is <code class="notranslate">j - i</code>. The loops are nested, but <code class="notranslate">i</code> jumps to <code class="notranslate">j</code>, so each character is read only a few times. The total work is O(n).</p>
+<p>Trace <code class="notranslate">aaabbc</code>. The values of <code class="notranslate">i</code> are 0, 3, 5, and then 6, where the loop stops.</p>
+<p><strong>Idea 3 — Scanning neighbours (20 min).</strong> Many string questions only need <code class="notranslate">s[i]</code> and <code class="notranslate">s[i-1]</code>. Example: count the places where the character changes.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> changes = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; n; i++) {
+    <span class="pl-k">if</span> (s[i] != s[i-<span class="pl-c1">1</span>]) changes++;
+}</pre></div>
+<p>Start at <code class="notranslate">i = 1</code>, because <code class="notranslate">s[-1]</code> does not exist. For a string that is not empty, the number of runs is <code class="notranslate">changes + 1</code>. Check this with <code class="notranslate">aaabbc</code>: 2 changes, 3 runs.</p>
+<h2>3 · Class task</h2>
+<p>Read one string of lowercase letters (length 1 to 200000). Print three lines:</p>
+<ol>
+<li>the run-length code, each letter followed by its count</li>
+<li>the number of runs</li>
+<li>the length of the longest run</li>
+</ol>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">aaabbcaa</code></td>
+<td><code class="notranslate">a3b2c1a2</code> then <code class="notranslate">4</code> then <code class="notranslate">3</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">z</code></td>
+<td><code class="notranslate">z1</code> then <code class="notranslate">1</code> then <code class="notranslate">1</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">abab</code></td>
+<td><code class="notranslate">a1b1a1b1</code> then <code class="notranslate">4</code> then <code class="notranslate">1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done</strong> means: all three samples are right, the last run is not lost, and the student can say why the program is O(n). The teacher or TA marks it at the desk.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C09.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Do the Core rows first. The tags come from Codeforces and nobody has checked them. Read each statement yourself before you choose a method.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1913/B" rel="nofollow">1913B · Swap and Delete</a></td>
+<td>1000</td>
+<td>tags: strings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1841/B" rel="nofollow">1841B · Keep it Beautiful</a></td>
+<td>1000</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1766/B" rel="nofollow">1766B · Notepad#</a></td>
+<td>1000</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1613/B" rel="nofollow">1613B · Absent Remainder</a></td>
+<td>1000</td>
+<td>tags: greedy, implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/699/A" rel="nofollow">699A · Launch of Collider</a></td>
+<td>1000</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1796/B" rel="nofollow">1796B · Asterisk-Minor Template</a></td>
+<td>1000</td>
+<td>tags: implementation, strings (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1849/B" rel="nofollow">1849B · Monsters</a></td>
+<td>1000</td>
+<td>tags: greedy, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1837/C" rel="nofollow">1837C · Best Binary String</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1713/B" rel="nofollow">1713B · Optimal Reduction</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, sortings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1605/B" rel="nofollow">1605B · Reverse Sort</a></td>
+<td>1000</td>
+<td>tags: greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1798/B" rel="nofollow">1798B · Three Sevens</a></td>
+<td>1000</td>
+<td>tags: brute force, data structures, greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1802/B" rel="nofollow">1802B · Settlement of Guinea Pigs</a></td>
+<td>1000</td>
+<td>tags: greedy, implementation, math (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can name the variables that hold the state before I write a simulation.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count the steps from the limits and say if simulation is fast enough.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write run-length encoding without looking at my notes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can compare neighbours in a string without reading outside it.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I solved the 6 Core home problems, and I can explain each one.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The last run is lost. This happens when a run is saved only when the character changes. Test with <code class="notranslate">z</code> and <code class="notranslate">aa</code>.</li>
+<li>The inner loop checks <code class="notranslate">s[j] == s[i]</code> before <code class="notranslate">j &lt; n</code>. The bounds check must come first.</li>
+<li><code class="notranslate">s.size() - 1</code> on an empty string is a very large number, because <code class="notranslate">size()</code> is unsigned. Store <code class="notranslate">int n = s.size();</code> first.</li>
+<li>The state is not reset between test cases. Declare the variables inside the test-case loop.</li>
+<li>Two updates in one step are done in the wrong order. Ask the student to trace two steps by hand.</li>
+<li><code class="notranslate">cin &gt;&gt; s</code> stops at a space. Use <code class="notranslate">getline</code> when the line has spaces.</li>
+</ul>
+<p><strong>What to watch.</strong> Some students start to code before they can do the sample by hand. Ask them to trace the sample on paper first.</p>
+<p><strong>If time is short.</strong> Skip the code for idea 3 and only say it. Do not skip idea 2 or the class task.</p>
+<p><strong>About the home list.</strong> All 12 problems are tags-only. We have no checked technique for them. Read the statement and the editorial before you give a hint. Some may fit an earlier topic better than this week's topic.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 5,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1328C",
+   "title": "Ternary XOR",
+   "url": "https://codeforces.com/problemset/problem/1328/C",
+   "rating": "1200",
+   "trains": "tags: greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1539C",
+   "title": "Stable Groups",
+   "url": "https://codeforces.com/problemset/problem/1539/C",
+   "rating": "1200",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1537C",
+   "title": "Challenging Cliffs",
+   "url": "https://codeforces.com/problemset/problem/1537/C",
+   "rating": "1200",
+   "trains": "tags: constructive algorithms, greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

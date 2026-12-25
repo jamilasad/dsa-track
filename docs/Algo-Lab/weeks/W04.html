@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 04 — Priority queues, counting sort and radix sort · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W04.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W04</div>
+<div class="weeknav"><a href="W03.html">← Week 3</a><a href="../contests/C04.html">Thursday contest 4</a><a href="../Task_List.html">Task list</a><a href="W05.html">Week 5 →</a></div>
+<main>
+<h1>CSE-2422 · Week 04 — Priority queues, counting sort and radix sort</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can use <code class="notranslate">priority_queue</code> in both directions and with a custom comparator.<br>
+They can write a stable counting sort and use it inside radix sort.<br>
+They can say why these two sorts may be faster than O(n log n).</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Min</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td><code class="notranslate">priority_queue</code>: max-first, min-first, and a custom comparator.</td>
+</tr>
+<tr>
+<td>15–35</td>
+<td>Worked idea 1: the k most frequent values. Count with a map, then keep a min-heap of size k (LC 347).</td>
+</tr>
+<tr>
+<td>35–45</td>
+<td>Recall from theory: a sort that only compares needs Ω(n log n). The next two sorts do not compare.</td>
+</tr>
+<tr>
+<td>45–70</td>
+<td>Worked idea 2: counting sort. Count, prefix sums, then place items from right to left. Trace (key, index) pairs to show it is stable.</td>
+</tr>
+<tr>
+<td>70–85</td>
+<td>Worked idea 3: radix sort. Sort by the lowest digit first. Show what breaks if the digit sort is not stable.</td>
+</tr>
+<tr>
+<td>85–115</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Cost: counting sort O(n + K). Radix sort O(d(n + B)), with d digits in base B.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-c"><span class="pl-c">//</span> comp says "a has lower priority than b". This puts the smallest first.</span>
+<span class="pl-k">auto</span> comp = [](<span class="pl-k">const</span> pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">const</span> pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&amp; b) {
+    <span class="pl-k">return</span> a.<span class="pl-smi">first</span> &gt; b.<span class="pl-smi">first</span>;
+};
+priority_queue&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;, vector&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt;, <span class="pl-k">decltype</span>(comp)&gt; <span class="pl-en">pq</span>(comp);
+
+<span class="pl-c"><span class="pl-c">//</span> Stable sort of non-negative numbers by one byte (shift = 0, 8, 16, 24)</span>
+<span class="pl-k">void</span> <span class="pl-en">countByByte</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">int</span> shift) {
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">cnt</span>(<span class="pl-c1">256</span>, <span class="pl-c1">0</span>), <span class="pl-c1">out</span>(a.<span class="pl-c1">size</span>());
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) cnt[(x &gt;&gt; shift) &amp; <span class="pl-c1">255</span>]++;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> d = <span class="pl-c1">1</span>; d &lt; <span class="pl-c1">256</span>; d++) cnt[d] += cnt[d - <span class="pl-c1">1</span>];
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>() - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">0</span>; i--)
+        out[--cnt[(a[i] &gt;&gt; shift) &amp; <span class="pl-c1">255</span>]] = a[i];
+    a = out;
+}
+
+<span class="pl-k">void</span> <span class="pl-en">radixSort</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a) {
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> shift = <span class="pl-c1">0</span>; shift &lt; <span class="pl-c1">32</span>; shift += <span class="pl-c1">8</span>) <span class="pl-c1">countByByte</span>(a, shift);
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>Write a stable counting sort. Then write radix sort for non-negative integers using it.</p>
+<p>Done means:</p>
+<ul>
+<li>Sorting (key, index) pairs keeps the index order inside equal keys. The student shows this output.</li>
+<li>Radix sort gives the same result as <code class="notranslate">std::sort</code> on a random array.</li>
+<li>The student can say what K and d are for their input.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C04.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is for every student. Extra is for an A+. The 3 contest problems are also Core.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1339/B" rel="nofollow">1339B · Sorted Adjacent Differences</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, sortings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1922/B" rel="nofollow">1922B · Forming Triangles</a></td>
+<td>1200</td>
+<td>tags: combinatorics, constructive algorithms, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/single-number/" rel="nofollow">LC 136 · Single Number</a></td>
+<td>Easy</td>
+<td>XOR of all values; compare with counting</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/longest-happy-string/" rel="nofollow">LC 1405 · Longest Happy String</a></td>
+<td>Medium</td>
+<td>Greedy with a max-heap of remaining counts</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1090" rel="nofollow">CSES 1090 · Ferris Wheel</a></td>
+<td>—</td>
+<td>Sort first, then pair the lightest with the heaviest</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W04-T1 · Stable counting sort of (mark, roll) records, from a blank file</td>
+<td>—</td>
+<td>Prefix sums and placing from right to left</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W04-T2 · Radix sort 10^6 integers and time it against std::sort</td>
+<td>—</td>
+<td>Digit passes over a stable sort</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1808/B" rel="nofollow">1808B · Playing in a Casino</a></td>
+<td>1200</td>
+<td>tags: math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1294/B" rel="nofollow">1294B · Collecting Packages</a></td>
+<td>1200</td>
+<td>tags: implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1681/C" rel="nofollow">1681C · Double Sort</a></td>
+<td>1200</td>
+<td>tags: implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/merge-k-sorted-lists/" rel="nofollow">LC 23 · Merge k Sorted Lists</a></td>
+<td>Hard</td>
+<td>Heap of the current head of each list</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1632" rel="nofollow">CSES 1632 · Movie Festival II</a></td>
+<td>—</td>
+<td>Greedy by end time with a multiset; compare with a priority_queue</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W04-T3 · Merge k sorted arrays with a priority_queue and a custom comparator</td>
+<td>—</td>
+<td>Heap of (value, array, position)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul>
+<li>I can declare a <code class="notranslate">priority_queue</code> with my own comparator.</li>
+<li>I can write a stable counting sort.</li>
+<li>I can explain why radix sort needs a stable digit sort.</li>
+<li>I can say when counting sort is a bad choice (the key range is much larger than n).</li>
+<li>I can take the k largest or k most frequent items with a heap.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Common mistakes: placing items from left to right after prefix sums (the sort is then not stable); a comparator written the wrong way round; a count array that is too small by one.</li>
+<li>The radix code above is for non-negative numbers only. Say this aloud.</li>
+<li>Single Number is solved with XOR. Accept a counting answer first, then ask for one without extra memory.</li>
+<li>Merge k Sorted Lists is Hard. It is Extra. Own task AL-W04-T3 prepares it.</li>
+<li>Codeforces ladder rows marked "not checked" have tags only. Read the problem and the editorial before giving a hint.</li>
+<li>If time is short: cut worked idea 1 to five minutes. Keep stability and the class task.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

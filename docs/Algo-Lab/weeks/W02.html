@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 02 — Merge sort and quicksort · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W02.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W02</div>
+<div class="weeknav"><a href="W01.html">← Week 1</a><a href="../contests/C02.html">Thursday contest 2</a><a href="../Task_List.html">Task list</a><a href="W03.html">Week 3 →</a></div>
+<main>
+<h1>CSE-2422 · Week 02 — Merge sort and quicksort</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can write merge sort and randomised quicksort from a blank file. You can say why merge sort is O(n log n). You can show an input that makes quicksort slow.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Show last week's LC 912 verdict. The question: how do we get past it?</td>
+</tr>
+<tr>
+<td>10–40</td>
+<td><strong>Idea 1: merge sort.</strong> Divide, recurse, merge. Type the merge step slowly. Draw the levels: about log n levels, n work on each.</td>
+</tr>
+<tr>
+<td>40–60</td>
+<td><strong>Idea 2: quicksort with Lomuto partition.</strong> Trace one partition by hand.</td>
+</tr>
+<tr>
+<td>60–75</td>
+<td><strong>Idea 3: the trap.</strong> Use the last element as pivot on a sorted array. Time n = 20000, then 40000. The time grows about four times. Fix it with a random pivot.</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Read the home list.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">mergeSort</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">int</span> l, <span class="pl-k">int</span> r, vector&lt;<span class="pl-k">int</span>&gt;&amp; tmp) { <span class="pl-c"><span class="pl-c">//</span> [l, r)</span>
+    <span class="pl-k">if</span> (r - l &lt; <span class="pl-c1">2</span>) <span class="pl-k">return</span>;
+    <span class="pl-k">int</span> m = (l + r) / <span class="pl-c1">2</span>;
+    <span class="pl-c1">mergeSort</span>(a, l, m, tmp);
+    <span class="pl-c1">mergeSort</span>(a, m, r, tmp);
+    <span class="pl-k">int</span> i = l, j = m, k = l;
+    <span class="pl-k">while</span> (i &lt; m &amp;&amp; j &lt; r) tmp[k++] = (a[j] &lt; a[i]) ? a[j++] : a[i++];
+    <span class="pl-k">while</span> (i &lt; m) tmp[k++] = a[i++];
+    <span class="pl-k">while</span> (j &lt; r) tmp[k++] = a[j++];
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> t = l; t &lt; r; t++) a[t] = tmp[t];
+}</pre></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">quickSort</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">int</span> l, <span class="pl-k">int</span> r) { <span class="pl-c"><span class="pl-c">//</span> [l, r]</span>
+    <span class="pl-k">if</span> (l &gt;= r) <span class="pl-k">return</span>;
+    <span class="pl-c1">swap</span>(a[l + <span class="pl-c1">rand</span>() % (r - l + <span class="pl-c1">1</span>)], a[r]);  <span class="pl-c"><span class="pl-c">//</span> remove this line to see the trap</span>
+    <span class="pl-k">int</span> p = a[r], i = l;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = l; j &lt; r; j++)
+        <span class="pl-k">if</span> (a[j] &lt; p) <span class="pl-c1">swap</span>(a[i++], a[j]);
+    <span class="pl-c1">swap</span>(a[i], a[r]);
+    <span class="pl-c1">quickSort</span>(a, l, i - <span class="pl-c1">1</span>);
+    <span class="pl-c1">quickSort</span>(a, i + <span class="pl-c1">1</span>, r);
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>Implement merge sort and randomised quicksort. Sort the same 100000 random numbers with both. Print the time for each. Count the comparisons of merge sort and print n log2 n beside it.</p>
+<p><strong>Done</strong> means: both outputs match <code class="notranslate">std::sort</code>, both times are printed, and the comparison count is near n log2 n (about 1.5 to 1.7 million).</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C02.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is 10 problems: the 3 contest problems and rows 1–7 below. Extra is rows 8–13.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2128/B" rel="nofollow">2128B · Deque Process</a></td>
+<td>1100</td>
+<td>tags: constructive algorithms, greedy, sortings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/166/A" rel="nofollow">166A · Rank List</a></td>
+<td>1100</td>
+<td>tags: binary search, implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/" rel="nofollow">LC 215 · Kth Largest Element in an Array</a></td>
+<td>Medium</td>
+<td>Quickselect: use the partition again</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/missing-number/" rel="nofollow">LC 268 · Missing Number</a></td>
+<td>Easy</td>
+<td>Solve by sorting, then in one pass. Compare</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1074" rel="nofollow">CSES 1074 · Stick Lengths</a></td>
+<td>Easy</td>
+<td>The median, by sorting or quickselect</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>Algo-W02-T1 · Merge sort with a comparison counter</td>
+<td>own</td>
+<td>Compare the count with n log2 n</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>Algo-W02-T2 · Quicksort: first-element trap and random pivot</td>
+<td>own</td>
+<td>See the worst case, then fix it</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1995/B1" rel="nofollow">1995B1 · Bouquet (Easy Version)</a></td>
+<td>1100</td>
+<td>tags: binary search, brute force, greedy, sortings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/988/B" rel="nofollow">988B · Substrings Sort</a></td>
+<td>1100</td>
+<td>tags: sortings, strings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1762/B" rel="nofollow">1762B · Make Array Good</a></td>
+<td>1100</td>
+<td>tags: constructive algorithms, implementation, number theory, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/partition-array-according-to-given-pivot/" rel="nofollow">LC 2161 · Partition Array According to Given Pivot</a></td>
+<td>Medium</td>
+<td>Partition around a pivot, keeping order</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1640" rel="nofollow">CSES 1640 · Sum of Two Values</a></td>
+<td>Easy</td>
+<td>Sort with positions, then two pointers</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>Algo-W02-T3 · Count inversions with merge sort</td>
+<td>own</td>
+<td>Add one line to the merge step</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Also this week:</strong> submit merge sort to LC 912. It passes now. It was counted in week 1, so it has no row here.</li>
+<li><strong>LC 215:</strong> many equal values can make Lomuto partition slow. Split into three parts: smaller, equal, larger.</li>
+<li><strong>Own tasks:</strong> T2: time both pivot rules on a sorted array of 20000 and 40000. T3: an inversion is a pair i &lt; j with a[i] &gt; a[j]. When the merge takes from the right half, add m − i. Check against two loops on small arrays.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the merge step without looking.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why merge sort takes O(n log n).</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can trace one partition by hand.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can give an input that makes quicksort O(n²), and the fix.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what extra memory merge sort needs.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Common mistake: mixing <code class="notranslate">[l, r)</code> and <code class="notranslate">[l, r]</code>. The two functions above use different ones. Say this aloud.</li>
+<li>Common mistake: making a new temporary vector of size n in every call. It becomes very slow.</li>
+<li>Common mistake: recursing on the pivot again, so the recursion never ends.</li>
+<li>A random pivot does not fix an array of equal values with this partition. LC 912 has large tests, so use merge sort there, or a three-way partition.</li>
+<li>The inversion count needs <code class="notranslate">long long</code>.</li>
+<li>The sorted-array demo recurses very deep. If it crashes on a lab machine, use a smaller n. Say that the crash is also a result of the worst case.</li>
+<li>If time is short, keep merge sort and the trap. Leave the comparison count for home.</li>
+<li>The teaching plan also lists LC 374. It is not in this week's pool.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

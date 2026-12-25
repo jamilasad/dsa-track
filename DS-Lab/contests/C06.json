@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 6,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "2065C1",
+   "title": "Skibidus and Fanum Tax (easy version)",
+   "url": "https://codeforces.com/problemset/problem/2065/C1",
+   "rating": "1100",
+   "trains": "tags: binary search, dp, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1631B",
+   "title": "Fun with Even Subarrays",
+   "url": "https://codeforces.com/problemset/problem/1631/B",
+   "rating": "1100",
+   "trains": "tags: dp, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "300A",
+   "title": "Array",
+   "url": "https://codeforces.com/problemset/problem/300/A",
+   "rating": "1100",
+   "trains": "tags: brute force, constructive algorithms, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 5,
+ "topic": "Binary search on the answer",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1612C",
+   "title": "Chat Ban",
+   "url": "https://codeforces.com/problemset/problem/1612/C",
+   "rating": "1300",
+   "trains": "tags: binary search, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1201C",
+   "title": "Maximum Median",
+   "url": "https://codeforces.com/problemset/problem/1201/C",
+   "rating": "1400",
+   "trains": "tags: binary search, greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1701C",
+   "title": "Schedule Management",
+   "url": "https://codeforces.com/problemset/problem/1701/C",
+   "rating": "1400",
+   "trains": "tags: binary search, greedy, implementation, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1011",
+   "title": "Capacity To Ship Packages Within D Days",
+   "url": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+   "rating": "Medium",
+   "trains": "Smallest answer that works; the check fills one ship after another",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 33",
+   "title": "Search in Rotated Sorted Array",
+   "url": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+   "rating": "Medium",
+   "trains": "Binary search when only one half is sorted",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1620",
+   "title": "Factory Machines",
+   "url": "https://cses.fi/problemset/task/1620",
+   "rating": "own",
+   "trains": "Smallest time that works; stop the sum early to avoid overflow",
+   "source": "CSES problem set, Sorting and Searching"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "165B",
+   "title": "Burning Midnight Oil",
+   "url": "https://codeforces.com/problemset/problem/165/B",
+   "rating": "1500",
+   "trains": "tags: binary search, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "371C",
+   "title": "Hamburgers",
+   "url": "https://codeforces.com/problemset/problem/371/C",
+   "rating": "1600",
+   "trains": "tags: binary search, brute force (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1843E",
+   "title": "Tracking Segments",
+   "url": "https://codeforces.com/problemset/problem/1843/E",
+   "rating": "1600",
+   "trains": "tags: binary search, brute force, data structures, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1482",
+   "title": "Minimum Number of Days to Make m Bouquets",
+   "url": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/",
+   "rating": "Medium",
+   "trains": "Smallest day that works; the check counts runs of neighbours",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 4",
+   "title": "Median of Two Sorted Arrays",
+   "url": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+   "rating": "Hard",
+   "trains": "Binary search on where to cut the shorter array",
+   "source": "named in the CP2 frame"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1085",
+   "title": "Array Division",
+   "url": "https://cses.fi/problemset/task/1085",
+   "rating": "own",
+   "trains": "Make the largest part sum as small as possible",
+   "source": "CSES problem set, Sorting and Searching"
+  }
+ ]
+}

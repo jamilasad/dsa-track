@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 4,
+ "topic": "Monotonic stack and deque; stack and queue design",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1100B",
+   "title": "Build a Contest",
+   "url": "https://codeforces.com/problemset/problem/1100/B",
+   "rating": "1300",
+   "trains": "tags: data structures, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1279C",
+   "title": "Stack of Presents",
+   "url": "https://codeforces.com/problemset/problem/1279/C",
+   "rating": "1400",
+   "trains": "tags: data structures, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "612C",
+   "title": "Replace To Make Regular Bracket Sequence",
+   "url": "https://codeforces.com/problemset/problem/612/C",
+   "rating": "1400",
+   "trains": "tags: data structures, expression parsing, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 739",
+   "title": "Daily Temperatures",
+   "url": "https://leetcode.com/problems/daily-temperatures/",
+   "rating": "Medium",
+   "trains": "Monotonic stack of positions: the next greater value on the right",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1381",
+   "title": "Design a Stack With Increment Operation",
+   "url": "https://leetcode.com/problems/design-a-stack-with-increment-operation/",
+   "rating": "Medium",
+   "trains": "Stack design: make the range update O(1) by storing the increment and passing it down on pop",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1645",
+   "title": "Nearest Smaller Values (CSES, Sorting and Searching)",
+   "url": "https://cses.fi/problemset/task/1645",
+   "rating": "own",
+   "trains": "Monotonic stack: the nearest smaller value on the left",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1466D",
+   "title": "13th Labour of Heracles",
+   "url": "https://codeforces.com/problemset/problem/1466/D",
+   "rating": "1500",
+   "trains": "tags: data structures, greedy, sortings, trees (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1883D",
+   "title": "In Love",
+   "url": "https://codeforces.com/problemset/problem/1883/D",
+   "rating": "1500",
+   "trains": "tags: data structures, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1779C",
+   "title": "Least Prefix Sum",
+   "url": "https://codeforces.com/problemset/problem/1779/C",
+   "rating": "1600",
+   "trains": "tags: data structures, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 84",
+   "title": "Largest Rectangle in Histogram",
+   "url": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+   "rating": "Hard",
+   "trains": "Monotonic stack: the nearest smaller bar on both sides gives the width of each rectangle",
+   "source": "frame (Hard list)"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 42",
+   "title": "Trapping Rain Water",
+   "url": "https://leetcode.com/problems/trapping-rain-water/",
+   "rating": "Hard",
+   "trains": "Water above a bar depends on the highest bar on each side; solve with a stack or with two pointers",
+   "source": "frame (Hard list)"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1644",
+   "title": "Maximum Subarray Sum II (CSES, Sorting and Searching)",
+   "url": "https://cses.fi/problemset/task/1644",
+   "rating": "own",
+   "trains": "Prefix sums, plus a monotonic deque that keeps the smallest prefix in range",
+   "source": "CSES problem set"
+  }
+ ]
+}

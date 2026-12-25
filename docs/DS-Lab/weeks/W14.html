@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 14 — Heaps, heapsort and the priority queue · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W14.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W14</div>
+<div class="weeknav"><a href="W13.html">← Week 13</a><a href="../contests/C14.html">Thursday contest 14</a><a href="../Task_List.html">Task list</a><a href="W15.html">Week 15 →</a></div>
+<main>
+<h1>CSE-2322 · Week 14 — Heaps, heapsort and the priority queue</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can store a heap in an array and find the parent and children of any box.<br>
+They can write <code class="notranslate">push</code> and <code class="notranslate">pop</code> for a heap with their own class.<br>
+They can sort an array with heapsort.<br>
+They can use the STL <code class="notranslate">priority_queue</code> as a max-heap and as a min-heap, and say what each operation costs.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>The problem: we need the largest item again and again. Compare an unsorted array, a sorted array and a heap.</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: a heap in an array, <code class="notranslate">push</code> and <code class="notranslate">pop</code>.</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>Idea 2: heapsort, on the board.</td>
+</tr>
+<tr>
+<td>50–60</td>
+<td>Idea 3: <code class="notranslate">priority_queue</code> from the STL.</td>
+</tr>
+<tr>
+<td>60–115</td>
+<td>Class task. Project demonstrations run at the same time, one group at a time.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Read out the Core list. Remind the class about Thursday.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 · A heap in an array.</strong> A max-heap has two rules. Every parent is at least as large as its children. The tree has no gaps. Because there are no gaps, we can use an array. We start at box 1, as in the theory class. Box 0 is not used.</p>
+<ul>
+<li>Children of box <code class="notranslate">i</code>: <code class="notranslate">2 * i</code> and <code class="notranslate">2 * i + 1</code></li>
+<li>Parent of box <code class="notranslate">i</code>: <code class="notranslate">i / 2</code></li>
+</ul>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">class</span> <span class="pl-en">MaxHeap</span> {
+<span class="pl-k">private:</span>
+    vector&lt;<span class="pl-k">int</span>&gt; a;
+
+    <span class="pl-k">void</span> <span class="pl-en">siftUp</span>(<span class="pl-k">int</span> i) {
+        <span class="pl-k">while</span> (i &gt; <span class="pl-c1">1</span> &amp;&amp; a[i / <span class="pl-c1">2</span>] &lt; a[i]) {
+            <span class="pl-c1">swap</span>(a[i / <span class="pl-c1">2</span>], a[i]);
+            i = i / <span class="pl-c1">2</span>;
+        }
+    }
+
+    <span class="pl-k">void</span> <span class="pl-en">siftDown</span>(<span class="pl-k">int</span> i) {
+        <span class="pl-k">int</span> n = a.<span class="pl-c1">size</span>() - <span class="pl-c1">1</span>;
+        <span class="pl-k">while</span> (<span class="pl-c1">2</span> * i &lt;= n) {
+            <span class="pl-k">int</span> c = <span class="pl-c1">2</span> * i;
+            <span class="pl-k">if</span> (c + <span class="pl-c1">1</span> &lt;= n &amp;&amp; a[c + <span class="pl-c1">1</span>] &gt; a[c]) c = c + <span class="pl-c1">1</span>;
+            <span class="pl-k">if</span> (a[i] &gt;= a[c]) <span class="pl-k">break</span>;
+            <span class="pl-c1">swap</span>(a[i], a[c]);
+            i = c;
+        }
+    }
+
+<span class="pl-k">public:</span>
+    <span class="pl-en">MaxHeap</span>() { a.<span class="pl-c1">push_back</span>(<span class="pl-c1">0</span>); }   <span class="pl-c"><span class="pl-c">//</span> box 0 is not used</span>
+    <span class="pl-k">bool</span> <span class="pl-en">empty</span>() { <span class="pl-k">return</span> a.<span class="pl-c1">size</span>() == <span class="pl-c1">1</span>; }
+    <span class="pl-k">int</span> <span class="pl-en">top</span>() { <span class="pl-k">return</span> a[<span class="pl-c1">1</span>]; }
+
+    <span class="pl-k">void</span> <span class="pl-en">push</span>(<span class="pl-k">int</span> x) {
+        a.<span class="pl-c1">push_back</span>(x);
+        <span class="pl-c1">siftUp</span>(a.<span class="pl-c1">size</span>() - <span class="pl-c1">1</span>);
+    }
+
+    <span class="pl-k">void</span> <span class="pl-en">pop</span>() {
+        a[<span class="pl-c1">1</span>] = a.<span class="pl-c1">back</span>();
+        a.<span class="pl-c1">pop_back</span>();
+        <span class="pl-k">if</span> (!<span class="pl-c1">empty</span>()) <span class="pl-c1">siftDown</span>(<span class="pl-c1">1</span>);
+    }
+
+    <span class="pl-k">void</span> <span class="pl-en">print</span>() {
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>(); i++) cout &lt;&lt; a[i] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+        cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+};</pre></div>
+<p>Call <code class="notranslate">top</code> and <code class="notranslate">pop</code> only when the heap is not empty.</p>
+<p>Push 20, 35, 10, 50, 40 on the board. Draw the tree and the array side by side.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Step</th>
+<th>Array from box 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>push 20</td>
+<td>20</td>
+</tr>
+<tr>
+<td>push 35</td>
+<td>35 20</td>
+</tr>
+<tr>
+<td>push 10</td>
+<td>35 20 10</td>
+</tr>
+<tr>
+<td>push 50</td>
+<td>50 35 10 20</td>
+</tr>
+<tr>
+<td>push 40</td>
+<td>50 40 10 20 35</td>
+</tr>
+<tr>
+<td>pop (50 leaves)</td>
+<td>40 35 10 20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ask: is the array sorted? No. Only the top is certain. <code class="notranslate">push</code> and <code class="notranslate">pop</code> cost O(log n). <code class="notranslate">top</code> costs O(1).</p>
+<p><strong>Idea 2 · Heapsort.</strong> First turn the array into a max-heap. Start at the last parent, box <code class="notranslate">n / 2</code>, and sift down each box back to box 1. Then swap box 1 with the last box, make the heap one box smaller, and sift down box 1. Repeat. The total cost is O(n log n). It needs no second array.</p>
+<p><strong>Idea 3 · The STL version.</strong> Use it only after the class is written.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">priority_queue&lt;<span class="pl-k">int</span>&gt; big;                              <span class="pl-c"><span class="pl-c">//</span> largest on top</span>
+priority_queue&lt;<span class="pl-k">int</span>, vector&lt;<span class="pl-k">int</span>&gt;, greater&lt;<span class="pl-k">int</span>&gt;&gt; small; <span class="pl-c"><span class="pl-c">//</span> smallest on top</span>
+big.push(<span class="pl-c1">5</span>);
+cout &lt;&lt; big.top() &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+big.pop();</pre></div>
+<p><code class="notranslate">pop()</code> returns nothing. Read <code class="notranslate">top()</code> first.</p>
+<h2>3 · Class task</h2>
+<p><strong>Task.</strong> Write the <code class="notranslate">MaxHeap</code> class. Read <code class="notranslate">n</code> and then <code class="notranslate">n</code> numbers. Push them one at a time and print the array after each push. Then pop until the heap is empty and print each value as it leaves.</p>
+<p>Input:</p>
+<pre class="notranslate"><code class="notranslate">7
+15 40 25 60 10 55 30
+</code></pre>
+<p>Output:</p>
+<pre class="notranslate"><code class="notranslate">15
+40 15
+40 15 25
+60 40 25 15
+60 40 25 15 10
+60 40 55 15 10 25
+60 40 55 15 10 25 30
+60 55 40 30 25 15 10
+</code></pre>
+<p><strong>Done means all of these:</strong></p>
+<ul>
+<li>The output matches the sample.</li>
+<li>The popped values come out from largest to smallest.</li>
+<li>The array is private.</li>
+<li><code class="notranslate">pop</code> works when only one item is left.</li>
+<li>The student can show the parent and children of any box on paper.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C14.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1042/A" rel="nofollow">1042A · Benches</a></td>
+<td>1100</td>
+<td>tags: binary search, implementation (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/471/A" rel="nofollow">471A · MUH and Sticks</a></td>
+<td>1100</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/kth-largest-element-in-a-stream/" rel="nofollow">LC 703 · Kth Largest Element in a Stream</a></td>
+<td>Easy</td>
+<td>A min-heap that holds only the k largest values</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/take-gifts-from-the-richest-pile/" rel="nofollow">LC 2558 · Take Gifts From the Richest Pile</a></td>
+<td>Easy</td>
+<td>Take the largest, change it, put it back</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W14-T1 · Min-heap class</td>
+<td>own</td>
+<td>Sift up and sift down with the comparison turned round</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W14-T2 · Heapsort in place</td>
+<td>own</td>
+<td>Build a max-heap, then move the largest to the end again and again</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W14-T3 · Two ways to build a heap</td>
+<td>own</td>
+<td>Counting swaps: n pushes against building from the last parent</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1104/B" rel="nofollow">1104B · Game with string</a></td>
+<td>1200</td>
+<td>tags: data structures, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1951/B" rel="nofollow">1951B · Battle Cows</a></td>
+<td>1200</td>
+<td>tags: binary search, data structures, greedy (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1763/B" rel="nofollow">1763B · Incinerate</a></td>
+<td>1200</td>
+<td>tags: binary search, brute force, data structures, implementation, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/the-k-weakest-rows-in-a-matrix/" rel="nofollow">LC 1337 · The K Weakest Rows in a Matrix</a></td>
+<td>Easy</td>
+<td>Order rows by (count, row index) with a heap of pairs</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/relative-ranks/" rel="nofollow">LC 506 · Relative Ranks</a></td>
+<td>Easy</td>
+<td>Take scores from largest to smallest and remember each position</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W14-T4 · Clinic queue</td>
+<td>own</td>
+<td>A heap of structs with a tie rule</td>
+</tr>
+</tbody>
+</table></div>
+<p>Codeforces problems marked "not checked" show only the tags from Codeforces. The tags can be wrong. Read the statement first.</p>
+<h3>The four own tasks</h3>
+<p><strong>DS-W14-T1 · Min-heap class.</strong> Copy your <code class="notranslate">MaxHeap</code> and change it into a <code class="notranslate">MinHeap</code>. Push 30, 20, 40, 10, 25, then pop twice. Print the array after each step. Expected:</p>
+<pre class="notranslate"><code class="notranslate">30
+20 30
+20 30 40
+10 20 40 30
+10 20 40 30 25
+20 25 40 30
+25 30 40
+</code></pre>
+<p><strong>DS-W14-T2 · Heapsort in place.</strong> Sort 12 5 30 8 21 17. Do not use a second array. Print the whole array after the heap is built, and again after each swap and sift down. Expected:</p>
+<pre class="notranslate"><code class="notranslate">30 21 17 8 5 12
+21 12 17 8 5 30
+17 12 5 8 21 30
+12 8 5 17 21 30
+8 5 12 17 21 30
+5 8 12 17 21 30
+</code></pre>
+<p><strong>DS-W14-T3 · Two ways to build a heap.</strong> Take the numbers 1 to n in order. Build a max-heap in two ways and count the swaps.</p>
+<ul>
+<li>Way A: push the numbers one at a time.</li>
+<li>Way B: put them all in the array, then sift down from box <code class="notranslate">n / 2</code> back to box 1.</li>
+</ul>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>n</th>
+<th>Swaps, way A</th>
+<th>Swaps, way B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>10</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>7987</td>
+<td>992</td>
+</tr>
+</tbody>
+</table></div>
+<p>Get the same counts. Then write two sentences: which way is cheaper, and why?</p>
+<p><strong>DS-W14-T4 · Clinic queue.</strong> Each patient has a name and a priority. The largest priority is served first. If two priorities are equal, the patient who came first is served first. Write it with your own heap of structs. Store the arrival number in the struct. Do these steps: add A 2, add B 5, add C 5, serve, add D 3, serve, serve, serve. Expected order: B C D A.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the parent and children of any box in a heap array.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write <code class="notranslate">push</code> with sift up and <code class="notranslate">pop</code> with sift down.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can trace heapsort on six numbers on paper.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can make a min-heap with <code class="notranslate">priority_queue</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why a heap array is not a sorted array.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>In sift down, the student swaps with the left child without checking the right child. The larger child must go up.</li>
+<li>The student does not check that the right child exists. The code reads outside the array.</li>
+<li>The student mixes two index rules. If the array starts at box 0, the children are <code class="notranslate">2 * i + 1</code> and <code class="notranslate">2 * i + 2</code>. This sheet starts at box 1.</li>
+<li>In heapsort, the student sifts down over the full array after the swap. The heap must be one box smaller each time.</li>
+<li>The student thinks <code class="notranslate">priority_queue&lt;int&gt;</code> gives the smallest first. It gives the largest.</li>
+</ul>
+<p><strong>Project demonstrations (20 marks) are in this week.</strong> The class has about 55 minutes for them. That is 5 groups at 10 minutes each. If there are more groups, book another time before this week starts.</p>
+<p><strong>LC 703 hint for the TA.</strong> Ask: "If you keep only the k largest numbers, which one is the answer?" It is the smallest of them, so a min-heap of size k is enough.</p>
+<p><strong>Watch for:</strong> students who use <code class="notranslate">priority_queue</code> in the class task. The class task needs their own class.</p>
+<p><strong>If time is short:</strong> show heapsort only as a trace and leave the code for T2. Do not skip <code class="notranslate">pop</code>.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

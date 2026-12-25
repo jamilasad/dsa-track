@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 03 — Two pointers and the sliding window · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W03.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W03</div>
+<div class="weeknav"><a href="W02.html">← Week 2</a><a href="../contests/C03.html">Thursday contest 3</a><a href="../Task_List.html">Task list</a><a href="W04.html">Week 4 →</a></div>
+<main>
+<h1>CSE-2430 · Week 03 — Two pointers and the sliding window</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>replace an O(n²) search over pairs or subarrays with one O(n) pass</li>
+<li>choose between two pointers from both ends, a fixed window and a variable window</li>
+<li>say why the window is allowed to move, and say when it is not allowed (negative numbers)</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Questions from last Thursday. Then the signal words: "subarray", "substring", "pair", "longest", "shortest"</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: two pointers from both ends</td>
+</tr>
+<tr>
+<td>30–55</td>
+<td>Idea 2: the variable window</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Idea 3: the fixed window with counts</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p>Students know loops and sorting well. Do not re-teach them. Ask for the slow solution first each time, then ask what work is repeated.</p>
+<p><strong>Idea 1 — From both ends (20 min).</strong> The array is sorted. Find two numbers with sum equal to <code class="notranslate">target</code>.</p>
+<p>Ask first: "The smallest plus the largest is too big. Which number can we throw away?" The largest. Even its smallest partner makes the sum too big. So each step removes one number for good, and the whole search is O(n).</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> l = <span class="pl-c1">0</span>, r = n - <span class="pl-c1">1</span>;
+<span class="pl-k">while</span> (l &lt; r) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = (<span class="pl-k">long</span> <span class="pl-k">long</span>)a[l] + a[r];
+    <span class="pl-k">if</span> (sum == target) <span class="pl-k">break</span>;      <span class="pl-c"><span class="pl-c">//</span> found: l and r</span>
+    <span class="pl-k">if</span> (sum &lt; target) l++;         <span class="pl-c"><span class="pl-c">//</span> a[l] is too small for every partner left</span>
+    <span class="pl-k">else</span> r--;                      <span class="pl-c"><span class="pl-c">//</span> a[r] is too big for every partner left</span>
+}
+<span class="pl-c"><span class="pl-c">//</span> if l &gt;= r here, there is no pair</span></pre></div>
+<p>Try <code class="notranslate">1 3 4 6 9</code> with target 10. The pointers go (1,9) and stop at once. Then try target 7: (1,9), (1,6), found.</p>
+<p><strong>Idea 2 — The variable window (25 min).</strong> All numbers are positive. Find the length of the shortest subarray with sum at least S.</p>
+<p>Ask first: "The window already has enough. Does it help to make it longer?" No. So move the right end until there is enough, then move the left end while there is still enough.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+<span class="pl-k">int</span> l = <span class="pl-c1">0</span>, best = n + <span class="pl-c1">1</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> r = <span class="pl-c1">0</span>; r &lt; n; r++) {
+    sum += a[r];
+    <span class="pl-k">while</span> (sum &gt;= S) {
+        best = <span class="pl-c1">min</span>(best, r - l + <span class="pl-c1">1</span>);
+        sum -= a[l];
+        l++;
+    }
+}
+<span class="pl-k">if</span> (best == n + <span class="pl-c1">1</span>) cout &lt;&lt; <span class="pl-c1">0</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;   <span class="pl-c"><span class="pl-c">//</span> no subarray is big enough</span>
+<span class="pl-k">else</span> cout &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>Try <code class="notranslate">2 3 1 2 4 3</code> with S = 7. The answer is 2, from <code class="notranslate">4 3</code>.</p>
+<p>There is a loop inside a loop, but it is still O(n). The pointer <code class="notranslate">l</code> only goes forward, so it moves at most n times in total. Make a student say this aloud.</p>
+<p>Then ask: "What breaks if a number can be negative?" Adding a number may make the sum smaller. Now the rule "longer means bigger" is false, and the window is wrong. Use prefix sums from week 2 instead.</p>
+<p><strong>Idea 3 — The fixed window with counts (20 min).</strong> Given strings <code class="notranslate">p</code> and <code class="notranslate">s</code> in small letters, does <code class="notranslate">s</code> contain some rearrangement of <code class="notranslate">p</code>?</p>
+<p>Ask first: "What must be the same in two rearrangements?" The count of each letter. So keep the counts of a window of length <code class="notranslate">p.size()</code>. When it slides, one letter enters and one letter leaves.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">need</span>(<span class="pl-c1">26</span>, <span class="pl-c1">0</span>), have(<span class="pl-c1">26</span>, <span class="pl-c1">0</span>);
+<span class="pl-k">for</span> (<span class="pl-k">char</span> c : p) need[c - <span class="pl-s"><span class="pl-pds">'</span>a<span class="pl-pds">'</span></span>]++;
+<span class="pl-k">int</span> m = p.size();
+<span class="pl-k">bool</span> found = <span class="pl-c1">false</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> r = <span class="pl-c1">0</span>; r &lt; (<span class="pl-k">int</span>)s.size(); r++) {
+    have[s[r] - <span class="pl-s"><span class="pl-pds">'</span>a<span class="pl-pds">'</span></span>]++;
+    <span class="pl-k">if</span> (r &gt;= m) have[s[r - m] - <span class="pl-s"><span class="pl-pds">'</span>a<span class="pl-pds">'</span></span>]--;   <span class="pl-c"><span class="pl-c">//</span> the letter that leaves</span>
+    <span class="pl-k">if</span> (have == need) found = <span class="pl-c1">true</span>;
+}</pre></div>
+<p>Comparing two vectors of 26 costs 26 steps. That is fine: 26 × 200000 is about 5 million.</p>
+<p><strong>Which one to use</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>The problem says</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A pair in a sorted array</td>
+<td>Two pointers from both ends</td>
+</tr>
+<tr>
+<td>Every window of length k</td>
+<td>Fixed window</td>
+</tr>
+<tr>
+<td>Longest or shortest subarray, and growing it only pushes one way</td>
+<td>Variable window</td>
+</tr>
+<tr>
+<td>Sum of a subarray, with negative numbers</td>
+<td>Prefix sums, not a window</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3 · Class task</h2>
+<p>There are n positive integers and a number S. Count the subarrays with sum <strong>at most</strong> S. Limits: n up to 200000, each number up to 10⁹, S up to 10¹⁴.</p>
+<p>Input: n and S, then the n numbers.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">4 5</code> / <code class="notranslate">2 1 3 4</code></td>
+<td><code class="notranslate">6</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">3 100</code> / <code class="notranslate">5 5 5</code></td>
+<td><code class="notranslate">6</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">2 1</code> / <code class="notranslate">3 4</code></td>
+<td><code class="notranslate">0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>In the first sample the six subarrays are <code class="notranslate">2</code>, <code class="notranslate">1</code>, <code class="notranslate">3</code>, <code class="notranslate">4</code>, <code class="notranslate">2 1</code> and <code class="notranslate">1 3</code>.</p>
+<p>Hint to give only after 10 minutes: "Fix the right end r. If the window from l to r is good, how many good subarrays end at r?"</p>
+<p><strong>Done</strong> means all three of these:</p>
+<ul>
+<li>the program is right on the three samples</li>
+<li>the program is O(n), and the count is a <code class="notranslate">long long</code></li>
+<li>the student can say why each r adds <code class="notranslate">r - l + 1</code> to the answer</li>
+</ul>
+<p>The teacher or TA marks it at the desk.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C03.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Do the Core rows first. "Not checked" means the tags come from Codeforces and nobody on the team has checked them. Read the statement yourself before you choose a method.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1676/F" rel="nofollow">1676F · Longest Strike</a></td>
+<td>1300</td>
+<td>Count each value, keep the values that appear at least k times, then find the longest run of consecutive values</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1374/D" rel="nofollow">1374D · Zero Remainder Array</a></td>
+<td>1400</td>
+<td>tags: math, sortings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1955/D" rel="nofollow">1955D · Inaccurate Subsequence Search</a></td>
+<td>1400</td>
+<td>tags: data structures, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/" rel="nofollow">LC 3 · Longest Substring Without Repeating Characters</a></td>
+<td>Medium</td>
+<td>Variable window: no character may repeat inside it</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/3sum/" rel="nofollow">LC 15 · 3Sum</a></td>
+<td>Medium</td>
+<td>Sort, fix one number, then move two pointers toward each other; skip equal values</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1660" rel="nofollow">CSES 1660 · Subarray Sums I (CSES, Sorting and Searching)</a></td>
+<td>own</td>
+<td>Variable window on positive numbers: count the subarrays with an exact sum</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1462/E1" rel="nofollow">1462E1 · Close Tuples (easy version)</a></td>
+<td>1500</td>
+<td>tags: binary search, combinatorics, math, sortings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1352/E" rel="nofollow">1352E · Special Elements</a></td>
+<td>1500</td>
+<td>tags: brute force, implementation, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/165/C" rel="nofollow">165C · Another Problem on Strings</a></td>
+<td>1600</td>
+<td>Prefix count of ones, plus a count of how often each prefix value was seen</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/minimum-window-substring/" rel="nofollow">LC 76 · Minimum Window Substring</a></td>
+<td>Hard</td>
+<td>Variable window with letter counts and a "how many are still missing" counter</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/sliding-window-maximum/" rel="nofollow">LC 239 · Sliding Window Maximum</a></td>
+<td>Hard</td>
+<td>Fixed window that must know its maximum; solve with a multiset now, with a deque in week 4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/2428" rel="nofollow">CSES 2428 · Subarray Distinct Values (CSES, Sorting and Searching)</a></td>
+<td>own</td>
+<td>Variable window with a map of counts: at most k distinct values</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say which of the three patterns a problem needs, and why.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why a <code class="notranslate">while</code> inside a <code class="notranslate">for</code> can still be O(n).</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why a sliding window fails on a sum with negative numbers.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count all good subarrays by adding <code class="notranslate">r - l + 1</code> for each right end.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I solved the 6 Core home problems, and I can explain each one.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Solution of the class task</strong></p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> S;
+    cin &gt;&gt; n &gt;&gt; S;
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;x : a) cin &gt;&gt; x;
+
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>, count = <span class="pl-c1">0</span>;
+    <span class="pl-k">int</span> l = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> r = <span class="pl-c1">0</span>; r &lt; n; r++) {
+        sum += a[r];
+        <span class="pl-k">while</span> (sum &gt; S) {
+            sum -= a[l];
+            l++;
+        }
+        count += r - l + <span class="pl-c1">1</span>;
+    }
+    cout &lt;&lt; count &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>If one number is bigger than S, then l becomes r + 1. The window is empty and adds 0. This is correct.</p>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li><code class="notranslate">if</code> in place of <code class="notranslate">while</code> when the window shrinks. One step may not be enough.</li>
+<li>The answer is updated in the wrong place. For "shortest", update inside the <code class="notranslate">while</code>. For "longest", update after it.</li>
+<li><code class="notranslate">count</code> or <code class="notranslate">sum</code> is an <code class="notranslate">int</code>. With n = 200000 the count can be about 2 × 10¹⁰.</li>
+<li>LC 15: the same triple is printed twice. Skip equal values for the fixed number and for the left pointer.</li>
+<li>LC 3: <code class="notranslate">l</code> moves backward when an old copy of the letter is outside the window. Never let <code class="notranslate">l</code> go back.</li>
+<li>With a map of counts, a key with count 0 still counts in <code class="notranslate">map.size()</code>. Erase it.</li>
+</ul>
+<p><strong>What to watch.</strong> Some students remember the code but not the reason. Ask: "Why is it safe to move this pointer?" If there is no answer, go back to idea 1 with five numbers on the board.</p>
+<p><strong>About LC 239.</strong> The O(n) method uses a deque, and the deque comes in week 4. This week a student can solve it with a <code class="notranslate">multiset</code> in O(n log n). Week 4 asks them to solve it again.</p>
+<p><strong>About the Codeforces rows.</strong> The team has read solutions for 1676F and 165C. The tags of 165C do not name the real idea, which is prefix counts. For the other four, read the editorial before you give a hint.</p>
+<p><strong>If time is short.</strong> Skip idea 3 and give it as reading (LC 567 is the same problem). Keep idea 2 and the class task. For a weak group, give LC 167 or LC 209 as a warm-up. They are not on the counted list.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

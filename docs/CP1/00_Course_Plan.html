@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Competitive Programming 1 — Course Plan · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/00_Course_Plan.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP1/00_Course_Plan.html">CP1</a> / 00 Course Plan</div>
+
+<main>
+<h1>CSE-1230 · Competitive Programming 1 — Course Plan</h1>
+<p>Semester 2 · 1 credit · one 2-hour class a week · 15 weeks · language C++17</p>
+<p>Status: a proposal. Nothing here is approved by the department yet. Points that need approval are marked <strong>[Approval]</strong> and listed again in section 10.</p>
+<hr>
+<h2>1 · The course in five lines</h2>
+<ul>
+<li>The student starts with C. The student ends able to solve a Codeforces problem rated 1000 alone.</li>
+<li>The band of this course is <strong>Codeforces 800 → 1000</strong>. An 1100 problem is a bonus. It is not required.</li>
+<li>Every week has one topic, one class, one Thursday contest and one home list.</li>
+<li>Every week has <strong>16 problems: Core 10 and Extra 6</strong>.</li>
+<li>A passing student does the Core every week. An A+ student does all 16.</li>
+</ul>
+<h2>2 · Where the course sits</h2>
+<p>CP1 is the first step of a four-course ladder.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Course</th>
+<th>Semester</th>
+<th>Codeforces band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSE-1230 Competitive Programming 1</strong></td>
+<td>2</td>
+<td>800 → 1000</td>
+</tr>
+<tr>
+<td>CSE-2322 Data Structures Lab</td>
+<td>3</td>
+<td>1100, and a few 1200–1300 that need a structure</td>
+</tr>
+<tr>
+<td>CSE-2422 Computer Algorithms Lab</td>
+<td>4</td>
+<td>1200 → 1300</td>
+</tr>
+<tr>
+<td>CSE-2430 Competitive Programming 2</td>
+<td>5</td>
+<td>1400 → 1600</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What CP1 receives</h3>
+<ul>
+<li>Students have passed C programming (CSE-1121 and CSE-1122).</li>
+<li>They take object-oriented programming in C++ in the same semester.</li>
+<li>Many still struggle with nested loops and arrays. The first three weeks are planned for this.</li>
+<li>The C course gives 20 very easy Codeforces problems in its last four weeks. The list is in <code class="notranslate">C_Taster_20.md</code>. A student who did them arrives with a handle and has seen a verdict.</li>
+</ul>
+<h3>What CP1 hands on</h3>
+<p>A student who passes CP1 brings these to Data Structures Lab:</p>
+<ol>
+<li>The six habits (section 3).</li>
+<li>Casework.</li>
+<li>Counting with an array, a <code class="notranslate">map</code> or a <code class="notranslate">set</code>.</li>
+<li>Sort, then one scan.</li>
+<li>Greedy by exchange, with a reason why the choice is safe.</li>
+<li>Prefix sums.</li>
+<li>gcd, lcm and divisors up to √n.</li>
+<li>A checked Codeforces handle with a solve history.</li>
+</ol>
+<h3>What CP1 does not teach</h3>
+<p>Recursion, binary search, stack and queue as structures, the sieve, geometry, dynamic programming and graphs. Data Structures and Algorithms own these topics. CP1 does not use them, even when a problem's tag names them.</p>
+<h3>STL in CP1</h3>
+<p>STL is a tool here, not a topic. The course uses only <code class="notranslate">vector</code>, <code class="notranslate">string</code>, <code class="notranslate">sort</code>, <code class="notranslate">map</code>, <code class="notranslate">set</code> and <code class="notranslate">pair</code>.</p>
+<h2>3 · The six habits</h2>
+<p>These are taught in week 1, before any algorithm. They are repeated every week.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Habit</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Early exit</td>
+<td>Stop and print the answer as soon as the deciding condition is seen.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Accumulate while reading</td>
+<td>Add, count or compare as each value is read. Store nothing you do not need.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Running max and min</td>
+<td>Keep the best value so far in one pass.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code class="notranslate">min</code> and <code class="notranslate">max</code></td>
+<td>Use <code class="notranslate">min</code> and <code class="notranslate">max</code> in place of a chain of <code class="notranslate">if</code>.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code class="notranslate">long long</code> for sums</td>
+<td>A sum or a product can pass 2 × 10⁹. Use <code class="notranslate">long long</code>.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1-indexing and sentinels</td>
+<td>Index from 1 when the problem does. Put a safe value at the edge so the loop needs no special case.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The habits come from a reading of 384 accepted solutions at 800–1000.</p>
+<h2>4 · The weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Ladder rating</th>
+<th>Thursday</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reading a problem, input and output, overflow, the six habits</td>
+<td>800</td>
+<td>Contest 1</td>
+<td>Handle check. How to read a verdict</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Casework and early exit</td>
+<td>800</td>
+<td>Contest 2</td>
+<td>Casework is one problem in three at this level</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Brute force enumeration: fix one variable, loop the other</td>
+<td>800, 900</td>
+<td>Contest 3</td>
+<td>Read the limits first</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Frequency counting: array as a counter, <code class="notranslate">map</code>, <code class="notranslate">set</code></td>
+<td>900</td>
+<td>Contest 4</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sorting then one scan; custom comparators; <code class="notranslate">pair</code></td>
+<td>900</td>
+<td>Contest 5</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Greedy by exchange</td>
+<td>900</td>
+<td>Contest 6</td>
+<td>Say why the greedy choice is safe. <strong>Viva 1</strong></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Number theory 1: divisibility, gcd and lcm, primes and divisors to √n</td>
+<td>900</td>
+<td>Contest 7</td>
+<td>Two of the home problems are number theory</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Debugging and stress testing</td>
+<td>900, 1000</td>
+<td><strong>Mid contest</strong></td>
+<td>900, 900, 1000. Lighter home list</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Simulation, run-length encoding, string scanning</td>
+<td>1000</td>
+<td>Contest 8</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Constructive patterns</td>
+<td>1000</td>
+<td>Contest 9</td>
+<td></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Parity and invariants. Number theory 2: modular arithmetic</td>
+<td>1000</td>
+<td>Contest 10</td>
+<td>Two of the home problems are number theory</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Prefix sums and precomputation</td>
+<td>1000</td>
+<td>Contest 11</td>
+<td><strong>Viva 2</strong></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Two pointers and the sliding window</td>
+<td>1000</td>
+<td>Contest 12</td>
+<td></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Bits and subsets; working backwards</td>
+<td>1000, a few 1100</td>
+<td>Contest 13</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Revision and contest strategy</td>
+<td>900, 1000, 1100</td>
+<td><strong>Final contest</strong></td>
+<td>900, 1000, 1000, 1100</td>
+</tr>
+</tbody>
+</table></div>
+<p>The weekly sheets are in <code class="notranslate">weeks/W01.md</code> … <code class="notranslate">weeks/W15.md</code>. The contest sheets are in <code class="notranslate">contests/C01.md</code> … <code class="notranslate">contests/C15.md</code>.</p>
+<h2>5 · The week, hour by hour</h2>
+<p>Jamil expects about <strong>8 hours of practice a week</strong>. The contest is inside the 8 hours.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>When</th>
+<th>What</th>
+<th>Hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class day</td>
+<td>The 2-hour class. The teacher shows the topic and 2–3 worked ideas. One class task is marked on the spot.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td>The 2-hour practice contest, run by the teaching assistant.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Other days</td>
+<td>The home list. About 12 problems.</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Sunday night</td>
+<td>The Core list for the week closes.</td>
+<td></td>
+</tr>
+<tr>
+<td>Monday</td>
+<td>The running total of marks is published.</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3>The 16 problems</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>Contest</th>
+<th>Home</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core</strong></td>
+<td>4</td>
+<td>6</td>
+<td>10</td>
+</tr>
+<tr>
+<td><strong>Extra</strong></td>
+<td>0</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>4</td>
+<td>12</td>
+<td>16</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>All 12 home problems are from the Codeforces ladder, at the week's rating.</li>
+<li>In weeks 7 and 11, two of the home problems are number theory problems.</li>
+<li>The lower-rated problems are in the Core.</li>
+<li><strong>Week 8:</strong> the home list is 8 problems (4 Core, 4 Extra). All are revision. The Thursday slot is the mid contest.</li>
+<li><strong>Week 15:</strong> the home list is 8 problems. The Thursday slot is the final contest.</li>
+</ul>
+<h3>Floor and Full</h3>
+<ul>
+<li><strong>Floor</strong> = the Core every week. This is what a passing student does.</li>
+<li><strong>Full</strong> = all 16 every week. This is what an A+ student does.</li>
+<li>The pathway brief states Floor = 150 and Full = 240. With the lighter weeks 8 and 15 the true count for CP1 is a little lower. See section 10, point 6.</li>
+</ul>
+<h2>6 · How Thursday works</h2>
+<ul>
+<li>The teaching assistant runs a 2-hour contest every Thursday. It is supervised.</li>
+<li>The contest has 4 problems, easiest first. All 4 are Core problems.</li>
+<li>A student should solve <strong>at least 3</strong>.</li>
+<li>The teaching assistant helps a student who is stuck. The rules for hints are in <code class="notranslate">contests/TA_Guide.md</code>.</li>
+<li>A contest problem that is not solved on Thursday can still be solved at home before Sunday night. It then counts for the weekly Core list. It does not change the Thursday mark.</li>
+<li>There are 13 practice contests: weeks 1–7 and weeks 9–14. Week 8 is the mid contest. Week 15 is the final contest.</li>
+</ul>
+<h2>7 · Marks (proposed) <strong>[Approval]</strong></h2>
+<p>The department pattern is CIE 70 (attendance 10 + continuous 60) and final 30.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+<td>Department rule</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td>20</td>
+<td>13 contests, best 10 count, 2 each</td>
+<td>1 mark for solving one problem. 2 marks for solving three. Supervised</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td>15</td>
+<td>1 a week</td>
+<td>Read from the Codeforces handle on Sunday night. All or nothing for the week</td>
+</tr>
+<tr>
+<td>Viva on your own code</td>
+<td>10</td>
+<td>weeks 6 and 12</td>
+<td>Explain two of your own solves. A solve you cannot explain is struck, with that week's mark</td>
+</tr>
+<tr>
+<td>Mid contest</td>
+<td>15</td>
+<td>week 8</td>
+<td>Three problems: 900, 900, 1000</td>
+</tr>
+<tr>
+<td>Final contest</td>
+<td>30</td>
+<td>week 15</td>
+<td>Four problems: 900, 1000, 1000, 1100</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>How the 100 maps to the department pattern:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Department head</th>
+<th>Marks</th>
+<th>Made of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>Attendance</td>
+</tr>
+<tr>
+<td>Continuous assessment</td>
+<td>60</td>
+<td>Thursday contests 20 + Weekly Core list 15 + Viva 10 + Mid contest 15</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>30</td>
+<td>Final contest</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes on each component:</p>
+<ul>
+<li><strong>Thursday contests.</strong> Solving two problems earns 1 mark, the same as solving one. The best 10 of 13 count, so a student can miss three contests without loss.</li>
+<li><strong>Weekly Core list.</strong> The mark is 1 if every Core problem of the week shows "Accepted" on the student's handle by Sunday night. It is 0 otherwise. There is no part mark.</li>
+<li><strong>Viva.</strong> The teacher picks two problems the student has solved. The student explains the idea and the code. Each viva carries 5 marks (proposed; the frame gives only the total of 10).</li>
+<li><strong>Extra problems earn no marks.</strong> They are what an A+ student does. They show on the tracker.</li>
+</ul>
+<h2>8 · Rules, printed in week 1</h2>
+<ol>
+<li>An exam that is not sat scores zero.</li>
+<li>There is one make-up sitting, in week 15. It needs a certificate.</li>
+<li>One Codeforces handle for each student. The handle is checked in week 1. It is never changed.</li>
+<li>The running total is published every Monday.</li>
+<li>A mark can be disputed only in the week it is published.</li>
+<li>A solve that the student cannot explain in the viva is struck. The Core mark of that week is struck with it.</li>
+<li>Extra problems earn no marks.</li>
+<li>Code is written in C++17. Copying code from another person or from a tool is treated as a solve the student cannot explain.</li>
+</ol>
+<h2>9 · Files of the course</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>Written by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">00_Course_Plan.md</code></td>
+<td>This file</td>
+<td>lead</td>
+</tr>
+<tr>
+<td><code class="notranslate">Lab_Manual.md</code></td>
+<td>Course front matter in the department's order</td>
+<td>lead</td>
+</tr>
+<tr>
+<td><code class="notranslate">C_Taster_20.md</code></td>
+<td>20 very easy problems for the last four weeks of the C course</td>
+<td>lead</td>
+</tr>
+<tr>
+<td><code class="notranslate">weeks/Wnn.md</code>, <code class="notranslate">weeks/Wnn.json</code></td>
+<td>The weekly sheet and its home list as data</td>
+<td>week sessions</td>
+</tr>
+<tr>
+<td><code class="notranslate">contests/Cnn.md</code>, <code class="notranslate">contests/Cnn.json</code></td>
+<td>The Thursday contest of week nn</td>
+<td>contests session</td>
+</tr>
+<tr>
+<td><code class="notranslate">contests/TA_Guide.md</code></td>
+<td>How the teaching assistant runs Thursday</td>
+<td>contests session</td>
+</tr>
+<tr>
+<td><code class="notranslate">Exam_Bank.md</code></td>
+<td>Spare mid and final sets, and a one-page revision sheet</td>
+<td>week 15 session</td>
+</tr>
+</tbody>
+</table></div>
+<h2>10 · What needs a decision or the department's approval</h2>
+<ol>
+<li><strong>[Approval] The marks split.</strong> The 60 continuous marks are divided into four parts in section 7. The department must accept this division.</li>
+<li><strong>[Approval] The final as a contest.</strong> The 30-mark final is a supervised 4-problem contest on a judge, not a written exam. The department must accept this form.</li>
+<li><strong>[Approval] A teaching assistant every Thursday.</strong> The plan needs a teaching assistant and a lab for 2 hours every Thursday, outside the 2 class hours of a 1-credit course.</li>
+<li><strong>[Approval] Marks read from Codeforces.</strong> 15 marks depend on a public website. If the site is down on Sunday night, the reading is taken on Monday morning (proposed).</li>
+<li><strong>[Approval] The topics.</strong> The grid drops recursion, binary search and the sieve from CP1 and gives them to later courses. If the approved syllabus of CSE-1230 lists them, the syllabus needs a change. The approved syllabus was not checked while writing this file.</li>
+<li><strong>[Jamil] The true Floor and Full.</strong> With 13 normal weeks (16 each), week 8 (8 home + 3 mid) and week 15 (8 home + 4 final), Full is 208 + 11 + 12 = <strong>231</strong>, not 240. Floor is 130 + (4 + 3) + (week 15 Core) and is about <strong>145</strong>, not 150. Either accept the lower numbers or add problems to weeks 8 and 15.</li>
+<li><strong>[Jamil] The Core mark in weeks 8 and 15.</strong> The frame gives 1 Core mark a week for 15 weeks. In week 8 the Core is 4 home problems. In week 15 the frame gives 8 home problems but no Core and Extra split, and the Sunday reading falls after the final contest. Proposed: week 8 Core = the 4 Core home problems; week 15 Core = 4 of the 8, read on the night before the final contest.</li>
+<li><strong>[Jamil] Viva split.</strong> 5 + 5 is proposed. Also decide what "struck with that week's mark" means when the solve is from an earlier week: the proposal is that the Core mark of the week the problem belongs to is removed.</li>
+<li><strong>[Jamil] The mid has 3 problems.</strong> The contests session is told to write 4 problems for every contest file. <code class="notranslate">contests/C08</code> and the frame's "900, 900, 1000" may disagree. Check C08 and C15 against the frame.</li>
+<li><strong>[Jamil] Marks inside the mid and the final.</strong> The frame gives the totals (15 and 30) and the ratings. It does not say how many marks each problem carries, or whether a part-solved problem earns anything. Proposed: mid 5 + 5 + 5; final 6 + 8 + 8 + 8; a problem scores only when the judge says "Accepted".</li>
+<li><strong>[Jamil] The make-up sitting.</strong> It is in week 15, the same week as the final contest. Decide the day, and whether it can replace the final itself.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

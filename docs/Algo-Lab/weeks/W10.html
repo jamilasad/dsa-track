@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 10 — Graphs 2: topological sort, union-find, Kruskal · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W10.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W10</div>
+<div class="weeknav"><a href="W09.html">← Week 9</a><a href="../contests/C10.html">Thursday contest 10</a><a href="../Task_List.html">Task list</a><a href="W11.html">Week 11 →</a></div>
+<main>
+<h1>CSE-2422 · Week 10 — Graphs 2: topological sort, union-find, Kruskal</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can put tasks with "before" rules into a valid order, or say it is impossible.<br>
+They can write union-find from a blank file.<br>
+They can build a minimum spanning tree with Kruskal.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Min</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>Back to the social network. Edges go both ways there. "A must come before B" goes one way. That is a directed graph.</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Idea 1: <strong>topological sort by in-degree</strong> (Kahn). Trace by hand first.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Idea 2: <strong>union-find.</strong> "Are these two people in the same group?"</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Idea 3: <strong>Kruskal.</strong> Cheapest edge first. Skip it if it makes a cycle.</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Class task.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1.</strong> Errands: 1 ATM, 2 ticket, 3 bus. Edges <code class="notranslate">1 -&gt; 2</code>, <code class="notranslate">2 -&gt; 3</code>. Take a task with no waiting rule. Remove it. Repeat.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">topo</span>(<span class="pl-k">int</span> n, vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt;&amp; g) {
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">in</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>), order;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> u = <span class="pl-c1">1</span>; u &lt;= n; u++)
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> v : g[u]) in[v]++;
+    queue&lt;<span class="pl-k">int</span>&gt; q;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> u = <span class="pl-c1">1</span>; u &lt;= n; u++)
+        <span class="pl-k">if</span> (in[u] == <span class="pl-c1">0</span>) q.<span class="pl-c1">push</span>(u);
+    <span class="pl-k">while</span> (!q.<span class="pl-c1">empty</span>()) {
+        <span class="pl-k">int</span> u = q.<span class="pl-c1">front</span>();
+        q.<span class="pl-c1">pop</span>();
+        order.<span class="pl-c1">push_back</span>(u);
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> v : g[u])
+            <span class="pl-k">if</span> (--in[v] == <span class="pl-c1">0</span>) q.<span class="pl-c1">push</span>(v);
+    }
+    <span class="pl-k">return</span> order;  <span class="pl-c"><span class="pl-c">//</span> size &lt; n means there is a cycle</span>
+}</pre></div>
+<p>Add the edge <code class="notranslate">3 -&gt; 1</code> and run it again. Nothing can start. That is a cycle.</p>
+<p>Also say in two lines: DFS gives the same result. List vertices by finish time, then reverse.</p>
+<p><strong>Idea 2.</strong> Each group has one leader. Two people are in the same group if they have the same leader.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> par[<span class="pl-c1">200005</span>], rnk[<span class="pl-c1">200005</span>];
+
+<span class="pl-k">int</span> <span class="pl-en">findSet</span>(<span class="pl-k">int</span> x) {
+    <span class="pl-k">if</span> (par[x] == x) <span class="pl-k">return</span> x;
+    <span class="pl-k">return</span> par[x] = <span class="pl-c1">findSet</span>(par[x]);  <span class="pl-c"><span class="pl-c">//</span> path compression</span>
+}
+
+<span class="pl-k">bool</span> <span class="pl-en">unite</span>(<span class="pl-k">int</span> a, <span class="pl-k">int</span> b) {
+    a = <span class="pl-c1">findSet</span>(a);
+    b = <span class="pl-c1">findSet</span>(b);
+    <span class="pl-k">if</span> (a == b) <span class="pl-k">return</span> <span class="pl-c1">false</span>;  <span class="pl-c"><span class="pl-c">//</span> this edge would make a cycle</span>
+    <span class="pl-k">if</span> (rnk[a] &lt; rnk[b]) <span class="pl-c1">swap</span>(a, b);
+    par[b] = a;
+    <span class="pl-k">if</span> (rnk[a] == rnk[b]) rnk[a]++;
+    <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+}</pre></div>
+<p>Set <code class="notranslate">par[i] = i</code> for every <code class="notranslate">i</code> before the first call.</p>
+<p><strong>Idea 3.</strong> Connect towns with the least cable. Sort the edges by weight. Take an edge only if <code class="notranslate">unite</code> returns true.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Edge</span> { <span class="pl-k">int</span> w, u, v; };
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">kruskal</span>(vector&lt;Edge&gt;&amp; e) {
+    <span class="pl-c1">sort</span>(e.<span class="pl-c1">begin</span>(), e.<span class="pl-c1">end</span>(), [](Edge a, Edge b) { <span class="pl-k">return</span> a.<span class="pl-smi">w</span> &lt; b.<span class="pl-smi">w</span>; });
+    <span class="pl-k">long</span> <span class="pl-k">long</span> total = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (Edge x : e)
+        <span class="pl-k">if</span> (<span class="pl-c1">unite</span>(x.<span class="pl-smi">u</span>, x.<span class="pl-smi">v</span>)) total += x.<span class="pl-smi">w</span>;
+    <span class="pl-k">return</span> total;
+}</pre></div>
+<p>Board example: 4 towns, edges <code class="notranslate">(1,2,1) (2,3,2) (1,3,3) (3,4,4)</code>. Take 1, take 2, skip 3, take 4. Total 7.</p>
+<h2>3 · Class task</h2>
+<p>Implement union-find (<code class="notranslate">find</code>, union by rank, path compression). Use it for Kruskal's algorithm.</p>
+<p>Input: <code class="notranslate">n m</code>, then <code class="notranslate">m</code> lines <code class="notranslate">u v w</code>. Print the MST edges and the total weight. Print IMPOSSIBLE if the graph is not connected.</p>
+<p><strong>Done means:</strong> the edges and total are right on two graphs given by the teacher. Path compression is present. Cycles are rejected by the union-find, not by a search.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C10.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/94/B" rel="nofollow">94B Friends</a></td>
+<td>1300</td>
+<td>tags: graphs, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1617/C" rel="nofollow">1617C Paprika and Permutation</a></td>
+<td>1300</td>
+<td>tags: binary search, greedy, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/course-schedule/" rel="nofollow">LC 207 Course Schedule</a></td>
+<td>Medium</td>
+<td>Cycle detection with topological sort</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/redundant-connection/" rel="nofollow">LC 684 Redundant Connection</a></td>
+<td>Medium</td>
+<td>Union-find: find the edge that closes a cycle</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1675" rel="nofollow">CSES 1675 Road Reparation</a></td>
+<td>Medium</td>
+<td>Minimum spanning tree with Kruskal; report IMPOSSIBLE</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W10-T1 Topological sort by in-degree</td>
+<td>own</td>
+<td>Trace by hand, then code; report a cycle</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W10-T2 Union-find with path compression</td>
+<td>own</td>
+<td>find and unite from a blank file, then answer same-group queries</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2187/A" rel="nofollow">2187A Restricted Sorting</a></td>
+<td>1300</td>
+<td>tags: greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/570/B" rel="nofollow">570B Simple Game</a></td>
+<td>1300</td>
+<td>tags: constructive algorithms, games, greedy, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1157/B" rel="nofollow">1157B Long Number</a></td>
+<td>1300</td>
+<td>tags: greedy (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/course-schedule-ii/" rel="nofollow">LC 210 Course Schedule II</a></td>
+<td>Medium</td>
+<td>Return the order itself</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1676" rel="nofollow">CSES 1676 Road Construction</a></td>
+<td>Medium</td>
+<td>Union-find that also keeps group sizes and the number of groups</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W10-T3 Topological sort by DFS</td>
+<td>own</td>
+<td>Order by finish time; detect a back edge</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul>
+<li>I can trace Kahn's method by hand and then code it.</li>
+<li>I can tell from the output that a directed graph has a cycle.</li>
+<li>I can write union-find with path compression and union by rank.</li>
+<li>I can write Kruskal and say why the cheapest safe edge is taken first.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Common mistake: edge direction reversed. In LC 207, <code class="notranslate">[a, b]</code> means take <code class="notranslate">b</code> first, so the edge is <code class="notranslate">b -&gt; a</code>.</li>
+<li>Common mistake: comparing <code class="notranslate">a == b</code> without calling find on both.</li>
+<li>Common mistake: forgetting to set <code class="notranslate">par[i] = i</code>.</li>
+<li>Common mistake: total weight in <code class="notranslate">int</code>. Use <code class="notranslate">long long</code>.</li>
+<li>Kruskal is done when <code class="notranslate">n - 1</code> edges are taken. Fewer means the graph is not connected.</li>
+<li>LC 684: the answer is the first edge for which <code class="notranslate">unite</code> returns false.</li>
+<li>If time is short: skip the DFS version of topological sort. Keep union-find, the class task needs it.</li>
+<li>Most ladder problems this week are not graph problems. They keep the rating track going. Their topics are tags only and not checked.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

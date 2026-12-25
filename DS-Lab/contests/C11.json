@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 11,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1471B",
+   "title": "Strange List",
+   "url": "https://codeforces.com/problemset/problem/1471/B",
+   "rating": "1100",
+   "trains": "tags: brute force, greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1332A",
+   "title": "Exercising Walk",
+   "url": "https://codeforces.com/problemset/problem/1332/A",
+   "rating": "1100",
+   "trains": "tags: greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1994B",
+   "title": "Fun Game",
+   "url": "https://codeforces.com/problemset/problem/1994/B",
+   "rating": "1100",
+   "trains": "tags: bitmasks, constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 13,
+ "topic": "DP 2: grids and strings; a first bitmask DP",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1660C",
+   "title": "Get an Even String",
+   "url": "https://codeforces.com/problemset/problem/1660/C",
+   "rating": "1300",
+   "trains": "tags: dp, greedy, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "550B",
+   "title": "Preparing Olympiad",
+   "url": "https://codeforces.com/problemset/problem/550/B",
+   "rating": "1400",
+   "trains": "tags: bitmasks, brute force (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1095C",
+   "title": "Powers Of Two",
+   "url": "https://codeforces.com/problemset/problem/1095/C",
+   "rating": "1400",
+   "trains": "Binary form of n: count the 1 bits, then split a power of two into two halves (not a bitmask DP)",
+   "source": "code-read band"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 583",
+   "title": "Delete Operation for Two Strings",
+   "url": "https://leetcode.com/problems/delete-operation-for-two-strings/",
+   "rating": "Medium",
+   "trains": "Two-string table; keep the longest common part",
+   "source": "CP2 LeetCode pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 97",
+   "title": "Interleaving String",
+   "url": "https://leetcode.com/problems/interleaving-string/",
+   "rating": "Medium",
+   "trains": "Two-string table with a yes/no answer; it is also a grid walk",
+   "source": "added from outside the pool (NeetCode)"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1690",
+   "title": "Hamiltonian Flights (CSES, Graph Algorithms)",
+   "url": "https://cses.fi/problemset/task/1690",
+   "rating": "own",
+   "trains": "Bitmask DP with the last city; the class task, but counting routes",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "455A",
+   "title": "Boredom",
+   "url": "https://codeforces.com/problemset/problem/455/A",
+   "rating": "1500",
+   "trains": "tags: dp (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1385D",
+   "title": "a-Good String",
+   "url": "https://codeforces.com/problemset/problem/1385/D",
+   "rating": "1500",
+   "trains": "tags: bitmasks, brute force, divide and conquer, dp, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "706C",
+   "title": "Hard problem",
+   "url": "https://codeforces.com/problemset/problem/706/C",
+   "rating": "1600",
+   "trains": "tags: dp, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 329",
+   "title": "Longest Increasing Path in a Matrix",
+   "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+   "rating": "Hard",
+   "trains": "Grid DP with no fixed loop order; DFS with memory",
+   "source": "CP2 frame (Hard list)"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 115",
+   "title": "Distinct Subsequences",
+   "url": "https://leetcode.com/problems/distinct-subsequences/",
+   "rating": "Hard",
+   "trains": "Two-string table that counts ways",
+   "source": "CP2 frame (Hard list)"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1653",
+   "title": "Elevator Rides (CSES, Dynamic Programming)",
+   "url": "https://cses.fi/problemset/task/1653",
+   "rating": "own",
+   "trains": "Bitmask DP that stores a pair: rides, and weight in the last ride",
+   "source": "CSES problem set"
+  }
+ ]
+}

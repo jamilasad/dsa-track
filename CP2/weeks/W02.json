@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 2,
+ "topic": "Prefix sums and difference arrays",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1381A1",
+   "title": "Prefix Flip (Easy Version)",
+   "url": "https://codeforces.com/problemset/problem/1381/A1",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, data structures, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1365C",
+   "title": "Rotation Matching",
+   "url": "https://codeforces.com/problemset/problem/1365/C",
+   "rating": "1400",
+   "trains": "Store the position of each value, then count how many values need the same shift",
+   "source": "code-read band"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2014D",
+   "title": "Robert Hood and Mrs Hood",
+   "url": "https://codeforces.com/problemset/problem/2014/D",
+   "rating": "1400",
+   "trains": "tags: brute force, data structures, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 560",
+   "title": "Subarray Sum Equals K",
+   "url": "https://leetcode.com/problems/subarray-sum-equals-k/",
+   "rating": "Medium",
+   "trains": "Prefix sum with a map of counts",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1094",
+   "title": "Car Pooling",
+   "url": "https://leetcode.com/problems/car-pooling/",
+   "rating": "Medium",
+   "trains": "Difference array over the stops",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1652",
+   "title": "Forest Queries (CSES, Range Queries)",
+   "url": "https://cses.fi/problemset/task/1652",
+   "rating": "own",
+   "trains": "Prefix sum on a grid",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "276C",
+   "title": "Little Girl and Maximum Sum",
+   "url": "https://codeforces.com/problemset/problem/276/C",
+   "rating": "1500",
+   "trains": "Difference array to count how often each position is used, then sort both and pair big with big",
+   "source": "code-read band"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1426D",
+   "title": "Non-zero Segments",
+   "url": "https://codeforces.com/problemset/problem/1426/D",
+   "rating": "1500",
+   "trains": "tags: constructive algorithms, data structures, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1234D",
+   "title": "Distinct Characters Queries",
+   "url": "https://codeforces.com/problemset/problem/1234/D",
+   "rating": "1600",
+   "trains": "tags: data structures (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 525",
+   "title": "Contiguous Array",
+   "url": "https://leetcode.com/problems/contiguous-array/",
+   "rating": "Medium",
+   "trains": "Prefix sum with the first position of each value",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 238",
+   "title": "Product of Array Except Self",
+   "url": "https://leetcode.com/problems/product-of-array-except-self/",
+   "rating": "Medium",
+   "trains": "Prefix products and suffix products",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1662",
+   "title": "Subarray Divisibility (CSES, Sorting and Searching)",
+   "url": "https://cses.fi/problemset/task/1662",
+   "rating": "own",
+   "trains": "Count equal prefix remainders; fix negative remainders",
+   "source": "CSES problem set"
+  }
+ ]
+}

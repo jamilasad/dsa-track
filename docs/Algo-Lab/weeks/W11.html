@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 11 — Graphs III: Prim, Dijkstra, Bellman-Ford · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W11.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W11</div>
+<div class="weeknav"><a href="W10.html">← Week 10</a><a href="../contests/C11.html">Thursday contest 11</a><a href="../Task_List.html">Task list</a><a href="W12.html">Week 12 →</a></div>
+<main>
+<h1>CSE-2422 · Week 11 — Graphs III: Prim, Dijkstra, Bellman-Ford</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can write Prim, Dijkstra and Bellman-Ford from a blank file.<br>
+You can say which one a problem needs.<br>
+You can report a negative cycle.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Two different questions: cheapest network (MST) and cheapest route (shortest path).</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: Prim with a priority queue. Compare it with Kruskal.</td>
+</tr>
+<tr>
+<td>30–55</td>
+<td>Idea 2: Dijkstra, traced on a small graph. Then break it with a negative edge.</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Idea 3: Bellman-Ford and the negative cycle.</td>
+</tr>
+<tr>
+<td>75–120</td>
+<td>Class task, marked in the lab.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · Prim</h3>
+<p>Grow one tree. Each time, take the cheapest edge that leaves the tree.<br>
+Kruskal sorts all edges and uses union-find. It is simple when you have an edge list.<br>
+Prim grows from one vertex. It suits adjacency lists and dense graphs.<br>
+For a complete graph, Prim with a plain array, O(V²), is a good choice.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-c"><span class="pl-c">//</span> g[u] = list of {v, w}. Undirected, connected graph. Vertices 0..n-1.</span>
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">prim</span>(<span class="pl-k">int</span> n, vector&lt;vector&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt;&gt;&amp; g) {
+    priority_queue&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;, vector&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt;, greater&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt;&gt; pq;
+    vector&lt;<span class="pl-k">bool</span>&gt; <span class="pl-c1">inTree</span>(n, <span class="pl-c1">false</span>);
+    <span class="pl-k">long</span> <span class="pl-k">long</span> total = <span class="pl-c1">0</span>;
+    pq.<span class="pl-c1">push</span>({<span class="pl-c1">0</span>, <span class="pl-c1">0</span>});                 <span class="pl-c"><span class="pl-c">//</span> {edge weight, vertex}</span>
+    <span class="pl-k">while</span> (!pq.<span class="pl-c1">empty</span>()) {
+        <span class="pl-k">auto</span> [w, u] = pq.<span class="pl-c1">top</span>(); pq.<span class="pl-c1">pop</span>();
+        <span class="pl-k">if</span> (inTree[u]) <span class="pl-k">continue</span>;
+        inTree[u] = <span class="pl-c1">true</span>;
+        total += w;
+        <span class="pl-k">for</span> (<span class="pl-k">auto</span> [v, c] : g[u])
+            <span class="pl-k">if</span> (!inTree[v]) pq.<span class="pl-c1">push</span>({c, v});
+    }
+    <span class="pl-k">return</span> total;
+}</pre></div>
+<h3>Idea 2 · Dijkstra</h3>
+<p>Take the nearest vertex that is not finished. Try to improve its neighbours.<br>
+Prim puts the edge weight in the queue. Dijkstra puts the whole distance from the source.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-en">dijkstra</span>(<span class="pl-k">int</span> s, vector&lt;vector&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt;&gt;&amp; g) {
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">dist</span>(g.<span class="pl-c1">size</span>(), <span class="pl-c1">LLONG_MAX</span>);
+    priority_queue&lt;pair&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>,<span class="pl-k">int</span>&gt;, vector&lt;pair&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>,<span class="pl-k">int</span>&gt;&gt;,
+                   greater&lt;pair&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>,<span class="pl-k">int</span>&gt;&gt;&gt; pq;
+    dist[s] = <span class="pl-c1">0</span>;
+    pq.<span class="pl-c1">push</span>({<span class="pl-c1">0</span>, s});
+    <span class="pl-k">while</span> (!pq.<span class="pl-c1">empty</span>()) {
+        <span class="pl-k">auto</span> [d, u] = pq.<span class="pl-c1">top</span>(); pq.<span class="pl-c1">pop</span>();
+        <span class="pl-k">if</span> (d &gt; dist[u]) <span class="pl-k">continue</span>;   <span class="pl-c"><span class="pl-c">//</span> old entry</span>
+        <span class="pl-k">for</span> (<span class="pl-k">auto</span> [v, w] : g[u])
+            <span class="pl-k">if</span> (d + w &lt; dist[v]) {
+                dist[v] = d + w;
+                pq.<span class="pl-c1">push</span>({dist[v], v});
+            }
+    }
+    <span class="pl-k">return</span> dist;
+}</pre></div>
+<p><strong>Break it live.</strong> Edges: A→B 2, A→C 3, C→B −2, B→D 1.<br>
+Use the textbook version that marks a vertex finished and never opens it again.<br>
+It finishes B at 2 and gives D = 3. The true values are B = 1 and D = 2.<br>
+Note: the code above opens a vertex again when its distance improves. So it may still print the right answer here. Use the finished-mark version for this demonstration.</p>
+<h3>Idea 3 · Bellman-Ford</h3>
+<p>Relax every edge, V−1 times. A shortest path has at most V−1 edges.<br>
+Do one more round. If something still improves, there is a negative cycle.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Edge</span> { <span class="pl-k">int</span> u, v, w; };
+
+<span class="pl-c"><span class="pl-c">//</span> returns false if a negative cycle can be reached from s</span>
+<span class="pl-k">bool</span> <span class="pl-en">bellmanFord</span>(<span class="pl-k">int</span> n, <span class="pl-k">int</span> s, vector&lt;Edge&gt;&amp; edges, vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt;&amp; dist) {
+    dist.<span class="pl-c1">assign</span>(n, <span class="pl-c1">LLONG_MAX</span>);
+    dist[s] = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> round = <span class="pl-c1">1</span>; round &lt;= n; round++) {
+        <span class="pl-k">bool</span> changed = <span class="pl-c1">false</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">auto</span> e : edges)
+            <span class="pl-k">if</span> (dist[e.<span class="pl-smi">u</span>] != <span class="pl-c1">LLONG_MAX</span> &amp;&amp; dist[e.<span class="pl-smi">u</span>] + e.<span class="pl-smi">w</span> &lt; dist[e.<span class="pl-smi">v</span>]) {
+                dist[e.<span class="pl-smi">v</span>] = dist[e.<span class="pl-smi">u</span>] + e.<span class="pl-smi">w</span>;
+                changed = <span class="pl-c1">true</span>;
+            }
+        <span class="pl-k">if</span> (!changed) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    }
+    <span class="pl-k">return</span> <span class="pl-c1">false</span>;                    <span class="pl-c"><span class="pl-c">//</span> still changing in round n</span>
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>Implement Prim, Dijkstra and Bellman-Ford. Use one small weighted graph to test them.</p>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>Dijkstra uses a priority queue, not a linear scan.</li>
+<li>Prim prints the total weight of the tree.</li>
+<li>On a graph with a negative cycle, Bellman-Ford prints "negative cycle" and stops.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C11.md</p>
+<h2>5 · Home task list</h2>
+<p>Core = the first 7 rows, plus the contest problems. Extra = the last 6 rows.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1826/C" rel="nofollow">1826C · Dreaming of Freedom</a></td>
+<td>1300</td>
+<td>tags: greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1238/B" rel="nofollow">1238B · Kill `Em All</a></td>
+<td>1300</td>
+<td>tags: greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/network-delay-time/" rel="nofollow">LC 743 · Network Delay Time</a></td>
+<td>Medium</td>
+<td>Dijkstra from one source</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/min-cost-to-connect-all-points/" rel="nofollow">LC 1584 · Min Cost to Connect All Points</a></td>
+<td>Medium</td>
+<td>Minimum spanning tree with Prim</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1671" rel="nofollow">CSES 1671 · Shortest Routes I</a></td>
+<td>Medium</td>
+<td>Dijkstra with long long distances</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W11-T1 · Trace Dijkstra by hand</td>
+<td>own</td>
+<td>6-vertex trace before any code</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W11-T2 · Prim, Dijkstra, Bellman-Ford from blank</td>
+<td>own</td>
+<td>Implement all three; report a negative cycle</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1768/C" rel="nofollow">1768C · Elemental Decompress</a></td>
+<td>1300</td>
+<td>tags: constructive algorithms, greedy, implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1291/B" rel="nofollow">1291B · Array Sharpening</a></td>
+<td>1300</td>
+<td>tags: greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1766/C" rel="nofollow">1766C · Hamiltonian Wall</a></td>
+<td>1300</td>
+<td>tags: dp, implementation (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/cheapest-flights-within-k-stops/" rel="nofollow">LC 787 · Cheapest Flights Within K Stops</a></td>
+<td>Medium</td>
+<td>Bellman-Ford with a limited number of rounds</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1673" rel="nofollow">CSES 1673 · High Score</a></td>
+<td>Medium</td>
+<td>Bellman-Ford and a cycle that can be used</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W11-T3 · Print the shortest path</td>
+<td>own</td>
+<td>Path rebuilding with a parent array</td>
+</tr>
+</tbody>
+</table></div>
+<p>Own tasks:</p>
+<ul>
+<li><strong>AL-W11-T1.</strong> On paper, trace Dijkstra on a 6-vertex graph. Show the distance array after each vertex is finished. Do this before you write code.</li>
+<li><strong>AL-W11-T2.</strong> From a blank file, write Prim, Dijkstra and Bellman-Ford again. Test a negative cycle.</li>
+<li><strong>AL-W11-T3.</strong> Add a parent array to Dijkstra. Print the path from the source to a chosen vertex. Print "no path" if it cannot be reached.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write Dijkstra with a priority queue.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why a negative edge breaks Dijkstra.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write Bellman-Ford and report a negative cycle.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say the difference between Prim and Dijkstra.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can choose between Prim and Kruskal and give a reason.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Common mistake: a max-heap by accident. Check for <code class="notranslate">greater</code>.</li>
+<li>Common mistake: <code class="notranslate">int</code> distances overflow. Use <code class="notranslate">long long</code>.</li>
+<li>Common mistake: adding a weight to <code class="notranslate">LLONG_MAX</code>. Check that the start of the edge is reached.</li>
+<li>Common mistake: forgetting the reverse edge in an undirected graph.</li>
+<li>LC 743: the answer is the largest distance. Return −1 if a vertex is not reached.</li>
+<li>LC 787: at most k stops means at most k+1 edges. Run k+1 rounds. In each round, read from a copy of the last round's distances.</li>
+<li>LC 1584: every pair of points is an edge. Do not store them all if you use the O(V²) Prim.</li>
+<li>If time is short: let students finish Prim at home. Do not skip the negative cycle.</li>
+<li>The ladder problems are rating practice. Their tags are not checked and they are not about graphs.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

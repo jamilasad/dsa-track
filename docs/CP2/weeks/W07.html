@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 07 — Number theory for contests: modular inverse, nCr, using a sieve · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W07.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W07</div>
+<div class="weeknav"><a href="W06.html">← Week 6</a><a href="../contests/C07.html">Thursday contest 7</a><a href="../Task_List.html">Task list</a><a href="W08.html">Week 8 →</a></div>
+<main>
+<h1>CSE-2430 · Week 07 — Number theory for contests: modular inverse, nCr, using a sieve</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>divide under a prime modulus, using the modular inverse;</li>
+<li>answer many nCr questions fast, after one precomputation;</li>
+<li>use a sieve to factor many numbers, not only to list primes;</li>
+<li>list the divisors of one number in O(√n), and count multiples for all numbers at once.</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<p>Euclid, fast power and the basic sieve were taught in the Algorithms Lab. Here we use them. We do not teach them again.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Quick recall on the board: gcd, fast power, sieve. Ask for the cost of each</td>
+</tr>
+<tr>
+<td>10–45</td>
+<td>Idea 1: division under a modulus, then nCr</td>
+</tr>
+<tr>
+<td>45–65</td>
+<td>Idea 2: a sieve that stores the smallest prime factor</td>
+</tr>
+<tr>
+<td>65–75</td>
+<td>Idea 3: divisors of one number, multiples of every number</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Tick the checkpoint. Read the home list together</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 — division under a modulus, then nCr (35 min)</h3>
+<p>Under a modulus we may add, subtract and multiply. We may not divide in the usual way.</p>
+<ul>
+<li>We want <code class="notranslate">b / a</code> modulo a prime <code class="notranslate">p</code>.</li>
+<li>So we need a number <code class="notranslate">x</code> with <code class="notranslate">a · x ≡ 1 (mod p)</code>. This <code class="notranslate">x</code> is the <strong>inverse</strong> of <code class="notranslate">a</code>.</li>
+<li>When <code class="notranslate">p</code> is prime and <code class="notranslate">a</code> is not a multiple of <code class="notranslate">p</code>, Fermat gives <code class="notranslate">a^(p-1) ≡ 1</code>.</li>
+<li>So <code class="notranslate">x = a^(p-2)</code>. Fast power finds it in O(log p).</li>
+<li><code class="notranslate">b / a</code> becomes <code class="notranslate">b · x % p</code>.</li>
+</ul>
+<p>Small check on the board: <code class="notranslate">p = 7</code>, <code class="notranslate">a = 3</code>. Then <code class="notranslate">3^5 = 243</code>, and <code class="notranslate">243 % 7 = 5</code>. Test it: <code class="notranslate">3 · 5 = 15</code>, and <code class="notranslate">15 % 7 = 1</code>.</p>
+<p>Now nCr. The formula is <code class="notranslate">n! / (r! · (n-r)!)</code>. We store two tables: factorials and inverse factorials.<br>
+We call fast power only once, for the last factorial. Then we walk down, because <code class="notranslate">1/(i-1)! = (1/i!) · i</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">const</span> <span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-c1">MOD</span> = <span class="pl-c1">1000000007</span>;
+<span class="pl-k">const</span> <span class="pl-k">int</span> N = <span class="pl-c1">1000000</span>;
+<span class="pl-k">long</span> <span class="pl-k">long</span> fact[N + <span class="pl-c1">1</span>], invFact[N + <span class="pl-c1">1</span>];
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">power</span>(<span class="pl-k">long</span> <span class="pl-k">long</span> b, <span class="pl-k">long</span> <span class="pl-k">long</span> e) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> r = <span class="pl-c1">1</span>;
+    b %= <span class="pl-c1">MOD</span>;
+    <span class="pl-k">while</span> (e &gt; <span class="pl-c1">0</span>) {
+        <span class="pl-k">if</span> (e &amp; <span class="pl-c1">1</span>) r = r * b % <span class="pl-c1">MOD</span>;
+        b = b * b % <span class="pl-c1">MOD</span>;
+        e &gt;&gt;= <span class="pl-c1">1</span>;
+    }
+    <span class="pl-k">return</span> r;
+}
+
+<span class="pl-k">void</span> <span class="pl-en">build</span>() {
+    fact[<span class="pl-c1">0</span>] = <span class="pl-c1">1</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= N; i++) fact[i] = fact[i - <span class="pl-c1">1</span>] * i % <span class="pl-c1">MOD</span>;
+    invFact[N] = <span class="pl-c1">power</span>(fact[N], <span class="pl-c1">MOD</span> - <span class="pl-c1">2</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = N; i &gt;= <span class="pl-c1">1</span>; i--) invFact[i - <span class="pl-c1">1</span>] = invFact[i] * i % <span class="pl-c1">MOD</span>;
+}
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">nCr</span>(<span class="pl-k">int</span> n, <span class="pl-k">int</span> r) {
+    <span class="pl-k">if</span> (r &lt; <span class="pl-c1">0</span> || r &gt; n) <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+    <span class="pl-k">return</span> fact[n] * invFact[r] % <span class="pl-c1">MOD</span> * invFact[n - r] % <span class="pl-c1">MOD</span>;
+}
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-c1">ios::sync_with_stdio</span>(<span class="pl-c1">false</span>);
+    cin.<span class="pl-c1">tie</span>(<span class="pl-c1">nullptr</span>);
+    <span class="pl-c1">build</span>();
+    <span class="pl-k">int</span> q;
+    cin &gt;&gt; q;
+    <span class="pl-k">while</span> (q--) {
+        <span class="pl-k">int</span> n, r;
+        cin &gt;&gt; n &gt;&gt; r;
+        cout &lt;&lt; <span class="pl-c1">nCr</span>(n, r) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+<p>Building costs O(N + log p). Each question costs O(1).</p>
+<p>Ask the class: "Does this work when <code class="notranslate">n</code> is bigger than <code class="notranslate">p</code>?" No. Then <code class="notranslate">n!</code> is 0 modulo <code class="notranslate">p</code>, and it has no inverse.</p>
+<h3>Idea 2 — smallest prime factor (20 min)</h3>
+<p>A normal sieve answers "is it prime?". With one small change it also factors numbers.<br>
+For each number, store its smallest prime factor.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-k">int</span> N = <span class="pl-c1">1000000</span>;
+<span class="pl-k">int</span> spf[N + <span class="pl-c1">1</span>];
+
+<span class="pl-k">void</span> <span class="pl-en">buildSpf</span>() {
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">2</span>; i &lt;= N; i++)
+        <span class="pl-k">if</span> (spf[i] == <span class="pl-c1">0</span>)                       <span class="pl-c"><span class="pl-c">//</span> i is prime</span>
+            <span class="pl-k">for</span> (<span class="pl-k">int</span> j = i; j &lt;= N; j += i)
+                <span class="pl-k">if</span> (spf[j] == <span class="pl-c1">0</span>) spf[j] = i;
+}
+
+<span class="pl-k">int</span> <span class="pl-en">countDivisors</span>(<span class="pl-k">int</span> x) {
+    <span class="pl-k">int</span> divisors = <span class="pl-c1">1</span>;
+    <span class="pl-k">while</span> (x &gt; <span class="pl-c1">1</span>) {
+        <span class="pl-k">int</span> p = spf[x], e = <span class="pl-c1">0</span>;
+        <span class="pl-k">while</span> (x % p == <span class="pl-c1">0</span>) { x /= p; e++; }
+        divisors *= e + <span class="pl-c1">1</span>;
+    }
+    <span class="pl-k">return</span> divisors;
+}</pre></div>
+<p>Trace 360 on the board: <code class="notranslate">360 = 2^3 · 3^2 · 5</code>. The number of divisors is <code class="notranslate">4 · 3 · 2 = 24</code>.<br>
+Factoring one number now takes O(log x) steps.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>You have</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One number, up to about 10^12</td>
+<td>Loop to √n</td>
+</tr>
+<tr>
+<td>Many numbers, each up to about 10^6</td>
+<td>Smallest prime factor table</td>
+</tr>
+<tr>
+<td>Only "is it prime?" for many small numbers</td>
+<td>Normal sieve</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 3 — divisors of one number, multiples of every number (10 min)</h3>
+<p><strong>Divisors in pairs.</strong> If <code class="notranslate">d</code> divides <code class="notranslate">n</code>, then <code class="notranslate">n / d</code> also divides <code class="notranslate">n</code>. So loop only while <code class="notranslate">d · d &lt;= n</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; small, large;
+<span class="pl-k">for</span> (<span class="pl-k">long</span> <span class="pl-k">long</span> d = <span class="pl-c1">1</span>; d * d &lt;= n; d++) {
+    <span class="pl-k">if</span> (n % d == <span class="pl-c1">0</span>) {
+        small.<span class="pl-c1">push_back</span>(d);
+        <span class="pl-k">if</span> (d != n / d) large.<span class="pl-c1">push_back</span>(n / d);    <span class="pl-c"><span class="pl-c">//</span> do not count a square root twice</span>
+    }
+}</pre></div>
+<p><strong>Multiples.</strong> Let <code class="notranslate">cnt[v]</code> be how many array values equal <code class="notranslate">v</code>. For each <code class="notranslate">d</code>, how many values are multiples of <code class="notranslate">d</code>?</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">for</span> (<span class="pl-k">int</span> d = <span class="pl-c1">1</span>; d &lt;= M; d++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> k = d; k &lt;= M; k += d)
+        multiples[d] += cnt[k];</pre></div>
+<p>This looks like O(M²), but it is not. The work is <code class="notranslate">M/1 + M/2 + M/3 + …</code>, which is about <code class="notranslate">M log M</code>.</p>
+<h2>3 · Class task</h2>
+<p><strong>CP2-W07-T1 · Different words</strong> (40 minutes, alone)</p>
+<p>You get <code class="notranslate">t</code> words. For each word, count the different strings you can make by reordering all its letters. Print the answer modulo 1 000 000 007.</p>
+<p>Limits: <code class="notranslate">t</code> is at most 10^5. The total length of all words is at most 10^6. Letters are <code class="notranslate">a</code> to <code class="notranslate">z</code>.</p>
+<p>Input: <code class="notranslate">t</code>, then <code class="notranslate">t</code> words. Output: one number for each word.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Word</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">level</code></td>
+<td>30</td>
+</tr>
+<tr>
+<td><code class="notranslate">banana</code></td>
+<td>60</td>
+</tr>
+<tr>
+<td><code class="notranslate">programming</code></td>
+<td>4989600</td>
+</tr>
+<tr>
+<td><code class="notranslate">aaaaaaaaaa</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code class="notranslate">abcdefghijklmnopqrstuvwxyz</code></td>
+<td>459042011</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea to reach alone:</strong> the answer is <code class="notranslate">n!</code> divided by the factorial of each letter count.</p>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>All five answers are correct.</li>
+<li>The factorial tables are built once, before the first word.</li>
+<li>The student can say why <code class="notranslate">/</code> is wrong here and what replaces it.</li>
+</ol>
+<p>Mark on the spot: 1 and 2 by running it, 3 by one question.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C07.md</code>.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/478/B" rel="nofollow">478B · Random Teams</a></td>
+<td>1300</td>
+<td>nC2 at the two extremes: one giant team, or the most balanced split</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1360/D" rel="nofollow">1360D · Buying Shovels</a></td>
+<td>1300</td>
+<td>Loop divisors only up to √n; test both d and n/d</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/762/A" rel="nofollow">762A · k-th divisor</a></td>
+<td>1400</td>
+<td>List divisors in pairs up to √n, put them in order, take the k-th</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/powx-n/" rel="nofollow">LC 50 · Pow(x, n)</a></td>
+<td>Medium</td>
+<td>Fast power, with a negative exponent</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/" rel="nofollow">LC 448 · Find All Numbers Disappeared in an Array</a></td>
+<td>Easy</td>
+<td>Use the array itself as a marker</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1079" rel="nofollow">CSES 1079 · Binomial Coefficients (CSES, Mathematics)</a></td>
+<td>CSES</td>
+<td>nCr modulo a prime with factorial tables</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1133/D" rel="nofollow">1133D · Zero Quantity Maximization</a></td>
+<td>1500</td>
+<td>Divide each pair by its gcd, fix the sign, count equal ratios in a map</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1458/A" rel="nofollow">1458A · Row GCD</a></td>
+<td>1600</td>
+<td>tags: math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1920/C" rel="nofollow">1920C · Partitioning the Array</a></td>
+<td>1600</td>
+<td>tags: brute force, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/reverse-integer/" rel="nofollow">LC 7 · Reverse Integer</a></td>
+<td>Medium</td>
+<td>Work with digits; check overflow before it happens</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/sum-of-two-integers/" rel="nofollow">LC 371 · Sum of Two Integers</a></td>
+<td>Medium</td>
+<td>Add with XOR and carry bits</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1713" rel="nofollow">CSES 1713 · Counting Divisors (CSES, Mathematics)</a></td>
+<td>CSES</td>
+<td>Many numbers: smallest prime factor table</td>
+</tr>
+</tbody>
+</table></div>
+<p>How to use this list:</p>
+<ul>
+<li>Do slots 1 and 2 of the ladder first. The ideas are close to the class.</li>
+<li>"Not checked" means nobody has read the solutions yet. Only the Codeforces tags are known, and tags can be wrong.</li>
+<li>LC 50 is fast power again, with a negative exponent. Be careful with <code class="notranslate">n = -2^31</code>: use <code class="notranslate">long long</code> before you change the sign.</li>
+<li>LC 448 can be done with no extra array. Use the sign of <code class="notranslate">a[i]</code> as a mark.</li>
+<li>LC 7 is about overflow. Check before you multiply by 10, not after.</li>
+<li>LC 371 uses XOR for the sum without carry, and AND with a shift for the carry.</li>
+<li>Binomial Coefficients is the class code. Write it from a blank file.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what a modular inverse is, and find it with fast power.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the factorial and inverse factorial tables from a blank file.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can factor many numbers with a smallest prime factor table.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can list the divisors of <code class="notranslate">n</code> in O(√n) without counting the square root twice.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why a loop over all multiples costs about <code class="notranslate">M log M</code>.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Writing <code class="notranslate">a / b % MOD</code> after <code class="notranslate">a</code> was already reduced. The answer is wrong and there is no error message.</li>
+<li>Forgetting one <code class="notranslate">% MOD</code> between two multiplications. Two reduced numbers may be multiplied once in a <code class="notranslate">long long</code>. Three may not.</li>
+<li>A negative result after a subtraction. Write <code class="notranslate">(a - b + MOD) % MOD</code>.</li>
+<li>Building the tables inside the test-case loop. This gives time limit exceeded.</li>
+<li>Using <code class="notranslate">a^(p-2)</code> when the modulus is not prime. It does not work there.</li>
+<li>Writing <code class="notranslate">d * d &lt;= n</code> with <code class="notranslate">int d</code>. It overflows when <code class="notranslate">n</code> is near 10^12.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Some students know the nCr code by heart but cannot say why <code class="notranslate">p - 2</code> appears. Ask them for the small case with <code class="notranslate">p = 7</code>.</li>
+<li>478B needs nC2 only. A student who builds factorial tables for it did not read the limits.</li>
+<li>1360D and 762A share one idea. If a student finishes the first quickly, the second should take about 20 minutes.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip the multiples part of Idea 3. Give it to the TA for Thursday.</li>
+<li>Do not skip the class task. It is the only check of the modular inverse in class.</li>
+<li>For a weak group, spend 10 more minutes on fast power before Idea 1.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

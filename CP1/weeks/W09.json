@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 9,
+ "topic": "Simulation, run-length encoding, string scanning",
+ "band": "1000",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1913B",
+   "title": "Swap and Delete",
+   "url": "https://codeforces.com/problemset/problem/1913/B",
+   "rating": "1000",
+   "trains": "tags: strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1841B",
+   "title": "Keep it Beautiful",
+   "url": "https://codeforces.com/problemset/problem/1841/B",
+   "rating": "1000",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1766B",
+   "title": "Notepad#",
+   "url": "https://codeforces.com/problemset/problem/1766/B",
+   "rating": "1000",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1613B",
+   "title": "Absent Remainder",
+   "url": "https://codeforces.com/problemset/problem/1613/B",
+   "rating": "1000",
+   "trains": "tags: greedy, implementation, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "699A",
+   "title": "Launch of Collider",
+   "url": "https://codeforces.com/problemset/problem/699/A",
+   "rating": "1000",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1796B",
+   "title": "Asterisk-Minor Template",
+   "url": "https://codeforces.com/problemset/problem/1796/B",
+   "rating": "1000",
+   "trains": "tags: implementation, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1849B",
+   "title": "Monsters",
+   "url": "https://codeforces.com/problemset/problem/1849/B",
+   "rating": "1000",
+   "trains": "tags: greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1837C",
+   "title": "Best Binary String",
+   "url": "https://codeforces.com/problemset/problem/1837/C",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1713B",
+   "title": "Optimal Reduction",
+   "url": "https://codeforces.com/problemset/problem/1713/B",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1605B",
+   "title": "Reverse Sort",
+   "url": "https://codeforces.com/problemset/problem/1605/B",
+   "rating": "1000",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1798B",
+   "title": "Three Sevens",
+   "url": "https://codeforces.com/problemset/problem/1798/B",
+   "rating": "1000",
+   "trains": "tags: brute force, data structures, greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1802B",
+   "title": "Settlement of Guinea Pigs",
+   "url": "https://codeforces.com/problemset/problem/1802/B",
+   "rating": "1000",
+   "trains": "tags: greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

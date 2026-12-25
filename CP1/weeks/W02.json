@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 2,
+ "topic": "Casework and early exit",
+ "band": "800",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1915A",
+   "title": "Odd One Out",
+   "url": "https://codeforces.com/problemset/problem/1915/A",
+   "rating": "800",
+   "trains": "Few comparisons that cover every case",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "723A",
+   "title": "The New Year: Meeting Friends",
+   "url": "https://codeforces.com/problemset/problem/723/A",
+   "rating": "800",
+   "trains": "Replacing many order cases with `min` and `max`",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1281A",
+   "title": "Suffix Three",
+   "url": "https://codeforces.com/problemset/problem/1281/A",
+   "rating": "800",
+   "trains": "One case for each word ending; string indexing",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1360A",
+   "title": "Minimal Square",
+   "url": "https://codeforces.com/problemset/problem/1360/A",
+   "rating": "800",
+   "trains": "`max` instead of an if-chain",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1311A",
+   "title": "Add Odd or Subtract Even",
+   "url": "https://codeforces.com/problemset/problem/1311/A",
+   "rating": "800",
+   "trains": "Cases from the sign and the parity of a difference",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1294A",
+   "title": "Collecting Coins",
+   "url": "https://codeforces.com/problemset/problem/1294/A",
+   "rating": "800",
+   "trains": "Maximum of three, then a divisibility check",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1551A",
+   "title": "Polycarp and Coins",
+   "url": "https://codeforces.com/problemset/problem/1551/A",
+   "rating": "800",
+   "trains": "Cases from the remainder after dividing by 3",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1451A",
+   "title": "Subtract or Divide",
+   "url": "https://codeforces.com/problemset/problem/1451/A",
+   "rating": "800",
+   "trains": "Small special cases first, then parity",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1343B",
+   "title": "Balanced Array",
+   "url": "https://codeforces.com/problemset/problem/1343/B",
+   "rating": "800",
+   "trains": "Early exit when no answer exists, then build one",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1207A",
+   "title": "There Are Two Types Of Burgers",
+   "url": "https://codeforces.com/problemset/problem/1207/A",
+   "rating": "800",
+   "trains": "Take the better option first; `min` to cap an amount",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1118A",
+   "title": "Water Buying",
+   "url": "https://codeforces.com/problemset/problem/1118/A",
+   "rating": "800",
+   "trains": "Two price cases and one leftover; `long long`",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1257A",
+   "title": "Two Rival Students",
+   "url": "https://codeforces.com/problemset/problem/1257/A",
+   "rating": "800",
+   "trains": "`min` to cap an answer at its limit",
+   "source": "code-read bank"
+  }
+ ]
+}

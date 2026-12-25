@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 14,
+ "topic": "Bits and subsets; working backwards",
+ "band": "1000-1100",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1A",
+   "title": "Theatre Square",
+   "url": "https://codeforces.com/problemset/problem/1/A",
+   "rating": "1000",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "122A",
+   "title": "Lucky Division",
+   "url": "https://codeforces.com/problemset/problem/122/A",
+   "rating": "1000",
+   "trains": "tags: brute force, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "58A",
+   "title": "Chat room",
+   "url": "https://codeforces.com/problemset/problem/58/A",
+   "rating": "1000",
+   "trains": "tags: greedy, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "579A",
+   "title": "Raising Bacteria",
+   "url": "https://codeforces.com/problemset/problem/579/A",
+   "rating": "1000",
+   "trains": "tags: bitmasks (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1632B",
+   "title": "Roof Construction",
+   "url": "https://codeforces.com/problemset/problem/1632/B",
+   "rating": "1000",
+   "trains": "tags: bitmasks, constructive algorithms (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1979B",
+   "title": "XOR Sequences",
+   "url": "https://codeforces.com/problemset/problem/1979/B",
+   "rating": "1000",
+   "trains": "tags: bitmasks, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1690D",
+   "title": "Black and White Stripe",
+   "url": "https://codeforces.com/problemset/problem/1690/D",
+   "rating": "1000",
+   "trains": "tags: implementation, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1840C",
+   "title": "Ski Resort",
+   "url": "https://codeforces.com/problemset/problem/1840/C",
+   "rating": "1000",
+   "trains": "tags: combinatorics, math, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1202A",
+   "title": "You Are Given Two Binary Strings...",
+   "url": "https://codeforces.com/problemset/problem/1202/A",
+   "rating": "1100",
+   "trains": "Read binary strings from the right: lowest set bit and trailing zeros",
+   "source": "code-read band"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "433A",
+   "title": "Kitahara Haruki's Gift",
+   "url": "https://codeforces.com/problemset/problem/433/A",
+   "rating": "1100",
+   "trains": "Keep only the counts; the answer is a parity condition on them",
+   "source": "code-read band"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1335C",
+   "title": "Two Teams Composing",
+   "url": "https://codeforces.com/problemset/problem/1335/C",
+   "rating": "1100",
+   "trains": "Use two facts only: the distinct count and the highest frequency",
+   "source": "code-read band"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1038B",
+   "title": "Non-Coprime Partition",
+   "url": "https://codeforces.com/problemset/problem/1038/B",
+   "rating": "1100",
+   "trains": "Show one construction and prove that the two sums share a factor",
+   "source": "code-read band"
+  }
+ ]
+}

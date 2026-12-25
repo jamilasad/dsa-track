@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 13,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1942C1",
+   "title": "Bessie's Birthday Cake (Easy Version)",
+   "url": "https://codeforces.com/problemset/problem/1942/C1",
+   "rating": "1300",
+   "trains": "tags: geometry, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "750B",
+   "title": "New Year and North Pole",
+   "url": "https://codeforces.com/problemset/problem/750/B",
+   "rating": "1300",
+   "trains": "Simulation with rules that must always hold",
+   "source": "code-read band"
+  },
+  {
+   "slot": "C",
+   "id": "227A",
+   "title": "Where do I Turn?",
+   "url": "https://codeforces.com/problemset/problem/227/A",
+   "rating": "1300",
+   "trains": "tags: geometry (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

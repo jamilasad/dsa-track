@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 05 — Greedy, and proving you may be greedy · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W05.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W05</div>
+<div class="weeknav"><a href="W04.html">← Week 4</a><a href="../contests/C05.html">Thursday contest 5</a><a href="../Task_List.html">Task list</a><a href="W06.html">Week 6 →</a></div>
+<main>
+<h1>CSE-2422 · Week 05 — Greedy, and proving you may be greedy</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can write activity selection and fractional knapsack from a blank file.<br>
+You can break a wrong greedy rule with a small counterexample.<br>
+You can give a short exchange argument for a right rule.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Ask: "One room, many talks. How do we hold the most talks?" Collect rules from students.</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1. Code "shortest first". Run it on the counterexample. It loses. Fix it to "earliest finish".</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>Idea 2. Prove it with an exchange argument.</td>
+</tr>
+<tr>
+<td>50–70</td>
+<td>Idea 3. Fractional knapsack by value per weight. Then show it fails for 0/1 knapsack.</td>
+</tr>
+<tr>
+<td>70–120</td>
+<td>Class task.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 · Activity selection.</strong> Talks: [1,5), [4,7), [6,10).<br>
+Shortest first takes [4,7). It blocks the other two. Answer 1.<br>
+Earliest finish takes [1,5), then [6,10). Answer 2.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    vector&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt; <span class="pl-c1">a</span>(n);              <span class="pl-c"><span class="pl-c">//</span> {finish, start}</span>
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;p : a) cin &gt;&gt; p.<span class="pl-smi">second</span> &gt;&gt; p.<span class="pl-smi">first</span>;
+    <span class="pl-c1">sort</span>(a.<span class="pl-c1">begin</span>(), a.<span class="pl-c1">end</span>());
+    <span class="pl-k">int</span> count = <span class="pl-c1">0</span>, lastFinish = <span class="pl-c1">INT_MIN</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> p : a) {
+        <span class="pl-k">if</span> (p.<span class="pl-smi">second</span> &gt;= lastFinish) {
+            count++;
+            lastFinish = p.<span class="pl-smi">first</span>;
+        }
+    }
+    cout &lt;&lt; count &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p><strong>Idea 2 · Exchange argument.</strong> Take any best answer. Look at its first talk.<br>
+Replace it with the talk that finishes earliest of all.<br>
+The new talk finishes no later, so nothing after it clashes.<br>
+The count is the same. So some best answer starts with our greedy choice.<br>
+Repeat for the rest.</p>
+<p><strong>Idea 3 · Knapsack.</strong> Capacity 50. Items (weight, value): (10,60), (20,100), (30,120).<br>
+Value per weight is 6, 5, 4.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-c"><span class="pl-c">//</span> items are {weight, value}</span>
+<span class="pl-en">sort</span>(items.begin(), items.end(), [](pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt; x, pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt; y) {
+    <span class="pl-k">return</span> (<span class="pl-k">long</span> <span class="pl-k">long</span>)x.<span class="pl-smi">second</span> * y.<span class="pl-smi">first</span> &gt; (<span class="pl-k">long</span> <span class="pl-k">long</span>)y.<span class="pl-smi">second</span> * x.<span class="pl-smi">first</span>;
+});
+<span class="pl-k">double</span> total = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">auto</span> it : items) {
+    <span class="pl-k">int</span> take = <span class="pl-c1">min</span>(it.<span class="pl-smi">first</span>, capacity);
+    total += (<span class="pl-k">double</span>)it.<span class="pl-smi">second</span> * take / it.<span class="pl-smi">first</span>;
+    capacity -= take;
+}</pre></div>
+<p>With fractions the answer is 240, and it is correct.<br>
+Without fractions the same rule takes the first two items and gets 160.<br>
+The best is items 2 and 3, which gives 220.</p>
+<h2>3 · Class task</h2>
+<p>Implement activity selection and fractional knapsack.<br>
+Then write a comment with a counterexample: the same greedy choice fails for 0/1 knapsack.<br>
+Use your own numbers, not the ones shown in class.</p>
+<p><strong>Done means:</strong> both programs give the right output on the teacher's test, and the counterexample is correct.<br>
+The mark depends on the counterexample. The student states the greedy total and the better total.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C05.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is rows 1–7. Extra is rows 8–13.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W05-T1 · Activity selection, with the failed greedy in a comment</td>
+<td>-</td>
+<td>Sort by finish time; keep the wrong rule and its counterexample</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W05-T2 · Fractional knapsack by value density</td>
+<td>-</td>
+<td>Sort by value per weight; take a part of the last item</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/non-overlapping-intervals/" rel="nofollow">LC 435 · Non-overlapping Intervals</a></td>
+<td>Medium</td>
+<td>Activity selection restated: keep the most, remove the rest</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/jump-game/" rel="nofollow">LC 55 · Jump Game</a></td>
+<td>Medium</td>
+<td>Greedy reachability: track the farthest index</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1629" rel="nofollow">CSES 1629 · Movie Festival</a></td>
+<td>-</td>
+<td>CSES, Sorting and Searching: activity selection, judged</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1832/C" rel="nofollow">1832C · Contrast Value</a></td>
+<td>1200</td>
+<td>tags: greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1399/C" rel="nofollow">1399C · Boats Competition</a></td>
+<td>1200</td>
+<td>tags: brute force, greedy, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/roman-to-integer/" rel="nofollow">LC 13 · Roman to Integer</a></td>
+<td>Easy</td>
+<td>Read left to right; a local rule decides add or subtract</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1630" rel="nofollow">CSES 1630 · Tasks and Deadlines</a></td>
+<td>-</td>
+<td>CSES, Sorting and Searching: find the order and prove it by swapping two tasks</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W05-T3 · Greedy tester: compare greedy with brute force</td>
+<td>-</td>
+<td>For up to 15 intervals, try all subsets; print the first input where a rule loses</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1729/D" rel="nofollow">1729D · Friends and the Restaurant</a></td>
+<td>1200</td>
+<td>tags: greedy, sortings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1734/C" rel="nofollow">1734C · Removing Smallest Multiples</a></td>
+<td>1200</td>
+<td>tags: greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/4/B" rel="nofollow">4B · Before an Exam</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, greedy (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write activity selection from a blank file.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why earliest finish is safe.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write fractional knapsack.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can give a case where greedy fails for 0/1 knapsack.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I test a greedy rule on small cases before I trust it.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Sorting by start time or by length instead of finish time is the common mistake.</li>
+<li>In fractional knapsack, watch for integer division. Use <code class="notranslate">double</code> for the total.</li>
+<li>Ask of every greedy solution: "Why is this choice safe?" Ask for a counterexample or a short reason.</li>
+<li>LC 435: sort by end. Keep as many intervals as possible. The answer is n minus that number. Touching ends do not overlap.</li>
+<li>LC 55: keep the farthest index you can reach.</li>
+<li>The ladder problems are known here by their tags only. Read the editorial before helping.</li>
+<li>If time is short, shorten Idea 2 to one example. Do not skip the 0/1 counterexample.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

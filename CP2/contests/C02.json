@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 2,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1915E",
+   "title": "Romantic Glasses",
+   "url": "https://codeforces.com/problemset/problem/1915/E",
+   "rating": "1300",
+   "trains": "tags: data structures, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "808B",
+   "title": "Average Sleep Time",
+   "url": "https://codeforces.com/problemset/problem/808/B",
+   "rating": "1300",
+   "trains": "tags: data structures, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "295A",
+   "title": "Greg and Array",
+   "url": "https://codeforces.com/problemset/problem/295/A",
+   "rating": "1400",
+   "trains": "Difference array applied twice",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1795C",
+   "title": "Tea Tasting",
+   "url": "https://codeforces.com/problemset/problem/1795/C",
+   "rating": "1500",
+   "trains": "tags: binary search, data structures, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

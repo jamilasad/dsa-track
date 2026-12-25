@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 01 — Complexity, timing, and what a loop costs · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W01.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W01</div>
+<div class="weeknav"><a href="../contests/C01.html">Thursday contest 1</a><a href="../Task_List.html">Task list</a><a href="W02.html">Week 2 →</a></div>
+<main>
+<h1>CSE-2322 · Week 01 — Complexity, timing, and what a loop costs</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can look at a loop and say how many times its body runs. They can write that count as O(1), O(log n), O(n) or O(n²). They can time a program at three sizes and read the table. They can use the limits of a problem to reject a slow idea before typing it.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–20</td>
+<td>Handle check, judge rules, how Thursday works</td>
+</tr>
+<tr>
+<td>20–40</td>
+<td>Worked idea 1: count the loop body</td>
+</tr>
+<tr>
+<td>40–60</td>
+<td>Worked idea 2: one question, two costs, timed</td>
+</tr>
+<tr>
+<td>60–75</td>
+<td>Worked idea 3: from the limits to the method</td>
+</tr>
+<tr>
+<td>75–110</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Home list</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Handle check and judge rules (20 min)</h3>
+<ul>
+<li>Each student writes one Codeforces handle and one LeetCode username on the class sheet. Use the same Codeforces handle as in CP1.</li>
+<li>Each student sends one accepted submission in the lab: <a href="https://codeforces.com/group/MWSDmqGsZm/contest/219158/problem/A" rel="nofollow">Sheet A-A, Say Hello With C++</a>. This proves that the account, the compiler and the submit button work.</li>
+<li>The Core list is read on Sunday night. The Extra list is for students who want an A+.</li>
+<li>Submit only code you can explain. There is a viva on your own code in weeks 6 and 13.</li>
+<li>Read the verdict first. "Wrong answer" means the logic or the output is wrong. "Time limit exceeded" means too many steps, or a loop that never ends.</li>
+</ul>
+<h3>Worked idea 1 · Count the loop body (20 min)</h3>
+<p>Put a counter inside the loop. Ask for a guess first. Then run it.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+
+    <span class="pl-k">long</span> <span class="pl-k">long</span> one = <span class="pl-c1">0</span>, two = <span class="pl-c1">0</span>, half = <span class="pl-c1">0</span>;
+
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) one++;
+
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> j = i + <span class="pl-c1">1</span>; j &lt; n; j++) two++;
+
+    <span class="pl-k">for</span> (<span class="pl-k">long</span> <span class="pl-k">long</span> i = <span class="pl-c1">1</span>; i &lt; n; i *= <span class="pl-c1">2</span>) half++;
+
+    cout &lt;&lt; one &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; two &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; half &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>For <code class="notranslate">n = 1000</code> it prints <code class="notranslate">1000 499500 10</code>.</p>
+<ul>
+<li>The first loop runs n times. It is O(n).</li>
+<li>The second pair runs n(n−1)/2 times. We drop the half and the small part. It is O(n²).</li>
+<li>The third loop doubles <code class="notranslate">i</code>. It is O(log n). Ten steps are enough for 1000.</li>
+</ul>
+<p>Now ask: "What happens to each number if n becomes 2000?" The first doubles. The second becomes about four times bigger. The third grows by one.</p>
+<h3>Worked idea 2 · One question, two costs (20 min)</h3>
+<p>The question: does any value repeat in the array?</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">dupSlow</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a) {
+    <span class="pl-k">int</span> n = a.<span class="pl-c1">size</span>();
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> j = i + <span class="pl-c1">1</span>; j &lt; n; j++)
+            <span class="pl-k">if</span> (a[i] == a[j]) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+}
+
+<span class="pl-k">bool</span> <span class="pl-en">dupFast</span>(vector&lt;<span class="pl-k">int</span>&gt; a) {
+    <span class="pl-c1">sort</span>(a.<span class="pl-c1">begin</span>(), a.<span class="pl-c1">end</span>());
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>(); i++)
+        <span class="pl-k">if</span> (a[i] == a[i - <span class="pl-c1">1</span>]) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+}</pre></div>
+<p>Time each one like this. Use an array with <strong>no</strong> repeated value, so the slow one cannot stop early.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">auto</span> t0 = chrono::steady_clock::now();
+<span class="pl-k">bool</span> ans = dupSlow(a);
+<span class="pl-k">auto</span> t1 = chrono::steady_clock::now();
+cout &lt;&lt; ans &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; chrono::duration&lt;<span class="pl-k">double</span>, milli&gt;(t1 - t0).count() &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> ms<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>One real run, on one laptop, with <code class="notranslate">-O2</code>. Your numbers will be different. The shape will be the same.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>n</th>
+<th>dupSlow</th>
+<th>dupFast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td>0.19 ms</td>
+<td>0.004 ms</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>17 ms</td>
+<td>0.04 ms</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td>1,633 ms</td>
+<td>0.27 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read down the <code class="notranslate">dupSlow</code> column. n grows 10 times. The time grows about 100 times. That is what O(n²) looks like. <code class="notranslate">dupFast</code> is O(n log n), because of the sort.</p>
+<p>Why three sizes? One time says how fast this computer is. Three times show how the cost grows.</p>
+<h3>Worked idea 3 · From the limits to the method (15 min)</h3>
+<p>A rough rule: about 10^8 simple steps run in one second. Read the limit on n first. Then choose.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Limit on n</th>
+<th>A method that usually fits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td>200,000</td>
+<td>O(n) or O(n log n)</td>
+</tr>
+<tr>
+<td>10^9 or more</td>
+<td>O(log n), or a formula</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two traps to show:</p>
+<ul>
+<li>With t test cases, multiply by t. If the problem limits the <strong>sum</strong> of n over all tests, use that sum instead.</li>
+<li>A hidden loop costs too. Calling <code class="notranslate">sort</code>, or erasing from the front of a <code class="notranslate">vector</code>, is not one step.</li>
+</ul>
+<h2>3 · Class task</h2>
+<p><strong>One pass, and what it cost.</strong> Read n integers. In <strong>one</strong> loop find the largest, the smallest, the average, and how many are even. Then print how many times the loop body ran. Then time the program at n = 10^3, 10^4 and 10^5. For the timing, fill the array inside the program and do not time the input.</p>
+<p>Sample: for <code class="notranslate">5</code> and <code class="notranslate">4 -7 10 3 -2</code> the results are largest 10, smallest −7, average 1.6, even count 3, loop count 5.</p>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>There is one loop over the data, not four.</li>
+<li>The array <code class="notranslate">-5 -2 -9</code> gives largest −2. A start value of 0 gives a wrong answer here.</li>
+<li>The average is not cut to a whole number.</li>
+<li>The three times are written in a table.</li>
+<li>The student can say why the loop count is n.</li>
+</ul>
+<p>Marked on the spot.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C01.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 7 problems here, plus the 3 contest problems. Extra is 6.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1165/B" rel="nofollow">1165B · Polycarp Training</a></td>
+<td>1000</td>
+<td>tags: data structures, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/610/A" rel="nofollow">610A · Pasha and Stick</a></td>
+<td>1000</td>
+<td>tags: combinatorics, math (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/contains-duplicate/" rel="nofollow">LC 217 · Contains Duplicate</a></td>
+<td>Easy</td>
+<td>Slow O(n²) check first, then sort and compare neighbours</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/length-of-last-word/" rel="nofollow">LC 58 · Length of Last Word</a></td>
+<td>Easy</td>
+<td>One backward scan; the trap is spaces at the end</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W01-T1 · Predict, then count: five loops</td>
+<td>own</td>
+<td>Count loop steps and name the Big-O</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W01-T2 · Timing table: slow and fast duplicate check</td>
+<td>own</td>
+<td>Measure growth at three sizes</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W01-T3 · Bear and Big Brother (Assiut Sheet H-D)</td>
+<td>own</td>
+<td>A loop whose step count is not known in advance</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1395/A" rel="nofollow">1395A · Boboniu Likes to Color Balls</a></td>
+<td>1000</td>
+<td>tags: brute force, math (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/165/A" rel="nofollow">165A · Supercentral Point</a></td>
+<td>1000</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1155/A" rel="nofollow">1155A · Reverse a Substring</a></td>
+<td>1000</td>
+<td>tags: implementation, sortings, strings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/concatenation-of-array/" rel="nofollow">LC 1929 · Concatenation of Array</a></td>
+<td>Easy</td>
+<td>One loop builds an array of size 2n</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/replace-elements-with-greatest-element-on-right-side/" rel="nofollow">LC 1299 · Replace Elements with Greatest Element on Right Side</a></td>
+<td>Easy</td>
+<td>Replace an O(n²) double loop by one pass from the right</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W01-T4 · Some Sums (Assiut Sheet B-U)</td>
+<td>own</td>
+<td>Running sums over one input, and the cost of the loops</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces rows are a rating ladder. They do not follow the week's topic. Only their tags are known, and a tag can be wrong.</p>
+<h3>The own tasks</h3>
+<p><strong>DS-W01-T1 · Predict, then count.</strong> For each loop, write your guess for n = 16 and n = 1000. Then add a counter and run it. Write the Big-O beside it.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i += <span class="pl-c1">2</span>) c++;                                  <span class="pl-c"><span class="pl-c">//</span> a</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = n; i &gt; <span class="pl-c1">0</span>; i /= <span class="pl-c1">2</span>) c++;                                  <span class="pl-c"><span class="pl-c">//</span> b</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">0</span>; j &lt; n; j++) c++;         <span class="pl-c"><span class="pl-c">//</span> c</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">0</span>; j &lt;= i; j++) c++;        <span class="pl-c"><span class="pl-c">//</span> d</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">0</span>; j &lt; <span class="pl-c1">5</span>; j++) c++;         <span class="pl-c"><span class="pl-c">//</span> e</span></pre></div>
+<p>Done: a table with guess, real count and Big-O for all five loops. A wrong guess is fine. Leave it in the table and write one line on why it was wrong.</p>
+<p><strong>DS-W01-T2 · The timing table.</strong> Time <code class="notranslate">dupSlow</code> and <code class="notranslate">dupFast</code> at n = 10^3, 10^4 and 10^5, on an array with no repeated value. Then time <code class="notranslate">dupSlow</code> again on an array where the first two values are equal. Done: the table, plus two sentences. Sentence one says how each column grows. Sentence two says why the last run was so fast.</p>
+<p><strong>DS-W01-T3 · Bear and Big Brother.</strong> <a href="https://codeforces.com/group/MWSDmqGsZm/contest/223206/problem/D" rel="nofollow">Assiut Sheet H, problem D</a>. A loop whose number of steps is not known before it starts. Done: accepted, and a printed step count for one large gap between the two values (on your own computer, not in the submission).</p>
+<p><strong>DS-W01-T4 · Some Sums.</strong> <a href="https://codeforces.com/group/MWSDmqGsZm/contest/219432/problem/U" rel="nofollow">Assiut Sheet B, problem U</a>. Done: accepted, and one line that gives the cost of your loops in Big-O.</p>
+<h3>Small hints for LeetCode</h3>
+<ul>
+<li><strong>LC 217:</strong> write the slow version first and think about its cost at n = 100,000. Then sort.</li>
+<li><strong>LC 58:</strong> start from the end. Skip the spaces first. Then count letters.</li>
+<li><strong>LC 1929:</strong> the answer has size 2n. One loop is enough.</li>
+<li><strong>LC 1299:</strong> the two-loop version is O(n²). Go from right to left and carry the largest value seen so far.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count how many times a loop body runs, and check it with a counter.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why a loop that doubles <code class="notranslate">i</code> is O(log n).</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can time a function at three sizes and say how it grows.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can read the limit on n and say if O(n²) is too slow.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> My handle is on the class sheet and I have one accepted submission.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The student starts <code class="notranslate">mx = 0</code>. It fails when all values are negative. Start from the first element.</li>
+<li>The loop runs to <code class="notranslate">i &lt;= n</code> and reads one place past the end.</li>
+<li>The average uses <code class="notranslate">int / int</code>. Make one side a <code class="notranslate">double</code>.</li>
+<li>The student times the input as well. Reading is slow and hides the real cost.</li>
+<li>The student says "two loops, so O(n²)". Show loop <strong>e</strong> in T1. The inner loop has a fixed length, so it is O(n).</li>
+<li>The compiler may remove a loop whose result is never used. Always print the answer.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Without <code class="notranslate">-O2</code> the slow version can take many seconds at n = 100,000. One test run without it took 18 seconds. Tell students to stop at 50,000 if their machine is slow.</li>
+<li><code class="notranslate">bits/stdc++.h</code> does not exist on a Mac's default compiler. Those students must include each header, or install GCC.</li>
+<li>T3 and T4 are in the Assiut group. A student must join the group before the links open. Check this in the lab.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Cut worked idea 3 to the table only.</li>
+<li>Do not cut the class task or the handle check.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

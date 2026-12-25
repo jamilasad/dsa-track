@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 10,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "124A",
+   "title": "The number of positions",
+   "url": "https://codeforces.com/problemset/problem/124/A",
+   "rating": "1000",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "139A",
+   "title": "Petr and Book",
+   "url": "https://codeforces.com/problemset/problem/139/A",
+   "rating": "1000",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "268B",
+   "title": "Buttons",
+   "url": "https://codeforces.com/problemset/problem/268/B",
+   "rating": "1000",
+   "trains": "tags: implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1256A",
+   "title": "Payment Without Change",
+   "url": "https://codeforces.com/problemset/problem/1256/A",
+   "rating": "1000",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

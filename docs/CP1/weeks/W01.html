@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 01 — Reading a problem, input and output, overflow, the six habits · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W01.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W01</div>
+<div class="weeknav"><a href="../contests/C01.html">Thursday contest 1</a><a href="../Task_List.html">Task list</a><a href="W02.html">Week 2 →</a></div>
+<main>
+<h1>CSE-1230 · Week 01 — Reading a problem, input and output, overflow, the six habits</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can read a Codeforces problem in a fixed order: input, limits, output, sample. They can read many test cases in one run. They choose <code class="notranslate">long long</code> when a sum can pass the <code class="notranslate">int</code> limit. They know the six habits and have one checked Codeforces handle.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Course rules and the handle check</td>
+</tr>
+<tr>
+<td>15–30</td>
+<td>How to read a problem, and how to read a verdict</td>
+</tr>
+<tr>
+<td>30–45</td>
+<td>Worked idea 1: a sum that overflows</td>
+</tr>
+<tr>
+<td>45–65</td>
+<td>Worked idea 2: the maximum and its position in one pass</td>
+</tr>
+<tr>
+<td>65–80</td>
+<td>Worked idea 3: early exit, and the unread input bug</td>
+</tr>
+<tr>
+<td>80–85</td>
+<td>The six habits on the board</td>
+</tr>
+<tr>
+<td>85–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Home list, and how Thursday works</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rules and handle check (15 min)</h3>
+<ul>
+<li>Each student opens a Codeforces account and writes the handle on the class sheet. One handle for the whole course. It is never changed.</li>
+<li>The Core list is read from that handle every Sunday night. It is all or nothing for the week.</li>
+<li>An exam not sat scores zero. There is one make-up sitting in week 15, with a certificate.</li>
+<li>The running total is published every Monday. It can be disputed in that week only.</li>
+<li>Extra problems earn no marks. They show on the tracker.</li>
+<li>In the viva you explain two of your own solves. A solve you cannot explain is struck, with that week's mark.</li>
+</ul>
+<h3>Reading a problem (10 min)</h3>
+<p>Read in this order. Write the answers on paper before you type.</p>
+<ol>
+<li><strong>Input.</strong> How many test cases? What is on each line?</li>
+<li><strong>Limits.</strong> How big is <code class="notranslate">n</code>? How big is one value? How big can the answer be?</li>
+<li><strong>Output.</strong> Exactly what do I print, and on how many lines?</li>
+<li><strong>Sample.</strong> Can I get the sample output by hand?</li>
+</ol>
+<p>Rough rule for speed: about 10^8 simple steps run in one second. So with <code class="notranslate">n = 200000</code>, one loop is fine. Two nested loops over <code class="notranslate">n</code> are too slow.</p>
+<h3>Reading a verdict (5 min)</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Verdict</th>
+<th>What it means</th>
+<th>First thing to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accepted</td>
+<td>All tests passed</td>
+<td>Go to the next problem</td>
+</tr>
+<tr>
+<td>Wrong answer on test 1</td>
+<td>Often the sample itself fails</td>
+<td>Run the sample. Check the output format</td>
+</tr>
+<tr>
+<td>Wrong answer on a later test</td>
+<td>A case you missed, or overflow</td>
+<td>Smallest input, largest input, negative values</td>
+</tr>
+<tr>
+<td>Time limit exceeded</td>
+<td>Too many steps, or a loop that never ends</td>
+<td>Count the steps from the limits</td>
+</tr>
+<tr>
+<td>Runtime error</td>
+<td>The program crashed</td>
+<td>Array index out of range, division by zero</td>
+</tr>
+<tr>
+<td>Compilation error</td>
+<td>The code did not build</td>
+<td>Read the first error line. Check the language is C++17</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Worked idea 1 — a sum that overflows (15 min)</h3>
+<p>A shop has <code class="notranslate">n</code> sales. <code class="notranslate">n</code> is up to 200000. Each sale is up to 10^9. Print the total.</p>
+<p>Ask first: how big can the total be? It is 200000 × 10^9 = 2 × 10^14. An <code class="notranslate">int</code> holds only up to 2147483647, about 2 × 10^9. So the total needs <code class="notranslate">long long</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> x;
+        cin &gt;&gt; x;
+        sum += x;          <span class="pl-c"><span class="pl-c">//</span> accumulate while reading, no array</span>
+    }
+    cout &lt;&lt; sum &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Then show this trap. The product is computed as <code class="notranslate">int</code> before it is stored.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> a = <span class="pl-c1">1000000</span>, b = <span class="pl-c1">1000000</span>;
+<span class="pl-k">long</span> <span class="pl-k">long</span> bad = a * b;        <span class="pl-c"><span class="pl-c">//</span> wrong: int times int overflows</span>
+<span class="pl-k">long</span> <span class="pl-k">long</span> good = <span class="pl-c1">1LL</span> * a * b; <span class="pl-c"><span class="pl-c">//</span> right</span></pre></div>
+<h3>Worked idea 2 — the maximum and its position (20 min)</h3>
+<p>Print the hottest temperature of <code class="notranslate">n</code> days and the day it came. Days are numbered from 1. If two days tie, print the first one.</p>
+<p>Ask first: do we need an array? No. We only need the best value so far and its day.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> n;
+cin &gt;&gt; n;
+<span class="pl-k">long</span> <span class="pl-k">long</span> best = -<span class="pl-c1">4e18</span>;   <span class="pl-c"><span class="pl-c">//</span> sentinel: smaller than any input</span>
+<span class="pl-k">int</span> day = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> x;
+    cin &gt;&gt; x;
+    <span class="pl-k">if</span> (x &gt; best) {       <span class="pl-c"><span class="pl-c">//</span> use &gt; to keep the first, &gt;= to keep the last</span>
+        best = x;
+        day = i;
+    }
+}
+cout &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; day &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>Run it by hand on <code class="notranslate">-5 -2 -9 -2</code>. The answer is <code class="notranslate">-2 2</code>. Then start with <code class="notranslate">best = 0</code> and run it again. It prints <code class="notranslate">0 0</code>, which is wrong. This is why the sentinel matters.</p>
+<h3>Worked idea 3 — early exit, and the unread input bug (15 min)</h3>
+<p>There are <code class="notranslate">t</code> test cases. In each one, print YES if any of the <code class="notranslate">n</code> numbers is zero, else NO.</p>
+<p>One zero decides the answer. But if we <code class="notranslate">break</code> while we are still reading, the rest of the line stays in the input. The next test case then reads the wrong numbers.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> t;
+cin &gt;&gt; t;
+<span class="pl-k">while</span> (t--) {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    <span class="pl-k">bool</span> found = <span class="pl-c1">false</span>;           <span class="pl-c"><span class="pl-c">//</span> reset for every test case</span>
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+        <span class="pl-k">int</span> x;
+        cin &gt;&gt; x;
+        <span class="pl-k">if</span> (x == <span class="pl-c1">0</span>) found = <span class="pl-c1">true</span>; <span class="pl-c"><span class="pl-c">//</span> no break: we must read all n numbers</span>
+    }
+    cout &lt;&lt; (found ? <span class="pl-s"><span class="pl-pds">"</span>YES<span class="pl-pds">"</span></span> : <span class="pl-s"><span class="pl-pds">"</span>NO<span class="pl-pds">"</span></span>) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Early exit is safe when all the input of the test case is already read, for example when the numbers are in a <code class="notranslate">vector</code>.</p>
+<h3>The six habits (5 min)</h3>
+<ol>
+<li>Stop at the condition that decides the answer.</li>
+<li>Accumulate while reading. Store nothing you do not need.</li>
+<li>Keep a running max or min in one pass.</li>
+<li>Use <code class="notranslate">min</code> and <code class="notranslate">max</code> instead of long <code class="notranslate">if</code> chains.</li>
+<li>Use <code class="notranslate">long long</code> for sums.</li>
+<li>Count from 1 when the problem does. Start with a sentinel value.</li>
+</ol>
+<h2>3 · Class task</h2>
+<p><strong>CP1-W01-T1 — Daily sales.</strong> (30 minutes, alone, marked at the desk)</p>
+<p>The first line has <code class="notranslate">t</code>, the number of test cases. Each test case has <code class="notranslate">n</code>, then <code class="notranslate">n</code> integers. A value can be negative, because a day can end in a loss. For each test case print three numbers: the total, the largest value, and the first day that has the largest value. Days are numbered from 1.</p>
+<p>Limits: <code class="notranslate">1 ≤ t ≤ 100</code>, <code class="notranslate">1 ≤ n ≤ 2000</code>, each value is from -10^9 to 10^9.</p>
+<pre class="notranslate"><code class="notranslate">Input
+3
+4
+5 9 9 2
+3
+-7 -3 -8
+3
+1000000000 1000000000 1000000000
+
+Output
+25 9 2
+-18 -3 2
+3000000000 1000000000 1
+</code></pre>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>All three sample cases print correctly in one run.</li>
+<li>The program does not use an array.</li>
+<li>The student can say why the total is <code class="notranslate">long long</code>, and what goes wrong if the maximum starts at 0.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C01.md.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 6 problems here, plus the 4 contest problems. Finish the Core by Sunday night. All links are on Codeforces.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1624/A" rel="nofollow">1624A Plus One on the Subset</a></td>
+<td>800</td>
+<td>Running max and running min in one pass</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/758/A" rel="nofollow">758A Holiday Of Equality</a></td>
+<td>800</td>
+<td>Running max together with a sum; <code class="notranslate">long long</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1206/A" rel="nofollow">1206A Choose Two Numbers</a></td>
+<td>800</td>
+<td>Running max on two arrays</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/702/A" rel="nofollow">702A Maximum Increase</a></td>
+<td>800</td>
+<td>A running streak length and a running best</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1296/A" rel="nofollow">1296A Array with Odd Sum</a></td>
+<td>800</td>
+<td>Counting odd and even values while reading</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1234/A" rel="nofollow">1234A Equalize Prices Again</a></td>
+<td>800</td>
+<td>Average rounded up with integer division; <code class="notranslate">long long</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1367/B" rel="nofollow">1367B Even Array</a></td>
+<td>800</td>
+<td>Counting two kinds of mismatch in one pass; parity</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/22/A" rel="nofollow">22A Second Order Statistics</a></td>
+<td>800</td>
+<td>Two trackers: smallest and second smallest distinct value; sentinel</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1005/A" rel="nofollow">1005A Tanya and Stairways</a></td>
+<td>800</td>
+<td>Splitting a sequence into runs; sentinel</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1287/A" rel="nofollow">1287A Angry Students</a></td>
+<td>800</td>
+<td>One pass that remembers the last important position</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1006/A" rel="nofollow">1006A Adjacent Replacements</a></td>
+<td>800</td>
+<td>Changing each value by its parity while reading</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/999/A" rel="nofollow">999A Mishka and Contest</a></td>
+<td>800</td>
+<td>Taking from both ends; early exit when both are blocked</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say the input, the limits and the output of a problem before I write code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can work out from the limits whether I need <code class="notranslate">long long</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a maximum, and its position, in one pass without an array.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can handle <code class="notranslate">t</code> test cases and reset my variables for each one.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can name the six habits and say what a verdict is telling me.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The sum or the best value is declared outside the test case loop and never reset.</li>
+<li>The maximum starts at 0, so an all-negative input fails.</li>
+<li><code class="notranslate">break</code> inside the reading loop leaves numbers unread.</li>
+<li><code class="notranslate">long long s = a * b;</code> with <code class="notranslate">int</code> values. The type on the left does not help.</li>
+<li>Rounding up with <code class="notranslate">ceil(a / b)</code>. The integer division happens first. For positive integers use <code class="notranslate">(a + b - 1) / b</code>. Problem 6 needs this.</li>
+<li>Extra text in the output, such as "Enter n:". It gives a wrong answer.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Check every handle in class. Open the profile page and compare the spelling.</li>
+<li>For the class task, look at the second sample case first. It catches the maximum that starts at 0.</li>
+<li>Problem 8 asks for a second smallest <em>distinct</em> value. Remind students about repeated values.</li>
+<li>Problem 7 needs care with index numbering. Ask students which index the statement starts from.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip the live run of the wrong version in worked idea 2.</li>
+<li>Do not skip worked idea 3 or the handle check. The marks depend on the handle.</li>
+</ul>
+<p><strong>One solution to the class task</strong></p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> t;
+    cin &gt;&gt; t;
+    <span class="pl-k">while</span> (t--) {
+        <span class="pl-k">int</span> n;
+        cin &gt;&gt; n;
+        <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>, best = -<span class="pl-c1">4e18</span>;
+        <span class="pl-k">int</span> day = <span class="pl-c1">0</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) {
+            <span class="pl-k">long</span> <span class="pl-k">long</span> x;
+            cin &gt;&gt; x;
+            sum += x;
+            <span class="pl-k">if</span> (x &gt; best) {
+                best = x;
+                day = i;
+            }
+        }
+        cout &lt;&lt; sum &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; day &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

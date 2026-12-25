@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 03 — Heaps and heapsort · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W03.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W03</div>
+<div class="weeknav"><a href="W02.html">← Week 2</a><a href="../contests/C03.html">Thursday contest 3</a><a href="../Task_List.html">Task list</a><a href="W04.html">Week 4 →</a></div>
+<main>
+<h1>CSE-2422 · Week 03 — Heaps and heapsort</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write a binary heap from a blank file.<br>
+They can say why <code class="notranslate">buildHeap</code> costs O(n) and heapsort costs O(n log n).<br>
+They can use <code class="notranslate">priority_queue</code> to solve a problem that asks for the smallest or largest item again and again.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Min</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Question: you need the largest item many times, and new items keep arriving. What does a sorted array cost? An unsorted array?</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>The array as a tree. Children of <code class="notranslate">i</code> are <code class="notranslate">2i+1</code> and <code class="notranslate">2i+2</code>. Parent is <code class="notranslate">(i-1)/2</code>. Draw one array as a tree. State the max-heap rule.</td>
+</tr>
+<tr>
+<td>30–55</td>
+<td>Worked idea 1: <code class="notranslate">siftDown</code> and <code class="notranslate">siftUp</code>. Trace both by hand. Then insert and extractMax.</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Worked idea 2: <code class="notranslate">buildHeap</code> from the last parent upward. Count the work: n/2 nodes move 0 levels, n/4 move at most 1, n/8 at most 2. The total is below n.</td>
+</tr>
+<tr>
+<td>75–90</td>
+<td>Worked idea 3: heapsort. Swap the root with the last item, shrink the heap, sift down.</td>
+</tr>
+<tr>
+<td>90–115</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show <code class="notranslate">priority_queue&lt;int&gt;</code> and <code class="notranslate">priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">siftDown</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">int</span> n, <span class="pl-k">int</span> i) {
+    <span class="pl-k">while</span> (<span class="pl-c1">2</span> * i + <span class="pl-c1">1</span> &lt; n) {
+        <span class="pl-k">int</span> c = <span class="pl-c1">2</span> * i + <span class="pl-c1">1</span>;
+        <span class="pl-k">if</span> (c + <span class="pl-c1">1</span> &lt; n &amp;&amp; a[c + <span class="pl-c1">1</span>] &gt; a[c]) c++;
+        <span class="pl-k">if</span> (a[i] &gt;= a[c]) <span class="pl-k">return</span>;
+        <span class="pl-c1">swap</span>(a[i], a[c]);
+        i = c;
+    }
+}
+
+<span class="pl-k">void</span> <span class="pl-en">buildHeap</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a) {
+    <span class="pl-k">int</span> n = a.<span class="pl-c1">size</span>();
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = n / <span class="pl-c1">2</span> - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">0</span>; i--) <span class="pl-c1">siftDown</span>(a, n, i);
+}
+
+<span class="pl-k">void</span> <span class="pl-en">heapSort</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a) {
+    <span class="pl-c1">buildHeap</span>(a);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> end = (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>() - <span class="pl-c1">1</span>; end &gt; <span class="pl-c1">0</span>; end--) {
+        <span class="pl-c1">swap</span>(a[<span class="pl-c1">0</span>], a[end]);
+        <span class="pl-c1">siftDown</span>(a, end, <span class="pl-c1">0</span>);
+    }
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>Write a binary max-heap from a blank file: <code class="notranslate">insert</code>, <code class="notranslate">extractMax</code>, <code class="notranslate">buildHeap</code>. Then write heapsort using it.</p>
+<p>Done means:</p>
+<ul>
+<li><code class="notranslate">buildHeap</code> is the bottom-up O(n) version, not n calls to <code class="notranslate">insert</code>.</li>
+<li>The sorted output is correct for: one item, equal items, an already sorted array, a reversed array.</li>
+<li>The student can point to the children and the parent of any index.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C03.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is for every student. Extra is for an A+. The 3 contest problems are also Core.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/519/B" rel="nofollow">519B · A and B and Compilation Errors</a></td>
+<td>1100</td>
+<td>tags: data structures, implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/355/B" rel="nofollow">355B · Vasya and Public Transport</a></td>
+<td>1100</td>
+<td>Greedy choice: at each level compare buying one by one with the bundle, keep the smaller</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/remove-stones-to-minimize-the-total/" rel="nofollow">LC 1962 · Remove Stones to Minimize the Total</a></td>
+<td>Easy</td>
+<td>Take the largest again and again with a max-heap</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/single-threaded-cpu/" rel="nofollow">LC 1834 · Single-Threaded CPU</a></td>
+<td>Medium</td>
+<td>Sort by arrival time, then a heap of waiting tasks</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1164" rel="nofollow">CSES 1164 · Room Allocation</a></td>
+<td>—</td>
+<td>A min-heap of rooms by the time each one becomes free</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W03-T1 · Min-heap from a blank file: push, pop, top</td>
+<td>—</td>
+<td>Same structure as class, with the order reversed</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W03-T2 · Heapsort, tested against std::sort on 1000 random arrays</td>
+<td>—</td>
+<td>buildHeap, siftDown and a random test loop</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1213/B" rel="nofollow">1213B · Bad Prices</a></td>
+<td>1100</td>
+<td>tags: data structures, implementation (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1791/G1" rel="nofollow">1791G1 · Teleporters (Easy Version)</a></td>
+<td>1100</td>
+<td>tags: greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1324/C" rel="nofollow">1324C · Frog Jumps</a></td>
+<td>1100</td>
+<td>tags: binary search, data structures, dfs and similar, greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/final-array-state-after-k-multiplication-operations-i/" rel="nofollow">LC 3264 · Final Array State After K Multiplication Operations I</a></td>
+<td>Easy</td>
+<td>Take the smallest item k times with a heap of (value, index)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1091" rel="nofollow">CSES 1091 · Concert Tickets</a></td>
+<td>—</td>
+<td>Compare: when a heap is not enough and you need multiset</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W03-T3 · Time buildHeap against n calls to insert, for n = 10^5, 10^6, 10^7</td>
+<td>—</td>
+<td>Use random input and increasing input. Write two lines on what you saw</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul>
+<li>I can write <code class="notranslate">siftUp</code> and <code class="notranslate">siftDown</code> without looking.</li>
+<li>I can find the parent and children of index <code class="notranslate">i</code> in a heap array.</li>
+<li>I can explain why <code class="notranslate">buildHeap</code> is O(n).</li>
+<li>I can write heapsort and say its time and extra space.</li>
+<li>I can declare a max-first and a min-first <code class="notranslate">priority_queue</code>.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>CSE-2421 does not teach heaps this semester. It is a prerequisite from CSE-2321. Do not assume students remember it. Re-teach it.</li>
+<li>Common mistakes: comparing only with the left child; reading child <code class="notranslate">2i+2</code> when it is outside the heap; in heapsort, sifting down over the already sorted tail.</li>
+<li>Another mistake: mixing 0-based and 1-based index formulas.</li>
+<li><code class="notranslate">priority_queue</code> puts the largest item on top by default. <code class="notranslate">greater&lt;int&gt;</code> gives the smallest.</li>
+<li>Codeforces ladder rows marked "not checked" have tags only. Read the problem and the editorial before giving a hint.</li>
+<li>If time is short: skip the closing <code class="notranslate">priority_queue</code> demo (week 4 covers it). Keep the class task.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

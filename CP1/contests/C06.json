@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 6,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1141B",
+   "title": "Maximal Continuous Rest",
+   "url": "https://codeforces.com/problemset/problem/1141/B",
+   "rating": "900",
+   "trains": "Longest run on a circle",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "621A",
+   "title": "Wet Shark and Odd and Even",
+   "url": "https://codeforces.com/problemset/problem/621/A",
+   "rating": "900",
+   "trains": "Fix the parity with the smallest change",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "1248B",
+   "title": "Grow The Tree",
+   "url": "https://codeforces.com/problemset/problem/1248/B",
+   "rating": "900",
+   "trains": "Sort, then split into two groups",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "1197A",
+   "title": "DIY Wooden Ladder",
+   "url": "https://codeforces.com/problemset/problem/1197/A",
+   "rating": "900",
+   "trains": "Sort and use the two largest",
+   "source": "code-read bank"
+  }
+ ]
+}

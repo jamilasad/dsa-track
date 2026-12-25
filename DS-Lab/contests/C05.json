@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 5,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1327A",
+   "title": "Sum of Odd Integers",
+   "url": "https://codeforces.com/problemset/problem/1327/A",
+   "rating": "1100",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1490C",
+   "title": "Sum of Cubes",
+   "url": "https://codeforces.com/problemset/problem/1490/C",
+   "rating": "1100",
+   "trains": "tags: binary search, brute force, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "227B",
+   "title": "Effective Approach",
+   "url": "https://codeforces.com/problemset/problem/227/B",
+   "rating": "1100",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

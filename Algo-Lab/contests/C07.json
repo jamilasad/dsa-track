@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 7,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "327A",
+   "title": "Flipping Game",
+   "url": "https://codeforces.com/problemset/problem/327/A",
+   "rating": "1200",
+   "trains": "tags: brute force, dp, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1914D",
+   "title": "Three Activities",
+   "url": "https://codeforces.com/problemset/problem/1914/D",
+   "rating": "1200",
+   "trains": "tags: brute force, dp, greedy, implementation, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1272C",
+   "title": "Yet Another Broken Keyboard",
+   "url": "https://codeforces.com/problemset/problem/1272/C",
+   "rating": "1200",
+   "trains": "Split a string into runs and count inside each run",
+   "source": "code-read band"
+  }
+ ]
+}

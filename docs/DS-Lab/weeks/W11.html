@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 11 — Sorting: insertion, selection, counting and radix · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W11.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W11</div>
+<div class="weeknav"><a href="W10.html">← Week 10</a><a href="../contests/C11.html">Thursday contest 11</a><a href="../Task_List.html">Task list</a><a href="W12.html">Week 12 →</a></div>
+<main>
+<h1>CSE-2322 · Week 11 — Sorting: insertion, selection, counting and radix</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write insertion sort, selection sort, counting sort and radix sort by hand.<br>
+The student can count comparisons and moves, and say what the counts mean.<br>
+The student can explain "stable" and show why radix sort needs it.<br>
+<code class="notranslate">std::sort</code> is allowed in the ladder and LeetCode problems. It is not allowed in the own tasks, except as a check.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Warm-up: sort six cards on the board by hand. Ask students to say each move.</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: insertion sort and selection sort, with counters</td>
+</tr>
+<tr>
+<td>30–40</td>
+<td>Stable and not stable</td>
+</tr>
+<tr>
+<td>40–60</td>
+<td>Idea 2: counting sort, first simple, then stable</td>
+</tr>
+<tr>
+<td>60–75</td>
+<td>Idea 3: radix sort, built on the stable counting sort</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task, marked on the spot</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Read the home list together</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — insertion and selection sort.</strong> Insertion sort keeps the left part sorted. It takes the next value and shifts larger values right.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">insertionSort</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">long</span> <span class="pl-k">long</span>&amp; comparisons, <span class="pl-k">long</span> <span class="pl-k">long</span>&amp; shifts) {
+    <span class="pl-k">int</span> n = a.<span class="pl-c1">size</span>();
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; n; i++) {
+        <span class="pl-k">int</span> key = a[i];
+        <span class="pl-k">int</span> j = i - <span class="pl-c1">1</span>;
+        <span class="pl-k">while</span> (j &gt;= <span class="pl-c1">0</span>) {
+            comparisons++;
+            <span class="pl-k">if</span> (a[j] &lt;= key) <span class="pl-k">break</span>;   <span class="pl-c"><span class="pl-c">//</span> &lt;= keeps equal values in order</span>
+            a[j + <span class="pl-c1">1</span>] = a[j];
+            shifts++;
+            j--;
+        }
+        a[j + <span class="pl-c1">1</span>] = key;
+    }
+}</pre></div>
+<p>Selection sort finds the smallest value in the right part. It swaps that value into place.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">selectionSort</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">long</span> <span class="pl-k">long</span>&amp; comparisons, <span class="pl-k">long</span> <span class="pl-k">long</span>&amp; swaps) {
+    <span class="pl-k">int</span> n = a.<span class="pl-c1">size</span>();
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i + <span class="pl-c1">1</span> &lt; n; i++) {
+        <span class="pl-k">int</span> smallest = i;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> j = i + <span class="pl-c1">1</span>; j &lt; n; j++) {
+            comparisons++;
+            <span class="pl-k">if</span> (a[j] &lt; a[smallest]) smallest = j;
+        }
+        <span class="pl-k">if</span> (smallest != i) {
+            <span class="pl-c1">swap</span>(a[i], a[smallest]);
+            swaps++;
+        }
+    }
+}</pre></div>
+<p>Run both on three arrays of six values. Ask for a guess before each run.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Array</th>
+<th>Insertion: comparisons, shifts</th>
+<th>Selection: comparisons, swaps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 2 3 4 5 6</td>
+<td>5, 0</td>
+<td>15, 0</td>
+</tr>
+<tr>
+<td>5 2 4 6 1 3</td>
+<td>12, 9</td>
+<td>15, 3</td>
+</tr>
+<tr>
+<td>6 5 4 3 2 1</td>
+<td>15, 15</td>
+<td>15, 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Selection sort always makes n(n−1)/2 comparisons. Insertion sort makes only n−1 when the array is already sorted.</p>
+<p><strong>Stable.</strong> A sort is stable if equal keys keep their old order. Write <code class="notranslate">2a 2b 1</code> on the board. Selection sort swaps <code class="notranslate">2a</code> with <code class="notranslate">1</code> and gives <code class="notranslate">1 2b 2a</code>. The two 2s changed order, so it is not stable. Insertion sort gives <code class="notranslate">1 2a 2b</code>.</p>
+<p><strong>Idea 2 — counting sort.</strong> First count how many times each value appears. This is the frequency array from the workbook (SL 143). Then add the counts from left to right. Now <code class="notranslate">count[k]</code> says how many items have a key of k or less. That gives the last free place for key k.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Item</span> { <span class="pl-k">int</span> key; <span class="pl-k">int</span> index; };
+
+<span class="pl-c"><span class="pl-c">//</span> every key is between 0 and maxKey</span>
+vector&lt;Item&gt; <span class="pl-en">countingSort</span>(<span class="pl-k">const</span> vector&lt;Item&gt;&amp; a, <span class="pl-k">int</span> maxKey) {
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">count</span>(maxKey + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">const</span> Item&amp; x : a) count[x.<span class="pl-smi">key</span>]++;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> k = <span class="pl-c1">1</span>; k &lt;= maxKey; k++) count[k] += count[k - <span class="pl-c1">1</span>];
+    vector&lt;Item&gt; <span class="pl-c1">out</span>(a.<span class="pl-c1">size</span>());
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>() - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">0</span>; i--) {   <span class="pl-c"><span class="pl-c">//</span> right to left: stable</span>
+        count[a[i].<span class="pl-smi">key</span>]--;
+        out[count[a[i].<span class="pl-smi">key</span>]] = a[i];
+    }
+    <span class="pl-k">return</span> out;
+}</pre></div>
+<p>It compares no two items. The cost is n + maxKey steps. It is a bad choice when maxKey is very large.</p>
+<p><strong>Idea 3 — radix sort.</strong> Sort by the ones digit, then the tens digit, then the hundreds digit. Use a stable counting sort each time, with keys 0 to 9.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Step</th>
+<th>Array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td>170 45 75 90 802 24 2 66</td>
+</tr>
+<tr>
+<td>After ones</td>
+<td>170 90 802 2 24 45 75 66</td>
+</tr>
+<tr>
+<td>After tens</td>
+<td>802 2 24 45 66 170 75 90</td>
+</tr>
+<tr>
+<td>After hundreds</td>
+<td>2 24 45 66 75 90 170 802</td>
+</tr>
+</tbody>
+</table></div>
+<p>Look at 802 and 2 after the tens step. Both have tens digit 0. They keep the order from the ones step. Without a stable sort, earlier work is lost.</p>
+<h2>3 · Class task</h2>
+<p>From the hand-marked task of the lab workbook. Work alone. 40 minutes.</p>
+<ol>
+<li>Write insertion sort and selection sort with a comparison counter in each.</li>
+<li>Run both on <code class="notranslate">5 2 4 6 1 3</code>. Print the array after every pass, then the counters.</li>
+<li>Write counting sort on <code class="notranslate">(key, index)</code> pairs. The index is the place in the input, from 0.</li>
+<li>Run it on the keys <code class="notranslate">3 1 3 0 1 2</code>. Print the sorted pairs.</li>
+</ol>
+<p><strong>Done looks like this.</strong></p>
+<ul>
+<li>Insertion sort prints 12 comparisons. Selection sort prints 15.</li>
+<li>The pairs print as <code class="notranslate">(0,3) (1,1) (1,4) (2,5) (3,0) (3,2)</code>.</li>
+<li>The student can say which line makes the counting sort stable.</li>
+</ul>
+<p>A student who finishes only steps 1 and 2 gets half. Steps 3 and 4 then go home with own task 2.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C11.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 7 problems here, plus the 3 contest problems. Extra is 6.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W11-T1 · Every pass of a word</td>
+<td>own</td>
+<td>Insertion and selection sort by hand, with comparison counters</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W11-T2 · Stable marks list</td>
+<td>own</td>
+<td>Stable counting sort on records</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W11-T3 · Radix sort</td>
+<td>own</td>
+<td>Radix sort built on a stable counting sort</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/height-checker/" rel="nofollow">LC 1051 · Height Checker</a></td>
+<td>Easy</td>
+<td>Sort a copy and compare place by place</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/majority-element/" rel="nofollow">LC 169 · Majority Element</a></td>
+<td>Easy</td>
+<td>Count how often each value appears</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1481/B" rel="nofollow">1481B · New Colony</a></td>
+<td>1100</td>
+<td>tags: brute force, greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/501/B" rel="nofollow">501B · Misha and Changing Handles</a></td>
+<td>1100</td>
+<td>tags: data structures, dsu, strings (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/sort-colors/" rel="nofollow">LC 75 · Sort Colors</a></td>
+<td>Medium</td>
+<td>Sort three values by counting, then in one pass</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/sort-characters-by-frequency/" rel="nofollow">LC 451 · Sort Characters By Frequency</a></td>
+<td>Medium</td>
+<td>Count letters, then order them by count</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W11-T4 · The table of times</td>
+<td>own</td>
+<td>Measure four sorts as n grows</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1679/B" rel="nofollow">1679B · Stone Age Problem</a></td>
+<td>1200</td>
+<td>tags: data structures, implementation (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/961/B" rel="nofollow">961B · Lecture Sleep</a></td>
+<td>1200</td>
+<td>tags: data structures, dp, implementation, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1848/B" rel="nofollow">1848B · Vika and the Bridge</a></td>
+<td>1200</td>
+<td>tags: binary search, data structures, greedy, implementation, math, sortings (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Not checked" means only the Codeforces tags are known. Read the problem yourself. The tags can be wrong.</p>
+<p><strong>Own tasks in full</strong></p>
+<p><strong>DS-W11-T1 · Every pass of a word.</strong> Read one word in capital letters. Sort its letters with insertion sort, then again from the start with selection sort. Print the word after each pass. Print the comparisons of each sort. Check with <code class="notranslate">SORTING</code>: insertion sort makes 19 comparisons and selection sort makes 21. After pass 1, insertion sort shows <code class="notranslate">OSRTING</code> and selection sort shows <code class="notranslate">GORTINS</code>.</p>
+<p><strong>DS-W11-T2 · Stable marks list.</strong> Read n, then n lines with a roll number and a mark from 0 to 100. Sort by mark, smallest first, with your own counting sort. Students with equal marks must stay in input order. Then change the last loop to run from left to right. Run it again on the same input. Write two sentences on what changed and why. Test input: <code class="notranslate">(11,70) (12,55) (13,70) (14,55)</code>. The correct order of rolls is <code class="notranslate">12 14 11 13</code>.</p>
+<p><strong>DS-W11-T3 · Radix sort.</strong> Read n numbers from 0 to 999999. Sort them with radix sort. Call your stable counting sort once for each digit. Print the array after each digit. Stop when the largest number has no digits left. Check with <code class="notranslate">170 45 75 90 802 24 2 66</code>. The steps are in section 2. Also test an array of only zeros and an array of one number.</p>
+<p><strong>DS-W11-T4 · The table of times (Extra).</strong> Fill random arrays with n = 1000, 10000 and 100000. Use values from 0 to 999999. Time insertion, selection, counting and radix sort on a copy of the same array. Use <code class="notranslate">chrono</code>. Print one table with four rows and three columns. Check every result against <code class="notranslate">std::sort</code>. Write three sentences: which sort grew fastest, by about how many times it grew when n became 10 times larger, and why.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write insertion sort and selection sort without looking.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say how many comparisons selection sort makes for n values.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain "stable" with a small example.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a stable counting sort and point to the line that keeps it stable.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can trace radix sort digit by digit, and say when counting sort is a bad choice.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Insertion sort: the student checks <code class="notranslate">a[j]</code> before checking <code class="notranslate">j &gt;= 0</code>. The program reads outside the array.</li>
+<li>Insertion sort: <code class="notranslate">&lt;</code> in place of <code class="notranslate">&lt;=</code> in the stop test. The result is sorted but not stable.</li>
+<li>Insertion sort counter: the student counts only shifts. The last comparison, which stops the loop, also counts.</li>
+<li>Selection sort: the student swaps inside the inner loop. That is a different sort, and the swap count is wrong.</li>
+<li>Counting sort: the array has size <code class="notranslate">maxKey</code>, not <code class="notranslate">maxKey + 1</code>.</li>
+<li>Radix sort: the student sorts by the largest digit first with this method. The answer is wrong.</li>
+</ul>
+<p><strong>What to watch.</strong> Ask each student to run counting sort on pairs, not on plain numbers. With plain numbers nobody can see if it is stable.</p>
+<p><strong>Hints for the LeetCode problems</strong></p>
+<ul>
+<li>LC 1051: sort a copy, then compare place by place. Counting sort also fits, because heights are small.</li>
+<li>LC 169: count each value first. The one-pass vote method is only for students who finish early.</li>
+<li>LC 75: count the 0s, 1s and 2s, then write them back. Then try one pass with three indexes.</li>
+<li>LC 451: count the letters, then order the letters by count.</li>
+</ul>
+<p><strong>Ladder problems.</strong> They are for rating practice. They do not all use sorting. No solution has been read for them, so the TA should solve each one before helping.</p>
+<p><strong>If time is short.</strong> Skip the radix code in class and show only the table. Keep the stable counting sort. Do not skip it, because radix sort depends on it. Quick sort and merge sort are not part of this week.</p>
+<p><strong>Warm-ups for a slow start.</strong> The workbook has SL 124, SL 125, SL 126 (HackerRank) and SL 128 (Assiut group). They are not counted in the 16.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

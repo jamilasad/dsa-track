@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 7,
+ "topic": "Number theory for contests: modular inverse, nCr, using a sieve",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "478B",
+   "title": "Random Teams",
+   "url": "https://codeforces.com/problemset/problem/478/B",
+   "rating": "1300",
+   "trains": "nC2 at the two extremes: one giant team, or the most balanced split",
+   "source": "code-read band"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1360D",
+   "title": "Buying Shovels",
+   "url": "https://codeforces.com/problemset/problem/1360/D",
+   "rating": "1300",
+   "trains": "Loop divisors only up to √n; test both d and n/d",
+   "source": "code-read band"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "762A",
+   "title": "k-th divisor",
+   "url": "https://codeforces.com/problemset/problem/762/A",
+   "rating": "1400",
+   "trains": "List divisors in pairs up to √n, put them in order, take the k-th",
+   "source": "code-read band"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 50",
+   "title": "Pow(x, n)",
+   "url": "https://leetcode.com/problems/powx-n/",
+   "rating": "Medium",
+   "trains": "Fast power, with a negative exponent",
+   "source": "added, not in pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 448",
+   "title": "Find All Numbers Disappeared in an Array",
+   "url": "https://leetcode.com/problems/find-all-numbers-disappeared-in-an-array/",
+   "rating": "Easy",
+   "trains": "Use the array itself as a marker",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1079",
+   "title": "Binomial Coefficients (CSES, Mathematics)",
+   "url": "https://cses.fi/problemset/task/1079",
+   "rating": "own",
+   "trains": "nCr modulo a prime with factorial tables",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1133D",
+   "title": "Zero Quantity Maximization",
+   "url": "https://codeforces.com/problemset/problem/1133/D",
+   "rating": "1500",
+   "trains": "Divide each pair by its gcd, fix the sign, count equal ratios in a map",
+   "source": "code-read band"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1458A",
+   "title": "Row GCD",
+   "url": "https://codeforces.com/problemset/problem/1458/A",
+   "rating": "1600",
+   "trains": "tags: math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1920C",
+   "title": "Partitioning the Array",
+   "url": "https://codeforces.com/problemset/problem/1920/C",
+   "rating": "1600",
+   "trains": "tags: brute force, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 7",
+   "title": "Reverse Integer",
+   "url": "https://leetcode.com/problems/reverse-integer/",
+   "rating": "Medium",
+   "trains": "Work with digits; check overflow before it happens",
+   "source": "added, not in pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 371",
+   "title": "Sum of Two Integers",
+   "url": "https://leetcode.com/problems/sum-of-two-integers/",
+   "rating": "Medium",
+   "trains": "Add with XOR and carry bits",
+   "source": "added, not in pool"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1713",
+   "title": "Counting Divisors (CSES, Mathematics)",
+   "url": "https://cses.fi/problemset/task/1713",
+   "rating": "own",
+   "trains": "Many numbers: smallest prime factor table",
+   "source": "CSES problem set"
+  }
+ ]
+}

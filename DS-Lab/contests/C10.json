@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 10,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1633C",
+   "title": "Kill the Monster",
+   "url": "https://codeforces.com/problemset/problem/1633/C",
+   "rating": "1100",
+   "trains": "tags: brute force, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1506B",
+   "title": "Partial Replacement",
+   "url": "https://codeforces.com/problemset/problem/1506/B",
+   "rating": "1100",
+   "trains": "tags: greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "2032B",
+   "title": "Medians",
+   "url": "https://codeforces.com/problemset/problem/2032/B",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

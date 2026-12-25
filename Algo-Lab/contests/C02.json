@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 2,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1015C",
+   "title": "Songs Compression",
+   "url": "https://codeforces.com/problemset/problem/1015/C",
+   "rating": "1100",
+   "trains": "tags: sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1712C",
+   "title": "Sort Zero",
+   "url": "https://codeforces.com/problemset/problem/1712/C",
+   "rating": "1100",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1579B",
+   "title": "Shifting Sort",
+   "url": "https://codeforces.com/problemset/problem/1579/B",
+   "rating": "1100",
+   "trains": "tags: implementation, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

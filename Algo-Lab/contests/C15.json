@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 15,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "2194C",
+   "title": "Secret message",
+   "url": "https://codeforces.com/problemset/problem/2194/C",
+   "rating": "1300",
+   "trains": "tags: bitmasks, brute force, dp, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "611B",
+   "title": "New Year and Old Property",
+   "url": "https://codeforces.com/problemset/problem/611/B",
+   "rating": "1300",
+   "trains": "tags: bitmasks, brute force, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1155C",
+   "title": "Alarm Clocks Everywhere",
+   "url": "https://codeforces.com/problemset/problem/1155/C",
+   "rating": "1300",
+   "trains": "tags: math, number theory (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

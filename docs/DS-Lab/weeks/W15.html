@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 15 — Hashing and collisions, and the final practical · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W15.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W15</div>
+<div class="weeknav"><a href="W14.html">← Week 14</a><a href="../contests/C15.html">Thursday contest 15</a><a href="../Task_List.html">Task list</a></div>
+<main>
+<h1>CSE-2322 · Week 15 — Hashing and collisions, and the final practical</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can build a hash table by hand with the division method. They can handle a collision in three ways: linear probing, quadratic probing and separate chaining. They can say why a table gets slow when it is nearly full. They have also sat the final practical.</p>
+<h2>2 · In class (2 hours)</h2>
+<p>This class has two halves. The first 45 minutes teach hashing. The last 75 minutes are the final practical.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>The question: can we find a student ID without searching the whole list?</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Worked idea 1: the division method and linear probing</td>
+</tr>
+<tr>
+<td>15–22</td>
+<td>Worked idea 2: separate chaining</td>
+</tr>
+<tr>
+<td>22–25</td>
+<td>Worked idea 3: why deleting is not simple</td>
+</tr>
+<tr>
+<td>25–43</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>43–45</td>
+<td>Save the work, close all files, seats for the exam</td>
+</tr>
+<tr>
+<td>45–120</td>
+<td><strong>Final practical, 15 marks</strong> (<code class="notranslate">Exam_Bank.md</code>, final practical, Set A or Set B)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Worked idea 1 — division method and linear probing (10 min)</h3>
+<p>Ask first: an array finds <code class="notranslate">a[5]</code> in one step. Can a key tell us its own index?</p>
+<p>The division method does this: <code class="notranslate">index = key % m</code>, where <code class="notranslate">m</code> is the table size. Use a prime number for <code class="notranslate">m</code>.</p>
+<p>Two keys can get the same index. That is a <strong>collision</strong>. Linear probing looks at the next slot, then the next, until it finds a free one.</p>
+<p>Use <code class="notranslate">m = 11</code> and insert these keys in order: 27, 18, 29, 28, 39, 13, 16. Fill the table on the board with the class.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Key</th>
+<th><code class="notranslate">key % 11</code></th>
+<th>Slots looked at</th>
+<th>Placed in</th>
+<th>Probes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>18</td>
+<td>7</td>
+<td>7</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>29</td>
+<td>7</td>
+<td>7, 8</td>
+<td>8</td>
+<td>2</td>
+</tr>
+<tr>
+<td>28</td>
+<td>6</td>
+<td>6</td>
+<td>6</td>
+<td>1</td>
+</tr>
+<tr>
+<td>39</td>
+<td>6</td>
+<td>6, 7, 8, 9</td>
+<td>9</td>
+<td>4</td>
+</tr>
+<tr>
+<td>13</td>
+<td>2</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>16</td>
+<td>5</td>
+<td>5, 6, 7, 8, 9, 10</td>
+<td>10</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Point at slots 5 to 10. The filled slots have joined into one long block. This is <strong>clustering</strong>. It is why 16 needed 6 probes.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-k">int</span> M = <span class="pl-c1">11</span>;
+<span class="pl-k">const</span> <span class="pl-k">int</span> <span class="pl-c1">EMPTY</span> = -<span class="pl-c1">1</span>;      <span class="pl-c"><span class="pl-c">//</span> keys are never negative</span>
+
+<span class="pl-k">class</span> <span class="pl-en">HashTable</span> {
+    <span class="pl-k">int</span> slot[M];
+<span class="pl-k">public:</span>
+    <span class="pl-en">HashTable</span>() {
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; M; i++) slot[i] = <span class="pl-c1">EMPTY</span>;
+    }
+    <span class="pl-k">bool</span> <span class="pl-en">insert</span>(<span class="pl-k">int</span> key) {
+        <span class="pl-k">int</span> h = key % M;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; M; i++) {      <span class="pl-c"><span class="pl-c">//</span> at most M tries</span>
+            <span class="pl-k">int</span> p = (h + i) % M;           <span class="pl-c"><span class="pl-c">//</span> % M brings us back to slot 0</span>
+            <span class="pl-k">if</span> (slot[p] == key) <span class="pl-k">return</span> <span class="pl-c1">true</span>;    <span class="pl-c"><span class="pl-c">//</span> already there</span>
+            <span class="pl-k">if</span> (slot[p] == <span class="pl-c1">EMPTY</span>) {
+                slot[p] = key;
+                <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+            }
+        }
+        <span class="pl-k">return</span> <span class="pl-c1">false</span>;                      <span class="pl-c"><span class="pl-c">//</span> the table is full</span>
+    }
+};</pre></div>
+<h3>Worked idea 2 — separate chaining (7 min)</h3>
+<p>Each slot holds the head of a linked list. Keys with the same index go in the same list. Students built this list in week 5.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Node</span> {
+    <span class="pl-k">int</span> key;
+    Node* next;
+};
+
+Node* head[<span class="pl-c1">11</span>];                 <span class="pl-c"><span class="pl-c">//</span> a global array starts as all nullptr</span>
+
+<span class="pl-k">void</span> <span class="pl-en">insertKey</span>(<span class="pl-k">int</span> key) {
+    <span class="pl-k">int</span> h = key % <span class="pl-c1">11</span>;
+    Node* p = <span class="pl-k">new</span> Node;
+    p-&gt;<span class="pl-smi">key</span> = key;
+    p-&gt;<span class="pl-smi">next</span> = head[h];          <span class="pl-c"><span class="pl-c">//</span> insert at the front</span>
+    head[h] = p;
+}</pre></div>
+<p>With the same seven keys, slot 5 holds <code class="notranslate">16 -&gt; 27</code>, slot 6 holds <code class="notranslate">39 -&gt; 28</code>, slot 7 holds <code class="notranslate">29 -&gt; 18</code>, and slot 2 holds <code class="notranslate">13</code>. A key never takes another key's slot.</p>
+<p><strong>Load factor</strong> = number of keys / table size. Here it is 7 / 11, about 0.64. When it goes near 1, linear probing gets very slow.</p>
+<h3>Worked idea 3 — the delete trap (3 min)</h3>
+<p>In the linear probing table, delete 29 by making slot 8 empty. Now search 39. It starts at slot 6, then 7, then 8. Slot 8 is empty, so the search stops and says "not found". But 39 is in slot 9.</p>
+<p>So a deleted slot needs its own mark, for example <code class="notranslate">-2</code>. A search passes over it. An insert may use it again. Students write this at home.</p>
+<h2>3 · Class task</h2>
+<p><strong>Linear probing table (18 minutes, marked on the spot).</strong> Start from the class above. The student types <code class="notranslate">insert</code> and adds two functions.</p>
+<ol>
+<li><code class="notranslate">int search(int key)</code> returns the slot number, or <code class="notranslate">-1</code> if the key is not there. It also prints how many slots it looked at.</li>
+<li><code class="notranslate">void display()</code> prints every slot. It prints <code class="notranslate">-</code> for an empty slot.</li>
+</ol>
+<p>Insert 27, 18, 29, 28, 39, 13, 16. <strong>Done means all of these are true:</strong></p>
+<ul>
+<li><code class="notranslate">display()</code> prints <code class="notranslate">- - 13 - - 27 28 18 29 39 16</code>.</li>
+<li><code class="notranslate">search(39)</code> returns 9 and looked at 4 slots.</li>
+<li><code class="notranslate">search(40)</code> returns -1 and looked at 5 slots (7, 8, 9, 10, 0).</li>
+<li>After the table is filled with 11 keys, one more insert returns <code class="notranslate">false</code> and the program does not run forever.</li>
+<li>The student can say why the loop needs <code class="notranslate">% M</code> twice.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C15.md</code>.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/755/B" rel="nofollow">755B PolandBall and Game</a></td>
+<td>1100</td>
+<td>tags: binary search, data structures, games, greedy, sortings, strings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1670/B" rel="nofollow">1670B Dorms War</a></td>
+<td>1100</td>
+<td>tags: brute force, implementation, strings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/two-sum/" rel="nofollow">LC 1 Two Sum</a></td>
+<td>Easy</td>
+<td>Store value and index, and ask for the partner in one step</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/valid-anagram/" rel="nofollow">LC 242 Valid Anagram</a></td>
+<td>Easy</td>
+<td>A count array is the simplest hash table</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W15-T1 Delete with a mark</td>
+<td>own</td>
+<td>Delete in linear probing without breaking a search</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W15-T2 Separate chaining table</td>
+<td>own</td>
+<td>A hash table as an array of linked lists</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W15-T3 Quadratic probing</td>
+<td>own</td>
+<td>A different probe step, and counting probes</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/701/B" rel="nofollow">701B Cells Not Under Attack</a></td>
+<td>1200</td>
+<td>tags: data structures, math (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/879/B" rel="nofollow">879B Table Tennis</a></td>
+<td>1200</td>
+<td>tags: data structures, implementation (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1214/C" rel="nofollow">1214C Bad Sequence</a></td>
+<td>1200</td>
+<td>tags: data structures, greedy (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/design-hashmap/" rel="nofollow">LC 706 Design HashMap</a></td>
+<td>Easy</td>
+<td>Key and value in a table you build yourself</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/implement-trie-prefix-tree/" rel="nofollow">LC 208 Implement Trie (Prefix Tree)</a></td>
+<td>Medium</td>
+<td>A tree with one branch for each letter</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W15-T4 Compare the three methods</td>
+<td>own</td>
+<td>Load factor and average probes, measured</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The own tasks in full</h3>
+<p><strong>DS-W15-T1 · Delete with a mark.</strong> Add <code class="notranslate">bool remove(int key)</code> to your class table. Put <code class="notranslate">-2</code> in the slot of a deleted key. <code class="notranslate">search</code> must pass over <code class="notranslate">-2</code> and stop at <code class="notranslate">-1</code>. <code class="notranslate">insert</code> may reuse a <code class="notranslate">-2</code> slot, but only after it has checked that the key is not further along.<br>
+Test: insert the seven class keys, remove 29, then search 39. It must still return 9. Then insert 40. It must go to slot 8.</p>
+<p><strong>DS-W15-T2 · Separate chaining table.</strong> Write a class with <code class="notranslate">insert</code>, <code class="notranslate">search</code>, <code class="notranslate">remove</code> and <code class="notranslate">display</code>. Use <code class="notranslate">m = 11</code> and your own linked list. Do not use <code class="notranslate">std::list</code> or <code class="notranslate">std::unordered_set</code>.<br>
+Test: insert the seven class keys and display. Then remove 27, which is the last node of its chain. Then remove 39, which is the first node of its chain. Then remove 100, which is not there. The program must not crash.</p>
+<p><strong>DS-W15-T3 · Quadratic probing.</strong> Copy your table. Change the slot to <code class="notranslate">(h + i * i) % M</code>. Insert the same seven keys. Print the table and the total number of probes.<br>
+Check: linear probing uses 16 probes for these keys. Quadratic probing uses 12. The table is <code class="notranslate">- - 13 - - 27 28 18 29 16 39</code>.<br>
+Then write one sentence: why can quadratic probing fail to find a free slot even when one exists?</p>
+<p><strong>DS-W15-T4 · Compare the three methods (Extra).</strong> Use <code class="notranslate">m = 1009</code>. Make random different keys. Fill the table to load factor 0.5, then 0.7, then 0.9. For each method, print the average number of probes for one successful search. For chaining, count the nodes looked at. Quadratic probing may refuse some keys; count them.<br>
+Hand in a table of 3 rows and 3 columns, and two sentences on what you see.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can place keys in a table by hand with <code class="notranslate">key % m</code> and linear probing.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a table with separate chaining from an empty file.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why a deleted slot needs a special mark.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what the load factor is and what happens when it is near 1.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when a hash table is a better choice than a binary search tree, and when it is not.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The probe loop has no limit. A full table then runs forever. Ask for the count <code class="notranslate">i &lt; M</code>.</li>
+<li><code class="notranslate">h + i</code> without <code class="notranslate">% M</code>. It reads past the end of the array.</li>
+<li><code class="notranslate">search</code> stops only when it has seen all slots. It should also stop at an empty slot.</li>
+<li>A negative key gives a negative index in C++, because <code class="notranslate">-3 % 11</code> is <code class="notranslate">-3</code>. In class all keys are zero or more. At home, use <code class="notranslate">((key % M) + M) % M</code>.</li>
+<li><code class="notranslate">head[]</code> is a local array and is not set to <code class="notranslate">nullptr</code>. The program crashes at random.</li>
+<li>In Two Sum, a student puts the number in the map before looking for its partner. Then one element can be used twice.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Do not teach the final practical's topics again in the first half. Students are nervous. Start on time and stop at minute 43.</li>
+<li>Hashing is not in the final practical, because it is taught on the same day. Mark it by the class task and the Core list.</li>
+<li>After an accepted hash solution, ask the student what the table would do with two equal keys.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip worked idea 3 in class. Task T1 covers it.</li>
+<li>Move <code class="notranslate">display()</code> out of the class task and let students check with <code class="notranslate">search</code> only.</li>
+<li>The trie is not taught in this class. LC 208 is Extra. Use the theory course's trie lesson for it.</li>
+</ul>
+<p><strong>Before the day</strong></p>
+<ul>
+<li>Print the exam set, or put it on each machine. Prepare both sets if there are two groups.</li>
+<li>Read problems 1, 2, 8, 9 and 10 before you help with them. Only their Codeforces tags are known here. Nobody has checked them for this sheet.</li>
+<li>Project demonstrations belong to week 14. Do not let them move into this class. There is no room.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

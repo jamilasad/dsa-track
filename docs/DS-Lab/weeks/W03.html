@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 03 — One-dimensional arrays: traverse, insert, delete, search, bubble sort · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W03.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W03</div>
+<div class="weeknav"><a href="W02.html">← Week 2</a><a href="../contests/C03.html">Thursday contest 3</a><a href="../Task_List.html">Task list</a><a href="W04.html">Week 4 →</a></div>
+<main>
+<h1>CSE-2322 · Week 03 — One-dimensional arrays: traverse, insert, delete, search, bubble sort</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write insert, delete, linear search and bubble sort on a plain array, without looking anything up.<br>
+They can say how many elements each insert or delete moved.<br>
+They can count the comparisons (C) and the interchanges (D) of a bubble sort.<br>
+They can put these operations inside one small class.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Return last week's Core list. Fix one common mistake on the board.</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Idea 1: an array has a size and a capacity.</td>
+</tr>
+<tr>
+<td>25–50</td>
+<td>Idea 2: insert and delete, and the shift.</td>
+</tr>
+<tr>
+<td>50–70</td>
+<td>Idea 3: linear search, then bubble sort with C and D.</td>
+</tr>
+<tr>
+<td>70–110</td>
+<td>Class task. Mark it on the spot.</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Show the home list. Open task DS-W03-T2 together.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 · Size and capacity (15 minutes)</strong></p>
+<p><code class="notranslate">int a[100];</code> gives 100 boxes. That is the capacity. <code class="notranslate">n</code> says how many boxes are in use. That is the size.<br>
+Every loop runs to <code class="notranslate">n</code>, not to 100. An insert makes <code class="notranslate">n</code> bigger. A delete makes <code class="notranslate">n</code> smaller.</p>
+<p>Positions here count from 1, as in the theory class. Position <code class="notranslate">k</code> is index <code class="notranslate">k - 1</code> in C++. Write this on the board and leave it there.</p>
+<p><strong>Idea 2 · Insert and delete (25 minutes)</strong></p>
+<p>Ask first: "To insert at position 3, which element must move first?" Let them answer. The last one must move first. If we start from the front, we overwrite the next value.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">insertAt</span>(<span class="pl-k">int</span> a[], <span class="pl-k">int</span> &amp;n, <span class="pl-k">int</span> k, <span class="pl-k">int</span> item) {
+    <span class="pl-k">int</span> moves = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = n; i &gt;= k; i--) {   <span class="pl-c"><span class="pl-c">//</span> from the back</span>
+        a[i] = a[i - <span class="pl-c1">1</span>];
+        moves++;
+    }
+    a[k - <span class="pl-c1">1</span>] = item;
+    n++;
+    <span class="pl-k">return</span> moves;
+}
+
+<span class="pl-k">int</span> <span class="pl-en">deleteAt</span>(<span class="pl-k">int</span> a[], <span class="pl-k">int</span> &amp;n, <span class="pl-k">int</span> k) {
+    <span class="pl-k">int</span> moves = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = k; i &lt; n; i++) {    <span class="pl-c"><span class="pl-c">//</span> from the front</span>
+        a[i - <span class="pl-c1">1</span>] = a[i];
+        moves++;
+    }
+    n--;
+    <span class="pl-k">return</span> moves;
+}</pre></div>
+<p>Run it on <code class="notranslate">10 20 30 40 50</code>.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Operation</th>
+<th>Array after it</th>
+<th>Moves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Insert 25 at position 3</td>
+<td>10 20 25 30 40 50</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Then delete position 2</td>
+<td>10 25 30 40 50</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>An insert at <code class="notranslate">k</code> moves <code class="notranslate">n - k + 1</code> elements. A delete at <code class="notranslate">k</code> moves <code class="notranslate">n - k</code>. Here <code class="notranslate">n</code> is the size before the operation. In the worst case both are O(n).</p>
+<p><strong>Idea 3 · Search and bubble sort (20 minutes)</strong></p>
+<p>Linear search looks at each element until it finds the item. The worst case is <code class="notranslate">n</code> comparisons.</p>
+<p>Bubble sort compares neighbours. After pass 1 the largest value is at the end. So each pass is one step shorter.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> C = <span class="pl-c1">0</span>, D = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> pass = <span class="pl-c1">1</span>; pass &lt; n; pass++) {
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n - pass; i++) {
+        C++;                          <span class="pl-c"><span class="pl-c">//</span> one comparison</span>
+        <span class="pl-k">if</span> (a[i] &gt; a[i + <span class="pl-c1">1</span>]) {
+            <span class="pl-c1">swap</span>(a[i], a[i + <span class="pl-c1">1</span>]);
+            D++;                      <span class="pl-c"><span class="pl-c">//</span> one interchange</span>
+        }
+    }
+}</pre></div>
+<p>Trace the word <code class="notranslate">DATA</code>:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>After pass</th>
+<th>Word</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>ADAT</td>
+</tr>
+<tr>
+<td>2</td>
+<td>AADT</td>
+</tr>
+<tr>
+<td>3</td>
+<td>AADT</td>
+</tr>
+</tbody>
+</table></div>
+<p>C = 6 and D = 3. With this version C is always <code class="notranslate">n(n-1)/2</code>. D depends on the data.</p>
+<h2>3 · Class task</h2>
+<p><strong>Insert, delete and count the moves.</strong> Read <code class="notranslate">n</code> and <code class="notranslate">n</code> numbers. Then read <code class="notranslate">q</code> commands:</p>
+<ul>
+<li><code class="notranslate">I k x</code> — insert <code class="notranslate">x</code> at position <code class="notranslate">k</code></li>
+<li><code class="notranslate">D k</code> — delete the element at position <code class="notranslate">k</code></li>
+</ul>
+<p>After each command print the number of moves, then the array. If <code class="notranslate">k</code> is not valid, print <code class="notranslate">invalid</code> and leave the array as it was. For an insert, <code class="notranslate">k</code> may be from 1 to <code class="notranslate">n + 1</code>. For a delete, <code class="notranslate">k</code> may be from 1 to <code class="notranslate">n</code>.</p>
+<p>Sample input:</p>
+<pre class="notranslate"><code class="notranslate">5
+10 20 30 40 50
+3
+I 3 25
+D 2
+D 9
+</code></pre>
+<p>Sample output:</p>
+<pre class="notranslate"><code class="notranslate">3
+10 20 25 30 40 50
+4
+10 25 30 40 50
+invalid
+</code></pre>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>The sample output is correct.</li>
+<li>Insert at position 1 and insert at position <code class="notranslate">n + 1</code> both work.</li>
+<li>Delete at the last position works and shows 0 moves.</li>
+<li>A bad position prints <code class="notranslate">invalid</code>.</li>
+<li>The student can say why insert starts from the back.</li>
+</ol>
+<p>If a student finishes early, they start DS-W03-T1.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C03.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 7 problems here. The 3 contest problems make it 10. Extra is 6.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W03-T1 · Bubble sort a word, printing each pass, C and D</td>
+<td>own</td>
+<td>Bubble sort; count comparisons and interchanges</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W03-T2 · Build the IntArray class</td>
+<td>own</td>
+<td>Array operations inside a small class; size and capacity</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W03-T3 · Linear search with a comparison count</td>
+<td>own</td>
+<td>Linear search; best and worst case</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/remove-element/" rel="nofollow">LC 27 · Remove Element</a></td>
+<td>Easy</td>
+<td>Delete in place with a write index</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-array/" rel="nofollow">LC 26 · Remove Duplicates from Sorted Array</a></td>
+<td>Easy</td>
+<td>Write index on a sorted array</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1174/A" rel="nofollow">1174A · Ehab Fails to Be Thanos</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2154/B" rel="nofollow">2154B · Make it Zigzag</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W03-T4 · Insert into a sorted array</td>
+<td>own</td>
+<td>Find the place, then shift; the idea of insertion sort</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/max-consecutive-ones/" rel="nofollow">LC 485 · Max Consecutive Ones</a></td>
+<td>Easy</td>
+<td>One traversal with a running count</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/merge-sorted-array/" rel="nofollow">LC 88 · Merge Sorted Array</a></td>
+<td>Easy</td>
+<td>Merge two sorted arrays from the back</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2191/B" rel="nofollow">2191B · MEX Reordering</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, sortings (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2144/B" rel="nofollow">2144B · Maximum Cost Permutation</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy (not checked)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1278/A" rel="nofollow">1278A · Shuffle Hashing</a></td>
+<td>1000</td>
+<td>tags: brute force, implementation, strings (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces rows have not been checked by us. Read the statement yourself. The tags may be wrong.</p>
+<h3>The four own tasks</h3>
+<p><strong>DS-W03-T1 · Bubble sort a word (Core).</strong> Read a word in capital letters. Bubble sort its letters. Print the word after every pass. At the end print C and D. Do not stop early. Test with <code class="notranslate">PEOPLE</code>:</p>
+<pre class="notranslate"><code class="notranslate">EOPLEP
+EOLEPP
+ELEOPP
+EELOPP
+EELOPP
+C = 15, D = 9
+</code></pre>
+<p><strong>DS-W03-T2 · The IntArray class (Core).</strong> Write a class <code class="notranslate">IntArray</code>. Its private data is <code class="notranslate">int a[100]</code> and <code class="notranslate">int n</code>. Give it <code class="notranslate">size()</code>, <code class="notranslate">insertAt(k, x)</code>, <code class="notranslate">deleteAt(k)</code>, <code class="notranslate">find(x)</code> and <code class="notranslate">print()</code>. <code class="notranslate">find</code> returns the position from 1, or 0 if <code class="notranslate">x</code> is not there. No <code class="notranslate">vector</code>. In <code class="notranslate">main</code>, test an empty array, a full array and a bad position. Keep this file. Later structures use the same shape.</p>
+<p><strong>DS-W03-T3 · Search and count (Core).</strong> Read <code class="notranslate">n</code>, the array and an item. Print the first position of the item and the number of comparisons. If it is not there, print 0 and the number of comparisons. Test three cases: the item is first, the item is last, the item is missing. Write one line for each case that explains the count.</p>
+<p><strong>DS-W03-T4 · Insert into a sorted array (Extra).</strong> The array is already sorted. Read a new value. Put it in the correct place so that the array stays sorted. Do not sort again. Print the number of moves. Then start from an empty array and insert <code class="notranslate">n</code> values this way. The result is a sorted array. This is the idea of insertion sort in week 11.</p>
+<h3>Short hints for the LeetCode rows</h3>
+<ul>
+<li><strong>LC 27:</strong> keep a write index. Copy an element only if you want to keep it.</li>
+<li><strong>LC 26:</strong> the array is sorted, so equal values are neighbours. Compare with the last value you kept.</li>
+<li><strong>LC 485:</strong> keep a running count. Set it to 0 when you see a 0.</li>
+<li><strong>LC 88:</strong> fill the array from the back. Then nothing is overwritten.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can insert at position <code class="notranslate">k</code> and delete at position <code class="notranslate">k</code> without help.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say how many elements moved before I run the code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find C and D for a bubble sort of a short word by hand.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain the difference between size and capacity.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a class with a private array and use it from <code class="notranslate">main</code>.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The insert loop goes from the front. One value is then copied over all the others. Ask the student to trace two steps by hand.</li>
+<li>Position and index are mixed up. Ask: "Is this <code class="notranslate">k</code> counted from 0 or from 1?"</li>
+<li><code class="notranslate">n</code> is not changed after an insert or a delete.</li>
+<li>The bubble sort inner loop runs to <code class="notranslate">n</code> and reads <code class="notranslate">a[n]</code>. That box is outside the used part.</li>
+<li><code class="notranslate">&gt;=</code> is used in place of <code class="notranslate">&gt;</code> in bubble sort. Equal letters are then swapped and D is too large. <code class="notranslate">PEOPLE</code> shows this, because it has two P's and two E's.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>C is counted at the comparison, before the <code class="notranslate">if</code>. Some students count inside the <code class="notranslate">if</code>. Then C equals D.</li>
+<li>Some students will use <code class="notranslate">vector::insert</code> or <code class="notranslate">sort</code>. Do not accept these this week. The aim is to build the operation once by hand.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip the live code for linear search. Say it in two minutes. Task T3 covers it.</li>
+<li>Do not skip the shift trace or the marking of the class task.</li>
+</ul>
+<p><strong>Prepare for week 4:</strong> tell students that Lab Test 1 is next week. It covers arrays and strings.</p>
+<p><strong>Auto-judged practice for weak students (not counted):</strong> the HackerRank array contest has the same two operations: <a href="https://www.hackerrank.com/contests/array-problems-1746719397/challenges/array-insertion-12" rel="nofollow">Array Insertion</a> and <a href="https://www.hackerrank.com/contests/array-problems-1746719397/challenges/deletion-in-array" rel="nofollow">Deletion by index</a>.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

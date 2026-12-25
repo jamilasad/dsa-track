@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Mock Interview Guide · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/Mock_Interview_Guide.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP2/00_Course_Plan.html">CP2</a> / Mock Interview Guide</div>
+
+<main>
+<h1>CSE-2430 · Mock Interview Guide</h1>
+<p><strong>Marks:</strong> 10 of 100. <strong>When:</strong> weeks 14 and 15.<br>
+<strong>Shape (from the course frame):</strong> one problem <strong>solved aloud</strong>, one problem <strong>explained</strong>.<br>
+<strong>For:</strong> the teacher, the TA, and the student. Section 6 is the page to give to students.</p>
+<p>This guide is a proposal. The split of the 10 marks, the time for each student and the problem bank are not fixed by the frame. They are listed in section 8 for Jamil to decide.</p>
+<hr>
+<h2>1 · What the interview tests</h2>
+<p>A technical interview does not only ask "is the code right?". It asks four things:</p>
+<ol>
+<li>Can you understand a problem and ask the right questions?</li>
+<li>Can you find an approach and say why it works?</li>
+<li>Can you write clean code while you talk?</li>
+<li>Can you test your code and state its complexity?</li>
+</ol>
+<p>This is CLO4 of the course: explain a solution aloud.</p>
+<h2>2 · The two parts</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Part</th>
+<th align="right">Time</th>
+<th align="right">Marks</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A · Solve aloud</strong></td>
+<td align="right">12 min</td>
+<td align="right">5</td>
+<td>The interviewer gives a problem the student has <strong>not</strong> seen. Easy or Medium. The student talks, plans, writes code and tests it.</td>
+</tr>
+<tr>
+<td><strong>B · Explain</strong></td>
+<td align="right">6 min</td>
+<td align="right">5</td>
+<td>The interviewer picks one problem from the student's <strong>own accepted Core list</strong>. The student opens their own code and explains it.</td>
+</tr>
+<tr>
+<td>Change-over</td>
+<td align="right">2 min</td>
+<td align="right">—</td>
+<td>The next student comes in</td>
+</tr>
+<tr>
+<td><strong>Total for one student</strong></td>
+<td align="right"><strong>20 min</strong></td>
+<td align="right"><strong>10</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Part B also checks that the weekly Core work is the student's own. A student who cannot explain their own accepted code gets 0 for Part B. The teacher should then look at that student's weekly Core marks.</p>
+<h2>3 · Part A — the steps the student should follow</h2>
+<p>Teach these six steps in the week-14 class ("interview craft"). The interviewer marks against them.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Step</th>
+<th>What the student does</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · Repeat</td>
+<td>Say the problem again in your own words.</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>2 · Ask</td>
+<td>Ask about the limits and the edge cases. How big is n? Can the input be empty? Can numbers be negative? Are there duplicates?</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>3 · Example</td>
+<td>Work one small example by hand, aloud.</td>
+<td>1 min</td>
+</tr>
+<tr>
+<td>4 · Plan</td>
+<td>Say the simple (brute force) idea and its complexity. Then say a better idea. Say its complexity. Wait for the interviewer to say "go on".</td>
+<td>2–3 min</td>
+</tr>
+<tr>
+<td>5 · Code</td>
+<td>Write the code. Say what each block does while you write. Use clear names.</td>
+<td>4–5 min</td>
+</tr>
+<tr>
+<td>6 · Test</td>
+<td>Run your example through the code by hand. Then try one edge case. Say the final time and space complexity.</td>
+<td>2 min</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A small example of the talk (LC 1 Two Sum).</strong> This problem is only for the class demonstration. Do not use it in the real interview.</p>
+<blockquote>
+<p>"I get an array and a target. I must return the positions of two numbers that add up to the target. Can I use the same element twice? Is there always one answer?"<br>
+"The simple way checks every pair. That is O(n²). A better way: I walk through the array once. For each number x, I ask if target − x was seen before. I keep the seen numbers in a hash map with their positions. That is O(n) time and O(n) memory."</p>
+</blockquote>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">twoSum</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; nums, <span class="pl-k">int</span> target) {
+    unordered_map&lt;<span class="pl-k">int</span>, <span class="pl-k">int</span>&gt; seen;            <span class="pl-c"><span class="pl-c">//</span> value -&gt; position</span>
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; (<span class="pl-k">int</span>)nums.<span class="pl-c1">size</span>(); i++) {
+        <span class="pl-k">int</span> need = target - nums[i];
+        <span class="pl-k">if</span> (seen.<span class="pl-c1">count</span>(need)) {
+            <span class="pl-k">return</span> {seen[need], i};
+        }
+        seen[nums[i]] = i;
+    }
+    <span class="pl-k">return</span> {};
+}</pre></div>
+<blockquote>
+<p>"Test: nums = [2, 7, 11, 15], target = 9. At i = 0 I need 7, it is not seen, I store 2. At i = 1 I need 2, it is seen at position 0. I return [0, 1]. Edge case: [3, 3] with target 6 works, because I check before I store."</p>
+</blockquote>
+<h2>4 · Marking</h2>
+<h3>Part A · Solve aloud (5 marks)</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>0</th>
+<th>Half</th>
+<th>Full</th>
+<th align="right">Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Understanding</td>
+<td>Starts to code at once</td>
+<td>Repeats the problem, asks nothing</td>
+<td>Repeats, asks about limits or edge cases, works an example</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>Approach</td>
+<td>No working idea</td>
+<td>A working idea, complexity missing or wrong</td>
+<td>A working idea, right complexity, says why it is correct</td>
+<td align="right">1.5</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>Does not run or is far from right</td>
+<td>Right idea, small bugs</td>
+<td>Correct and readable</td>
+<td align="right">1.5</td>
+</tr>
+<tr>
+<td>Testing and talk</td>
+<td>Silent, no test</td>
+<td>Tests only when asked</td>
+<td>Traces an example and an edge case without being asked; talks throughout</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>A student who needs one small hint can still get full marks for Code. A student who needs the approach from the interviewer gets 0 for Approach and at most half for Code.</p>
+<h3>Part B · Explain (5 marks)</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>What a full answer has</th>
+<th align="right">Marks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The idea</td>
+<td>The problem in one or two sentences. The key idea in plain words.</td>
+<td align="right">1.5</td>
+</tr>
+<tr>
+<td>The code</td>
+<td>Walks through their own code. Knows what each variable holds.</td>
+<td align="right">1.5</td>
+</tr>
+<tr>
+<td>Complexity</td>
+<td>Correct time and space complexity, with a reason.</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td>A follow-up question</td>
+<td>Answers one "what if" question. Examples: "What if n is 10 times larger?", "What breaks if this <code class="notranslate">&lt;</code> becomes <code class="notranslate">&lt;=</code>?", "Why a <code class="notranslate">long long</code> here?"</td>
+<td align="right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mark sheet for one student</strong> (print one line for each student; write the roll number, not the name)</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Roll</th>
+<th>A problem</th>
+<th>A1 /1</th>
+<th>A2 /1.5</th>
+<th>A3 /1.5</th>
+<th>A4 /1</th>
+<th>B problem</th>
+<th>B1 /1.5</th>
+<th>B2 /1.5</th>
+<th>B3 /1</th>
+<th>B4 /1</th>
+<th>Total /10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>5 · For the interviewer</h2>
+<p><strong>Before the day</strong></p>
+<ol>
+<li>Build the Part A bank (section 7). Solve every problem in it yourself first.</li>
+<li>For each student, open their Codeforces handle and LeetCode profile. Pick two of their accepted Core problems for Part B: one to ask, one as a reserve. Prefer a problem from weeks 9–13.</li>
+<li>Print the mark sheet. Book a quiet room or a corner of the lab.</li>
+</ol>
+<p><strong>During the interview</strong></p>
+<ol>
+<li>Be kind and plain. Many students have never done this. Start with "Take your time. Talk to me while you think."</li>
+<li>Do not help in the first 4 minutes of Part A.</li>
+<li>If the student is silent for 1 minute, ask "What are you thinking now?". This is not a hint.</li>
+<li>If the student is stuck after 5 minutes, give <strong>one</strong> hint. Name the data structure or the pattern, not the solution. Write "H" on the mark sheet.</li>
+<li>Stop Part A at 12 minutes, even if the code is not finished. Mark what is there.</li>
+<li>In Part B the student may look at their own code. They may not look at an editorial.</li>
+<li>Write the marks at once. Give the student one thing they did well and one thing to improve. It takes 30 seconds.</li>
+</ol>
+<p><strong>Fairness</strong></p>
+<ul>
+<li>Do not give the same Part A problem to students who sit one after another. Rotate through the bank.</li>
+<li>Students who are waiting must not hear the interview.</li>
+<li>Two interviewers should mark the first three students together, so that their marking agrees.</li>
+</ul>
+<h2>6 · For the student (hand this section out in week 13)</h2>
+<p><strong>What will happen.</strong> You come alone. It takes about 20 minutes. First you solve a new problem while you talk (12 minutes). Then you explain one problem from your own Core list (6 minutes). The interviewer chooses which one.</p>
+<p><strong>How to prepare</strong></p>
+<ol>
+<li>Pick 10 problems from your Core list. For each one, practise saying the idea in two sentences and the complexity in one.</li>
+<li>Practise with a friend. One is the interviewer, one solves aloud. Use a timer of 12 minutes. Then change places.</li>
+<li>Practise writing code without running it. Then trace it by hand.</li>
+<li>Learn the six steps: repeat, ask, example, plan, code, test.</li>
+</ol>
+<p><strong>On the day</strong></p>
+<ul>
+<li>Talk. A silent correct answer loses marks. A clear wrong start that you fix yourself earns marks.</li>
+<li>Say the simple idea first. Then improve it.</li>
+<li>If you are stuck, say what you tried and why it fails. Then ask for a hint. One hint costs little.</li>
+<li>Test your code before you say "done".</li>
+<li>If you do not know something, say "I am not sure". Do not guess and pretend.</li>
+</ul>
+<p><strong>Common mistakes</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Writing code at once</td>
+<td>Spend the first 4 minutes on steps 1–4</td>
+</tr>
+<tr>
+<td>Not asking about limits</td>
+<td>Always ask how big n is</td>
+</tr>
+<tr>
+<td>Saying "it is O(n)" with no reason</td>
+<td>Say which loop gives the n</td>
+</tr>
+<tr>
+<td>Forgetting the empty input or n = 1</td>
+<td>Try the smallest input in step 6</td>
+</tr>
+<tr>
+<td>Memorising code for Part B</td>
+<td>Understand it. The follow-up question will show the difference</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7 · The Part A problem bank</h2>
+<p>The Part A problem must be one the student has not been given in the course. So it must <strong>not</strong> come from any week's home list or contest.</p>
+<p><strong>Proposed source:</strong> the 13 spare rows (week 0) of <code class="notranslate">_shared/pools/CP2/leetcode_pool.csv</code>. No weekly session uses them. They are linked-list and tree-recursion problems. These are classic interview topics, and this course does not re-teach them, so they test what the student kept from Data Structures.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>LC</th>
+<th>Title</th>
+<th>Difficulty</th>
+<th>Topic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24</td>
+<td>Swap Nodes in Pairs</td>
+<td>Medium</td>
+<td>Linked list, pointers</td>
+</tr>
+<tr>
+<td>142</td>
+<td>Linked List Cycle II</td>
+<td>Medium</td>
+<td>Linked list, slow and fast pointers</td>
+</tr>
+<tr>
+<td>287</td>
+<td>Find the Duplicate Number</td>
+<td>Medium</td>
+<td>Slow and fast pointers</td>
+</tr>
+<tr>
+<td>2095</td>
+<td>Delete the Middle Node of a Linked List</td>
+<td>Medium</td>
+<td>Linked list, slow and fast pointers</td>
+</tr>
+<tr>
+<td>2130</td>
+<td>Maximum Twin Sum of a Linked List</td>
+<td>Medium</td>
+<td>Linked list</td>
+</tr>
+<tr>
+<td>2181</td>
+<td>Merge Nodes in Between Zeros</td>
+<td>Medium</td>
+<td>Linked list</td>
+</tr>
+<tr>
+<td>2807</td>
+<td>Insert Greatest Common Divisors in Linked List</td>
+<td>Medium</td>
+<td>Linked list</td>
+</tr>
+<tr>
+<td>110</td>
+<td>Balanced Binary Tree</td>
+<td>Easy</td>
+<td>Recursion on a tree</td>
+</tr>
+<tr>
+<td>543</td>
+<td>Diameter of Binary Tree</td>
+<td>Easy</td>
+<td>Recursion on a tree</td>
+</tr>
+<tr>
+<td>559</td>
+<td>Maximum Depth of N-ary Tree</td>
+<td>Easy</td>
+<td>Recursion on a tree</td>
+</tr>
+<tr>
+<td>617</td>
+<td>Merge Two Binary Trees</td>
+<td>Easy</td>
+<td>Recursion on a tree</td>
+</tr>
+<tr>
+<td>1137</td>
+<td>N-th Tribonacci Number</td>
+<td>Easy</td>
+<td>Recursion basics. Use only as a warm-up</td>
+</tr>
+<tr>
+<td>1290</td>
+<td>Convert Binary Number in a Linked List to Integer</td>
+<td>Easy</td>
+<td>Linked list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Limits of this bank</strong></p>
+<ul>
+<li>It has 13 problems and only two topics. A section needs more variety. Students will also tell each other the problems after the first day.</li>
+<li>LC 287 is hard to solve in 12 minutes with the slow-and-fast method. Accept the sorting or the hash-set solution, and ask about the better one as a follow-up.</li>
+<li>The teacher should add 10 to 15 Mediums on arrays, hashing, two pointers and binary search that are <strong>not</strong> on any weekly list. This guide does not name them, because the weekly lists were still being written and a clash could not be checked.</li>
+</ul>
+<h2>8 · Time, and what Jamil must decide</h2>
+<p><strong>The time problem.</strong> One interview is 20 minutes. Two 2-hour classes give 240 minutes. That is 12 students for one interviewer. A section is larger than that.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Option</th>
+<th>How</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · More interviewers</td>
+<td>The teacher and 2 TAs interview in parallel in weeks 14 and 15. 36 students fit.</td>
+<td>Needs 2 TAs who can mark. Less class time for the week-14 and week-15 topics</td>
+</tr>
+<tr>
+<td>2 · Use the Thursday slots too</td>
+<td>Interviews also run on the two Thursdays of weeks 14 and 15, in place of part of the contest.</td>
+<td>Contest C14 is shortened or lost for some students</td>
+</tr>
+<tr>
+<td>3 · Shorter interview</td>
+<td>Part A 8 minutes with an Easy problem, Part B 4 minutes. 12 minutes for each student.</td>
+<td>A weaker test of Part A</td>
+</tr>
+<tr>
+<td>4 · Extra booked slots</td>
+<td>Students book a 20-minute slot outside class in weeks 14 and 15.</td>
+<td>Teacher and TA hours outside the timetable</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A mismatch to settle.</strong> The week-15 sheet (<code class="notranslate">weeks/W15.md</code>) plans a <strong>10-minute</strong> interview and gives it only the last 40 minutes of the class. This guide plans 20 minutes. If the 10-minute plan is kept, use option 3 with Part A at 6 minutes and Part B at 3 minutes, and use Easy problems only in Part A. The mark tables in section 4 still work.</p>
+<p><strong>More Part A problems.</strong> The week-15 sheet names seven backtracking problems that are not on its home list: LC 17, LC 22, LC 40, LC 47, LC 77, LC 90, LC 784. They can join the bank. That sheet warns not to use LC 40 or LC 90 right after its Idea 2.</p>
+<p><strong>Decisions for Jamil</strong></p>
+<ol>
+<li>Which time option, given the real section size. And 20 minutes or 10 minutes for each student.</li>
+<li>The 5 + 5 split of the 10 marks, and the mark tables in section 4.</li>
+<li>Whether the week-0 spare LeetCode rows may be used as the Part A bank. The brief says weekly sessions must not use them. It does not say what they are for.</li>
+<li>Whether TAs may give marks, or only the teacher.</li>
+<li>Whether a student may sit the interview again after a very poor first try.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

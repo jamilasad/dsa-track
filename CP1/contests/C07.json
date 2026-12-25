@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 7,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1374B",
+   "title": "Multiply by 2, divide by 6",
+   "url": "https://codeforces.com/problemset/problem/1374/B",
+   "rating": "900",
+   "trains": "Count the factors 2 and 3",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "34B",
+   "title": "Sale",
+   "url": "https://codeforces.com/problemset/problem/34/B",
+   "rating": "900",
+   "trains": "Sort, then take only what helps",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "977B",
+   "title": "Two-gram",
+   "url": "https://codeforces.com/problemset/problem/977/B",
+   "rating": "900",
+   "trains": "Count pairs with a map",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "439A",
+   "title": "Devu, the Singer and Churu, the Joker",
+   "url": "https://codeforces.com/problemset/problem/439/A",
+   "rating": "900",
+   "trains": "Count the forced time first",
+   "source": "code-read bank"
+  }
+ ]
+}

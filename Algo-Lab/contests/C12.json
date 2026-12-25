@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 12,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1868A",
+   "title": "Fill in the Matrix",
+   "url": "https://codeforces.com/problemset/problem/1868/A",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1029A",
+   "title": "Many Equal Substrings",
+   "url": "https://codeforces.com/problemset/problem/1029/A",
+   "rating": "1300",
+   "trains": "tags: implementation, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "2200D",
+   "title": "Portal",
+   "url": "https://codeforces.com/problemset/problem/2200/D",
+   "rating": "1300",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

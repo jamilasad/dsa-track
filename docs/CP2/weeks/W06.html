@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 06 — Greedy with a proof; sorting by a derived key; intervals · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W06.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W06</div>
+<div class="weeknav"><a href="W05.html">← Week 5</a><a href="../contests/C06.html">Thursday contest 6</a><a href="../Task_List.html">Task list</a><a href="W07.html">Week 7 →</a></div>
+<main>
+<h1>CSE-2430 · Week 06 — Greedy with a proof; sorting by a derived key; intervals</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write a short proof for a greedy: "swap two neighbours, and show the answer does not get worse".<br>
+The student can build a new sorting key, such as a difference, a ratio or a gap.<br>
+The student can solve basic interval problems and say why the sort is by start or by end.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>A greedy that fails</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: the exchange proof</td>
+</tr>
+<tr>
+<td>30–50</td>
+<td>Idea 2: sort by a derived key</td>
+</tr>
+<tr>
+<td>50–75</td>
+<td>Idea 3: intervals, sorted by end (Codeforces 597B)</td>
+</tr>
+<tr>
+<td>75–110</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Common mistakes and the home list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>0–10 · A greedy that fails.</strong> Coins are 1, 3 and 4. Make 6 with the fewest coins. "Take the largest coin first" gives 4 + 1 + 1, which is 3 coins. The best is 3 + 3, which is 2 coins. So a greedy needs a proof, or at least a serious try to break it with small cases.</p>
+<p><strong>10–30 · Idea 1: the exchange proof.</strong> There are <code class="notranslate">n</code> people and one counter. Person <code class="notranslate">i</code> needs <code class="notranslate">t[i]</code> minutes. Choose the order that makes the total waiting time smallest.</p>
+<p>The guess: the shortest time goes first. The proof, in three steps:</p>
+<ol>
+<li>Take any order where a longer person stands just before a shorter person. Call the times <code class="notranslate">a</code> and <code class="notranslate">b</code>, with <code class="notranslate">a &gt; b</code>.</li>
+<li>Swap these two. Everyone else waits the same time as before. Before the swap, the second of the two waited <code class="notranslate">a</code> extra minutes. After the swap, the second of the two waits <code class="notranslate">b</code> extra minutes. The total goes down by <code class="notranslate">a - b</code>.</li>
+<li>So an order with such a pair is not the best. The best order is sorted.</li>
+</ol>
+<p>Write these three steps on the board and leave them there. Students use the same steps in the class task.</p>
+<p><strong>30–50 · Idea 2: sort by a derived key.</strong> There are <code class="notranslate">2n</code> people. Person <code class="notranslate">i</code> costs <code class="notranslate">a[i]</code> to send to city A and <code class="notranslate">b[i]</code> to send to city B. Send exactly <code class="notranslate">n</code> people to each city. Make the total cost smallest.</p>
+<p>Sorting by <code class="notranslate">a</code> alone is wrong. Sorting by <code class="notranslate">b</code> alone is wrong. Send everyone to B first. Moving person <code class="notranslate">i</code> to A changes the total by <code class="notranslate">a[i] - b[i]</code>. We must move exactly <code class="notranslate">n</code> people. So we move the <code class="notranslate">n</code> people with the smallest <code class="notranslate">a[i] - b[i]</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-en">sort</span>(p.begin(), p.end(), [](<span class="pl-k">const</span> <span class="pl-k">auto</span> &amp;x, <span class="pl-k">const</span> <span class="pl-k">auto</span> &amp;y) {
+    <span class="pl-k">return</span> x.<span class="pl-smi">first</span> - x.<span class="pl-smi">second</span> &lt; y.<span class="pl-smi">first</span> - y.<span class="pl-smi">second</span>;   <span class="pl-c"><span class="pl-c">//</span> first = a, second = b</span>
+});
+<span class="pl-c"><span class="pl-c">//</span> the first n people go to A, the others go to B</span></pre></div>
+<p>The key <code class="notranslate">a - b</code> is not in the input. We made it. Ask at every sorting problem: "What number tells me who should go first?" It may be a difference, a ratio, a gap or an end time.</p>
+<p><strong>50–75 · Idea 3: intervals, sorted by end.</strong> Worked example: <a href="https://codeforces.com/problemset/problem/597/B" rel="nofollow">597B Restaurant</a> (1600, code-read band file). Each order has a start and an end. Two accepted orders may not share any moment, not even an end point. Accept as many as possible.</p>
+<p>Test three keys on the board:</p>
+<ul>
+<li><strong>By start:</strong> <code class="notranslate">[1, 10] [2, 3] [4, 5]</code>. Taking the earliest start gives 1. The best is 2.</li>
+<li><strong>By length:</strong> <code class="notranslate">[1, 5] [5, 7] [7, 11]</code>. Taking the shortest first gives 1. The best is 2.</li>
+<li><strong>By end:</strong> correct. The interval that ends first leaves the most room. Swap it with the first interval of any best answer. The answer keeps the same size and stays legal.</li>
+</ul>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-en">sort</span>(seg.begin(), seg.end(), [](<span class="pl-k">const</span> <span class="pl-k">auto</span> &amp;a, <span class="pl-k">const</span> <span class="pl-k">auto</span> &amp;b) {
+    <span class="pl-k">return</span> a.<span class="pl-smi">second</span> &lt; b.<span class="pl-smi">second</span>;
+});
+<span class="pl-k">int</span> taken = <span class="pl-c1">0</span>, lastEnd = -<span class="pl-c1">1</span>;      <span class="pl-c"><span class="pl-c">//</span> starts are never negative here</span>
+<span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;s : seg) {
+    <span class="pl-k">if</span> (s.<span class="pl-smi">first</span> &gt; lastEnd) {      <span class="pl-c"><span class="pl-c">//</span> strict: end points may not touch</span>
+        taken++;
+        lastEnd = s.<span class="pl-smi">second</span>;
+    }
+}</pre></div>
+<p>Finish with one rule of thumb: to <strong>choose</strong> intervals, sort by end. To <strong>join</strong> intervals, sort by start.</p>
+<h2>3 · Class task</h2>
+<p><strong>Task CP2-W06-CT · Weighted jobs (own task).</strong> One machine does <code class="notranslate">n</code> jobs, one after another. Job <code class="notranslate">i</code> takes <code class="notranslate">t[i]</code> minutes and has weight <code class="notranslate">w[i]</code>. If a job finishes at time <code class="notranslate">C</code>, it costs <code class="notranslate">C * w[i]</code>. Choose the order that makes the total cost smallest. Print the total cost.</p>
+<p>Limits: <code class="notranslate">1 ≤ n ≤ 1000</code>, <code class="notranslate">1 ≤ t[i], w[i] ≤ 1000</code>.</p>
+<pre class="notranslate"><code class="notranslate">Input        Output
+3            17
+3 1
+1 2
+2 3
+</code></pre>
+<p>In the sample the best order is job 2, job 3, job 1. The cost is <code class="notranslate">1*2 + 3*3 + 6*1 = 17</code>.</p>
+<p>Time: 35 minutes. Work alone. Proof first, then code.</p>
+<p><strong>Done means all three:</strong></p>
+<ol>
+<li>The proof on paper. Two neighbours have <code class="notranslate">(t1, w1)</code> and <code class="notranslate">(t2, w2)</code>. Compare the two orders. Job 1 goes first when <code class="notranslate">t1 * w2 &lt; t2 * w1</code>.</li>
+<li>The code uses this comparison by multiplication, with no division.</li>
+<li>The code gives 17 on the sample, and it gives the right answer on one small test the student made and solved by hand.</li>
+</ol>
+<p><strong>Answer for the teacher (do not show before minute 110):</strong></p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    vector&lt;pair&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>, <span class="pl-k">long</span> <span class="pl-k">long</span>&gt;&gt; <span class="pl-c1">job</span>(n);   <span class="pl-c"><span class="pl-c">//</span> time, weight</span>
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;j : job) cin &gt;&gt; j.<span class="pl-smi">first</span> &gt;&gt; j.<span class="pl-smi">second</span>;
+
+    <span class="pl-c1">sort</span>(job.<span class="pl-c1">begin</span>(), job.<span class="pl-c1">end</span>(), [](<span class="pl-k">const</span> <span class="pl-k">auto</span> &amp;a, <span class="pl-k">const</span> <span class="pl-k">auto</span> &amp;b) {
+        <span class="pl-k">return</span> a.<span class="pl-smi">first</span> * b.<span class="pl-smi">second</span> &lt; b.<span class="pl-smi">first</span> * a.<span class="pl-smi">second</span>;
+    });
+
+    <span class="pl-k">long</span> <span class="pl-k">long</span> now = <span class="pl-c1">0</span>, cost = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;j : job) {
+        now += j.<span class="pl-smi">first</span>;
+        cost += now * j.<span class="pl-smi">second</span>;
+    }
+    cout &lt;&lt; cost &lt;&lt; <span class="pl-s"><span class="pl-pds">'</span><span class="pl-cce">\n</span><span class="pl-pds">'</span></span>;
+}</pre></div>
+<p><strong>Hint if a student is stuck after 10 minutes:</strong> "Let the two jobs start at time <code class="notranslate">S</code>. Write the cost of both orders. Cancel everything that is the same."</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C06.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Core is slots 1–6. Extra is slots 7–12. The 4 contest problems complete the 16.<br>
+Where "Trains" says "not checked", we only know the Codeforces tags.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/545/D" rel="nofollow">545D · Queue</a></td>
+<td>1300</td>
+<td>tags: greedy, implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1110/B" rel="nofollow">1110B · Tape</a></td>
+<td>1400</td>
+<td>Cover the whole span, then remove the k−1 largest gaps; the key is the gap, not the element</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1840/D" rel="nofollow">1840D · Wooden Toy Festival</a></td>
+<td>1400</td>
+<td>tags: binary search, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/merge-intervals/" rel="nofollow">LC 56 · Merge Intervals</a></td>
+<td>Medium</td>
+<td>Sort by start, then join each interval to the last one</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/" rel="nofollow">LC 452 · Minimum Number of Arrows to Burst Balloons</a></td>
+<td>Medium</td>
+<td>Sort by end, then shoot at the end of the first balloon that is left</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1619" rel="nofollow">CSES 1619 · Restaurant Customers</a></td>
+<td>CSES (no rating)</td>
+<td>Turn each interval into two events and sweep over time</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/812/C" rel="nofollow">812C · Sagheer and Nubian Market</a></td>
+<td>1500</td>
+<td>Binary search on the answer (week 5); the check rebuilds the costs, sorts them and adds the k cheapest</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1475/E" rel="nofollow">1475E · Advertising Agency</a></td>
+<td>1600</td>
+<td>tags: combinatorics, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1334/C" rel="nofollow">1334C · Circle of Monsters</a></td>
+<td>1600</td>
+<td>tags: brute force, constructive algorithms, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/assign-cookies/" rel="nofollow">LC 455 · Assign Cookies</a></td>
+<td>Easy</td>
+<td>Match small with small; write the exchange proof</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/lemonade-change/" rel="nofollow">LC 860 · Lemonade Change</a></td>
+<td>Easy</td>
+<td>Give the larger note first when making change; write why</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/2168" rel="nofollow">CSES 2168 · Nested Ranges Check</a></td>
+<td>CSES (no rating)</td>
+<td>Sort by start, break ties by end in reverse, keep a running best end</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hints</strong></p>
+<ul>
+<li><strong>1110B:</strong> Start with one long piece of tape from the first broken place to the last. Each extra piece lets you skip one gap. Which gaps do you skip?</li>
+<li><strong>LC 56:</strong> After the sort, compare the start with the largest end so far. The new end is the larger of the two ends.</li>
+<li><strong>LC 452:</strong> Balloons that touch at one point burst together. So use a strict <code class="notranslate">&gt;</code> when you test for a new arrow.</li>
+<li><strong>CSES 1619:</strong> Each customer gives a <code class="notranslate">+1</code> event and a <code class="notranslate">-1</code> event. Sort the events. The answer is the largest running sum.</li>
+<li><strong>812C:</strong> If you can buy <code class="notranslate">k</code> items, you can buy <code class="notranslate">k - 1</code>. The cost of each item depends on <code class="notranslate">k</code>, so the check must build the costs again.</li>
+<li><strong>LC 455:</strong> Give the smallest cookie that is big enough to the least greedy child.</li>
+<li><strong>LC 860:</strong> A 5 note is useful more often than a 10 note. Keep the 5 notes when you can.</li>
+<li><strong>CSES 2168:</strong> Sort by start. If two starts are equal, put the longer range first. Go left to right for one question and right to left for the other.</li>
+</ul>
+<p><strong>For slots 10 and 11 the code is easy.</strong> The work is the proof. Write it in 3 or 4 lines and bring it on Thursday.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can break a wrong greedy with a small test.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write an exchange proof in three steps.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can name the derived key in a problem before I write the sort.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when to sort intervals by end and when to sort by start.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a comparator that uses <code class="notranslate">&lt;</code> and never <code class="notranslate">&lt;=</code>.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>"It passed the sample" used as a proof. Ask for the swap, or for a try to break it.</li>
+<li>A comparator with <code class="notranslate">&lt;=</code>. This breaks the rules of <code class="notranslate">sort</code> and can crash the program.</li>
+<li>A ratio compared with integer division. Use multiplication, with <code class="notranslate">long long</code> when the numbers are large.</li>
+<li>Wrong treatment of touching ends. Read the statement each time: is touching allowed or not?</li>
+<li>In LC 56, replacing the end with the new end. The old end may be larger, as in <code class="notranslate">[1, 10] [2, 3]</code>.</li>
+<li>In CSES 2168, forgetting the case of equal starts.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Many students know the answer to a greedy but cannot say why. In the lab, mark the proof before the code.</li>
+<li>812C joins week 5 and week 6. It is the best Extra problem for a student who wants only one.</li>
+<li>Rows marked "not checked" are tags only. The TA should read the editorials before helping.</li>
+<li>597B is solved in class, so it is not on the home list and does not count.</li>
+<li>The LeetCode Extra rows this week are both Easy. The week's pool has only two Medium problems, and both are in the Core.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Shorten idea 2 to the sentence "moving person <code class="notranslate">i</code> changes the total by <code class="notranslate">a - b</code>" and the comparator.</li>
+<li>Do not skip idea 1. The class task needs its proof.</li>
+<li>For a weaker group, give the comparison <code class="notranslate">t1 * w2 &lt; t2 * w1</code> and ask only for the proof and the code.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

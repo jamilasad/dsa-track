@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 09 — Recursion and the call stack · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W09.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W09</div>
+<div class="weeknav"><a href="W08.html">← Week 8</a><a href="../contests/C09.html">Thursday contest 9</a><a href="../Task_List.html">Task list</a><a href="W10.html">Week 10 →</a></div>
+<main>
+<h1>CSE-2322 · Week 09 — Recursion and the call stack</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>trace a recursive function on paper, one box for each call, down to the base case and back up</li>
+<li>write a recursive function by trusting a smaller call, then finding the base case</li>
+<li>say how many calls a function makes, and why plain Fibonacci is slow</li>
+<li>solve Tower of Hanoi and count its moves</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Link to last week: every function call goes on a stack</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: trace <code class="notranslate">fact(4)</code> with boxes</td>
+</tr>
+<tr>
+<td>30–55</td>
+<td>Idea 2: write a function by trusting the smaller call</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Idea 3: two calls in one function — Fibonacci, then Hanoi</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — Trace first (20 min).</strong> Draw one box for each call. Put the new box under the box that called it. Mark the <code class="notranslate">if</code> line true or false. Draw an arrow down for the call. Draw an arrow up for the value that comes back.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">fact</span>(<span class="pl-k">int</span> n) {
+    <span class="pl-k">if</span> (n == <span class="pl-c1">0</span>) <span class="pl-k">return</span> <span class="pl-c1">1</span>;
+    <span class="pl-k">int</span> a = <span class="pl-c1">fact</span>(n - <span class="pl-c1">1</span>);
+    <span class="pl-k">return</span> a * n;
+}</pre></div>
+<p>For <code class="notranslate">fact(4)</code> there are 5 boxes: 4, 3, 2, 1, 0. The values come back as 1, 1, 2, 6, 24. No box can finish before the box under it. The last call finishes first. This is the stack from week 8.</p>
+<p>Then show that the place of the print line decides the order:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">down</span>(<span class="pl-k">int</span> n) {          <span class="pl-c"><span class="pl-c">//</span> prints n ... 1</span>
+    <span class="pl-k">if</span> (n == <span class="pl-c1">0</span>) <span class="pl-k">return</span>;
+    cout &lt;&lt; n &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+    <span class="pl-c1">down</span>(n - <span class="pl-c1">1</span>);
+}
+
+<span class="pl-k">void</span> <span class="pl-en">up</span>(<span class="pl-k">int</span> n) {            <span class="pl-c"><span class="pl-c">//</span> prints 1 ... n</span>
+    <span class="pl-k">if</span> (n == <span class="pl-c1">0</span>) <span class="pl-k">return</span>;
+    <span class="pl-c1">up</span>(n - <span class="pl-c1">1</span>);
+    cout &lt;&lt; n &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+}</pre></div>
+<p><strong>Idea 2 — Trust the smaller call (25 min).</strong> Use the same four steps every time. The example is the sum of the first <code class="notranslate">n</code> numbers of an array.</p>
+<ol>
+<li>Say what the function gives: "<code class="notranslate">sum(a, n)</code> gives the sum of the first <code class="notranslate">n</code> numbers."</li>
+<li>Find the smaller call to trust: <code class="notranslate">sum(a, n - 1)</code>.</li>
+<li>Use it to build the answer: add <code class="notranslate">a[n - 1]</code>.</li>
+<li>Find the base case last. Follow the call down until it breaks. <code class="notranslate">sum(a, 0)</code> has no numbers, so it gives 0.</li>
+</ol>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">sum</span>(<span class="pl-k">int</span> a[], <span class="pl-k">int</span> n) {
+    <span class="pl-k">if</span> (n == <span class="pl-c1">0</span>) <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+    <span class="pl-k">return</span> <span class="pl-c1">sum</span>(a, n - <span class="pl-c1">1</span>) + a[n - <span class="pl-c1">1</span>];
+}</pre></div>
+<p>Ways to make the input smaller: <code class="notranslate">n - 1</code>, <code class="notranslate">n / 2</code>, <code class="notranslate">n / 10</code>, or move both ends in.</p>
+<p><strong>Idea 3 — Two calls (20 min).</strong> Draw the calls of <code class="notranslate">fib(4)</code>. The drawing is a tree. Show that <code class="notranslate">fib(2)</code> is computed twice. <code class="notranslate">fib(4)</code> makes 9 calls. <code class="notranslate">fib(20)</code> makes 21891 calls.</p>
+<p>Then Tower of Hanoi. To move <code class="notranslate">n</code> disks from A to C: move <code class="notranslate">n - 1</code> disks to B, move the big disk to C, move the <code class="notranslate">n - 1</code> disks from B to C.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">hanoi</span>(<span class="pl-k">int</span> n, <span class="pl-k">char</span> from, <span class="pl-k">char</span> to, <span class="pl-k">char</span> other) {
+    <span class="pl-k">if</span> (n == <span class="pl-c1">0</span>) <span class="pl-k">return</span>;
+    <span class="pl-c1">hanoi</span>(n - <span class="pl-c1">1</span>, from, other, to);
+    cout &lt;&lt; from &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> -&gt; <span class="pl-pds">"</span></span> &lt;&lt; to &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    <span class="pl-c1">hanoi</span>(n - <span class="pl-c1">1</span>, other, to, from);
+}</pre></div>
+<p><code class="notranslate">hanoi(3, 'A', 'C', 'B')</code> prints 7 moves. In general there are 2^n − 1 moves.</p>
+<h2>3 · Class task</h2>
+<p><strong>Largest number in an array, by recursion.</strong> Write <code class="notranslate">int largest(int a[], int n)</code>. It returns the largest of the first <code class="notranslate">n</code> numbers, with <code class="notranslate">n &gt;= 1</code>. Loops are not allowed inside the function.</p>
+<ol>
+<li>On paper, write what <code class="notranslate">largest(a, n)</code> gives and which smaller call you trust.</li>
+<li>On paper, trace <code class="notranslate">largest</code> on <code class="notranslate">4 9 2 7</code>. Draw every box and every value that comes back.</li>
+<li>Write the code. Print <code class="notranslate">n</code> when a call starts, and print the value when it returns.</li>
+<li>Compare the output with your drawing.</li>
+</ol>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>the drawing has 4 boxes, and the values come back as 4, 9, 9, 9</li>
+<li>the program gives 9 for <code class="notranslate">4 9 2 7</code>, and is right for <code class="notranslate">n = 1</code> and for all-negative numbers</li>
+<li>the function has no loop and no global variable</li>
+<li>the student can point to the base case and say why the calls always reach it</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See <a href="../contests/C09.html">contests/C09.md</a>.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W09-T1 · Count digits by recursion (below)</td>
+<td>own</td>
+<td>Cut a number with n / 10; choose the right base case</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W09-T2 · Factorial and Fibonacci, loop and recursion (below)</td>
+<td>own</td>
+<td>Compare both forms; count the calls</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W09-T3 · Tower of Hanoi with a move count (below)</td>
+<td>own</td>
+<td>Two recursive calls; trust the smaller call</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/fibonacci-number/" rel="nofollow">LC 509 · Fibonacci Number</a></td>
+<td>Easy</td>
+<td>Two recursive calls and two base cases</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/power-of-two/" rel="nofollow">LC 231 · Power of Two</a></td>
+<td>Easy</td>
+<td>Recursion on n / 2; edge cases 0 and negative</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/799/A" rel="nofollow">799A · Carrot Cakes</a></td>
+<td>1100</td>
+<td>tags: brute force, implementation (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1333/B" rel="nofollow">1333B · Kind Anton</a></td>
+<td>1100</td>
+<td>tags: greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/n-th-tribonacci-number/" rel="nofollow">LC 1137 · N-th Tribonacci Number</a></td>
+<td>Easy</td>
+<td>Three recursive calls; save answers to avoid repeated work</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/find-greatest-common-divisor-of-array/" rel="nofollow">LC 1979 · Find Greatest Common Divisor of Array</a></td>
+<td>Easy</td>
+<td>Euclid's gcd by recursion</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W09-T4 · The Ackermann function (below)</td>
+<td>own</td>
+<td>Follow a recursive definition exactly; see fast growth</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1729/C" rel="nofollow">1729C · Jumping on Tiles</a></td>
+<td>1100</td>
+<td>tags: constructive algorithms, strings (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2184/C" rel="nofollow">2184C · Huge Pile</a></td>
+<td>1100</td>
+<td>tags: binary search, dfs and similar, dp, graphs, math (not checked)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2043/B" rel="nofollow">2043B · Digits</a></td>
+<td>1100</td>
+<td>tags: math, number theory (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces rows are the rating track. They need not match this week's topic. Their tags come from Codeforces and nobody has checked them.</p>
+<h3>The own tasks</h3>
+<p><strong>DS-W09-T1 · Count digits.</strong> Write <code class="notranslate">int digits(int n)</code> for <code class="notranslate">n &gt;= 0</code>. It returns how many digits <code class="notranslate">n</code> has. Use recursion and no loop. Trace <code class="notranslate">digits(2026)</code> on paper with boxes.<br>
+Check: <code class="notranslate">digits(2026)</code> is 4, <code class="notranslate">digits(7)</code> is 1, <code class="notranslate">digits(0)</code> is 1.</p>
+<p><strong>DS-W09-T2 · Factorial and Fibonacci, two ways.</strong> Write each one with a loop and with recursion. Use <code class="notranslate">long long</code>. Take <code class="notranslate">fib(0) = 0</code> and <code class="notranslate">fib(1) = 1</code>. Add a counter that goes up by 1 at the start of every recursive <code class="notranslate">fib</code> call. Print the counter for <code class="notranslate">n = 5, 10, 20, 30</code>. Write two sentences on what you see.<br>
+Check: <code class="notranslate">fact(10)</code> is 3628800. <code class="notranslate">fib(10)</code> is 55, with 177 calls. <code class="notranslate">fib(20)</code> is 6765, with 21891 calls.</p>
+<p><strong>DS-W09-T3 · Tower of Hanoi.</strong> Read <code class="notranslate">n</code>. Print every move, then print the number of moves. Draw the boxes for <code class="notranslate">n = 2</code> on paper before you run it.<br>
+Check: <code class="notranslate">n = 2</code> prints <code class="notranslate">A -&gt; B</code>, <code class="notranslate">A -&gt; C</code>, <code class="notranslate">B -&gt; C</code>, then 3. <code class="notranslate">n = 10</code> has 1023 moves.</p>
+<p><strong>DS-W09-T4 · The Ackermann function.</strong> For <code class="notranslate">m, n &gt;= 0</code>:</p>
+<ul>
+<li>if <code class="notranslate">m == 0</code>, the value is <code class="notranslate">n + 1</code></li>
+<li>if <code class="notranslate">m &gt; 0</code> and <code class="notranslate">n == 0</code>, the value is <code class="notranslate">A(m - 1, 1)</code></li>
+<li>otherwise, the value is <code class="notranslate">A(m - 1, A(m, n - 1))</code></li>
+</ul>
+<p>Write it. Count the calls. Trace <code class="notranslate">A(1, 2)</code> on paper. Do not go above <code class="notranslate">m = 3</code>, because the calls grow very fast.<br>
+Check: <code class="notranslate">A(1, 2)</code> is 4, <code class="notranslate">A(2, 3)</code> is 9, <code class="notranslate">A(3, 3)</code> is 61.</p>
+<h3>Short hints for the LeetCode rows</h3>
+<ul>
+<li><strong>LC 509:</strong> write it by recursion first. Then write it with two variables and a loop.</li>
+<li><strong>LC 231:</strong> if <code class="notranslate">n</code> is even, ask the same question about <code class="notranslate">n / 2</code>. Take care with 0 and negative numbers.</li>
+<li><strong>LC 1137:</strong> it is Fibonacci with three terms. Plain recursion may be too slow. Save each answer in an array, or use a loop.</li>
+<li><strong>LC 1979:</strong> find the smallest and the largest number. Then use <code class="notranslate">gcd(a, b) = gcd(b, a % b)</code>, with <code class="notranslate">gcd(a, 0) = a</code>.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can trace <code class="notranslate">fact(4)</code> with boxes and show each value coming back.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what my function gives before I write its code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the base case and say why the calls reach it.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why recursive Fibonacci makes so many calls.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write Tower of Hanoi without looking at notes.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>There is no base case, or the call jumps over it. The program crashes when the stack is full. Ask the student to trace the last three calls.</li>
+<li>The student makes the call but does not use its value: <code class="notranslate">fact(n - 1);</code> alone on a line.</li>
+<li>The student writes <code class="notranslate">return</code> in the base case only. The other path then returns garbage. Compile with <code class="notranslate">-Wall</code> to see the warning.</li>
+<li><code class="notranslate">digits(0)</code> gives 0. The base case must be <code class="notranslate">n &lt; 10</code>, not <code class="notranslate">n == 0</code>.</li>
+<li>In <code class="notranslate">largest</code>, the student uses 0 as the first best value. This fails on all-negative numbers.</li>
+<li>In Hanoi, the student mixes up the last two pegs. Say it aloud: "from, to, other".</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Look at the drawing before the code. A student who cannot trace will guess.</li>
+<li>When a student is stuck, ask: "What does the function give for the smaller input?" Do not show the code.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Show Hanoi on the board and leave its code for home (T3).</li>
+<li>Keep the trace of <code class="notranslate">fact(4)</code> and the class task. Do not cut them.</li>
+<li>Lab Test 2 is next week. It covers stack, queue and recursion. Tell students today.</li>
+</ul>
+<p><strong>Sources.</strong> T1 comes from workbook row 132. T2, T3 and T4 come from row 133. More practice, not counted: Assiut Sheet G (Basic Recursion), problems A to T.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

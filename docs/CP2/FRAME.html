@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CP2 frame — CSE-2430 Competitive Programming 2 · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/FRAME.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP2/00_Course_Plan.html">CP2</a> / FRAME</div>
+
+<main>
+<h1>CP2 frame — CSE-2430 Competitive Programming 2</h1>
+<p><strong>This build is the new version, placed in semester 5, after Data Structures and Algorithms.</strong> 1 credit, 2 hours a week. Because the algorithms are already taught, CP2 does not re-teach linked lists, recursion, stacks, sorting, DP or graph algorithms. It practises them under a clock and prepares students for technical interviews.</p>
+<p><strong>Band:</strong> Codeforces <strong>1400 → 1600</strong>. 1300 and 1400 are the Core. 1500 and 1600 are Extra (the A+ part). A weaker cohort can run the course on the Core alone.<br>
+<strong>LeetCode:</strong> about 50 counted, mostly Medium, 11 Hard. The Hard ones are always Extra.<br>
+<strong>Two tracks, kept apart on purpose:</strong> Codeforces is the rating gate (ad-hoc thinking under a clock). LeetCode is the topic spine (pattern recall, the interview skill).<br>
+<strong>What it hands on:</strong> a student who solves a 1400 and can pass a technical interview.</p>
+<p>What arrives at each rating, from Jamil's code reading (<code class="notranslate">_shared/sources/CONCEPT_ROADMAP.md</code> §3): 1400 difference array, offline precomputation, the first real DFS · 1500 binary search on the answer, canonical form as a map key · 1600 union-find read backwards, BFS on a graph that is never stored. <code class="notranslate">_shared/sources/bands/band_1300.md … band_1600.md</code> have 22 code-read problems each with the core idea; use them for worked examples in class.</p>
+<p>Older material for reference only: <code class="notranslate">_shared/sources/CP2_AU26_PLAN_v1.md</code> (the Autumn 2026 plan, written for a weaker semester-4 cohort).</p>
+<h2>Weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Contest discipline: reading limits, a complexity budget, fast input, a re-entry test</td>
+<td>Arrays and hashing warm-up on LeetCode</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prefix sums and difference arrays</td>
+<td>The 1400 skill</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Two pointers and the sliding window</td>
+<td>Hard: LC 76, LC 239</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Monotonic stack and deque; stack and queue design</td>
+<td>Hard: LC 84, LC 42</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Binary search on the answer</td>
+<td>The 1500 skill. Hard: LC 4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Greedy with a proof; sorting by a derived key; intervals</td>
+<td></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Number theory for contests: modular inverse, nCr, using a sieve</td>
+<td></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Mid contest</td>
+<td>1300, 1300, 1400. Home list is 8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>DFS and BFS on grids and on graphs that are never stored</td>
+<td>Hard: LC 127</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Union-find; offline queries read backwards</td>
+<td>The 1600 skill. Hard: LC 778</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Shortest paths: multi-source BFS, 0-1 BFS, Dijkstra</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>DP 1: one-dimensional patterns, knapsack, LIS</td>
+<td>Hard: LC 312</td>
+</tr>
+<tr>
+<td>13</td>
+<td>DP 2: grids and strings; a first bitmask DP</td>
+<td>Hard: LC 329, LC 115</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Heaps and top-K, tries, bit tricks; interview craft</td>
+<td>Hard: LC 295, LC 212. Mock interviews start</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Backtracking and enumeration; mock interviews; final contest</td>
+<td>Final contest: 1300, 1400, 1400, 1500</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hard titles: 76 Minimum Window Substring · 239 Sliding Window Maximum · 84 Largest Rectangle in Histogram · 42 Trapping Rain Water · 4 Median of Two Sorted Arrays · 127 Word Ladder · 778 Swim in Rising Water · 312 Burst Balloons · 329 Longest Increasing Path in a Matrix · 115 Distinct Subsequences · 295 Find Median from Data Stream · 212 Word Search II.</p>
+<h2>Slots each week</h2>
+<p>16 = <strong>4 contest + 12 home</strong>. Home: <strong>6 ladder</strong> (<code class="notranslate">Wnn_home.csv</code>: 3 at 1300–1400 as Core, 3 at 1500–1600 as Extra; where tags match the week's topic, prefer those rows) + <strong>4 leetcode</strong> (<code class="notranslate">leetcode_pool.csv</code>, your week's rows, plus the Hard ones named above for your week; if your week has fewer than 4, add a well-known NeetCode Medium on the week's topic and list it in your hand-back) + <strong>2 topic</strong> (CSES problem set or Codeforces EDU, by name and section; give a link only if you are sure of it).<br>
+<strong>Core = 4 contest + 3 ladder + 2 leetcode + 1 topic. Extra = the other 6.</strong><br>
+Week 8: home list is 8 (4 core, 4 extra).</p>
+<h2>Marks (the syllabus header: attendance 10, class test and assignment 40, mid-term 20, final 30)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td>15</td>
+<td>13 contests, best 10, 1.5 each</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td>15</td>
+<td>1 a week, read on Sunday night: Codeforces from the handle, LeetCode by profile check and a viva spot-check</td>
+</tr>
+<tr>
+<td>Mock interview</td>
+<td>10</td>
+<td>weeks 14–15: one problem solved aloud, one explained</td>
+</tr>
+<tr>
+<td>Mid contest</td>
+<td>20</td>
+<td>week 8: 1300, 1300, 1400</td>
+</tr>
+<tr>
+<td>Final contest</td>
+<td>30</td>
+<td>week 15 or finals: 1300, 1400, 1400, 1500</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Flags for Jamil: the official CLO2 says "Codeforces 1200-rated"; this version aims at 1400 and needs approval. The syllabus's lab-pattern table disagrees with its own header (it prints 10 / 60 / 30). The move to semester 5 is not approved yet.</p>
+<h2>Who does what</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Session</th>
+<th>Chunk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">lead</code></td>
+<td><code class="notranslate">00_Course_Plan.md</code>, <code class="notranslate">Lab_Manual.md</code>, <code class="notranslate">Mock_Interview_Guide.md</code>, and <code class="notranslate">Spring_2027_Bridge.md</code> (one page: how to run this course for the cohort that takes it in semester 4 in Spring 2027 without the ladder behind them — Core only, which weeks need a reteach first)</td>
+</tr>
+<tr>
+<td><code class="notranslate">w01-02</code> … <code class="notranslate">w13-14</code></td>
+<td>Two weeks each: <code class="notranslate">weeks/Wnn.md</code> + <code class="notranslate">weeks/Wnn.json</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">w15</code></td>
+<td>Week 15, plus <code class="notranslate">Exam_Bank.md</code>: two mid sets and two final sets from unused rows of <code class="notranslate">W08_home.csv</code> and <code class="notranslate">W15_home.csv</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">contests</code></td>
+<td><code class="notranslate">contests/C01 … C15</code> (<code class="notranslate">.md</code> + <code class="notranslate">.json</code>), 4 problems each from <code class="notranslate">Wnn_contest.csv</code> (two at 1300, then 1400, then 1400 or 1500), and <code class="notranslate">contests/TA_Guide.md</code></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

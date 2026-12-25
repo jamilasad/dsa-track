@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 3,
+ "topic": "Brute force enumeration: fix one variable, loop the other",
+ "band": "800-900",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "378A",
+   "title": "Playing with Dice",
+   "url": "https://codeforces.com/problemset/problem/378/A",
+   "rating": "800",
+   "trains": "Enumerate the six faces, comparing absolute distance to each player",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "711A",
+   "title": "Bus to Udayland",
+   "url": "https://codeforces.com/problemset/problem/711/A",
+   "rating": "800",
+   "trains": "Scan each five-seat row for two adjacent free seats, stop immediately",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1097A",
+   "title": "Gennady and a Card Game",
+   "url": "https://codeforces.com/problemset/problem/1097/A",
+   "rating": "800",
+   "trains": "Compare two-character tokens field by field over a small list",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "935A",
+   "title": "Fafa and his Company",
+   "url": "https://codeforces.com/problemset/problem/935/A",
+   "rating": "800",
+   "trains": "Leaders must divide the rest, so count divisors of n below n",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1015A",
+   "title": "Points in Segments",
+   "url": "https://codeforces.com/problemset/problem/1015/A",
+   "rating": "800",
+   "trains": "Mark covered positions in a boolean array, then list the unmarked",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1560A",
+   "title": "Dislike of Threes",
+   "url": "https://codeforces.com/problemset/problem/1560/A",
+   "rating": "800",
+   "trains": "Precompute the filtered sequence once, then answer queries by index",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1230A",
+   "title": "Dawid and Bags of Candies",
+   "url": "https://codeforces.com/problemset/problem/1230/A",
+   "rating": "800",
+   "trains": "Enumerate all subsets of four bags for an equal split",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "894A",
+   "title": "QAQ",
+   "url": "https://codeforces.com/problemset/problem/894/A",
+   "rating": "800",
+   "trains": "Keep running counts of Q and QA to count QAQ subsequences",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1512B",
+   "title": "Almost Rectangle",
+   "url": "https://codeforces.com/problemset/problem/1512/B",
+   "rating": "800",
+   "trains": "Case-split on whether the two stars share row, column, or neither",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1808A",
+   "title": "Lucky Numbers",
+   "url": "https://codeforces.com/problemset/problem/1808/A",
+   "rating": "900",
+   "trains": "tags: brute force, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1823B",
+   "title": "Sort with Step",
+   "url": "https://codeforces.com/problemset/problem/1823/B",
+   "rating": "900",
+   "trains": "tags: brute force, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1559B",
+   "title": "Mocha and Red and Blue",
+   "url": "https://codeforces.com/problemset/problem/1559/B",
+   "rating": "900",
+   "trains": "tags: dp, greedy (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

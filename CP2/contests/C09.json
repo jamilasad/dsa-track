@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 9,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1675D",
+   "title": "Vertical Paths",
+   "url": "https://codeforces.com/problemset/problem/1675/D",
+   "rating": "1300",
+   "trains": "tags: graphs, implementation, trees (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1065B",
+   "title": "Vasya and Isolated Vertices",
+   "url": "https://codeforces.com/problemset/problem/1065/B",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, graphs (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "546C",
+   "title": "Soldier and Cards",
+   "url": "https://codeforces.com/problemset/problem/546/C",
+   "rating": "1400",
+   "trains": "tags: brute force, dfs and similar, games (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1851E",
+   "title": "Nastya and Potions",
+   "url": "https://codeforces.com/problemset/problem/1851/E",
+   "rating": "1500",
+   "trains": "tags: dfs and similar, dp, graphs, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

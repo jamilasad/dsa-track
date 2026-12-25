@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 11,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "864A",
+   "title": "Fair Game",
+   "url": "https://codeforces.com/problemset/problem/864/A",
+   "rating": "1000",
+   "trains": "Count how often each value appears",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "652B",
+   "title": "z-sort",
+   "url": "https://codeforces.com/problemset/problem/652/B",
+   "rating": "1000",
+   "trains": "Sort, then rearrange",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "939B",
+   "title": "Hamster Farm",
+   "url": "https://codeforces.com/problemset/problem/939/B",
+   "rating": "1000",
+   "trains": "Compare remainders",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "849A",
+   "title": "Odds and Ends",
+   "url": "https://codeforces.com/problemset/problem/849/A",
+   "rating": "1000",
+   "trains": "A parity argument",
+   "source": "code-read bank"
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 03 — Brute force enumeration: fix one variable, loop the other · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W03.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W03</div>
+<div class="weeknav"><a href="W02.html">← Week 2</a><a href="../contests/C03.html">Thursday contest 3</a><a href="../Task_List.html">Task list</a><a href="W04.html">Week 4 →</a></div>
+<main>
+<h1>CSE-1230 · Week 03 — Brute force enumeration: fix one variable, loop the other</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can read the limits and say how many steps a program may take.<br>
+They can list every candidate with a loop and test each one.<br>
+They can remove one loop by calculating the last variable instead of searching for it.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Two students explain one Week 2 solve each. Fix one common mistake on the board</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Idea 1: read the limits first</td>
+</tr>
+<tr>
+<td>25–45</td>
+<td>Idea 2: try every candidate, stop early</td>
+</tr>
+<tr>
+<td>45–70</td>
+<td>Idea 3: fix one variable, calculate the other</td>
+</tr>
+<tr>
+<td>70–110</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Show one good solution. Give out the home list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — Read the limits first (15 min).</strong> About 10^8 simple steps fit in one second. Count the steps before writing code. If there are <code class="notranslate">t</code> tests, multiply by <code class="notranslate">t</code>.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Limit on n</th>
+<th>One loop</th>
+<th>Two loops, n × n</th>
+<th>Three loops, n × n × n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ask first: "n is 1,000 and there are 1,000 tests. Do two loops fit?" (No. That is 10^9 steps.)</p>
+<p><strong>Idea 2 — Try every candidate, stop early (20 min).</strong> Example: given an array, is there a pair of different positions with sum <code class="notranslate">s</code>? The candidates are all pairs <code class="notranslate">i &lt; j</code>. Start <code class="notranslate">j</code> at <code class="notranslate">i + 1</code>, so no pair is checked twice.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> found = <span class="pl-c1">false</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n &amp;&amp; !found; i++) {
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = i + <span class="pl-c1">1</span>; j &lt; n; j++) {
+        <span class="pl-k">if</span> (a[i] + a[j] == s) {
+            found = <span class="pl-c1">true</span>;
+            <span class="pl-k">break</span>;
+        }
+    }
+}</pre></div>
+<p>Point out that <code class="notranslate">break</code> leaves only the inner loop. The test <code class="notranslate">!found</code> stops the outer loop.</p>
+<p><strong>Idea 3 — Fix one variable, calculate the other (25 min).</strong> Example: count the pairs <code class="notranslate">x ≥ 0, y ≥ 0</code> with <code class="notranslate">3x + 5y = n</code>. Write two loops first. Then ask: "If I know x, do I need to search for y?" No. <code class="notranslate">y = (n - 3x) / 5</code>, when the division is exact.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> ways = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> x = <span class="pl-c1">0</span>; <span class="pl-c1">3</span> * x &lt;= n; x++) {
+    <span class="pl-k">int</span> rest = n - <span class="pl-c1">3</span> * x;
+    <span class="pl-k">if</span> (rest % <span class="pl-c1">5</span> == <span class="pl-c1">0</span>) ways++;
+}</pre></div>
+<p>For <code class="notranslate">n = 15</code> the answer is 2: <code class="notranslate">(0, 3)</code> and <code class="notranslate">(5, 0)</code>. Trace it on the board. One loop is gone, so a much larger <code class="notranslate">n</code> now fits.</p>
+<h2>3 · Class task</h2>
+<p><strong>CP1-W03 class task: Paying with notes.</strong> There are notes of 5, 10 and 20 taka. In how many ways can you pay exactly <code class="notranslate">n</code> taka? Only the number of each note matters, not the order.</p>
+<p>Input: <code class="notranslate">t</code> tests (<code class="notranslate">t ≤ 100</code>), then one <code class="notranslate">n</code> on each line (<code class="notranslate">1 ≤ n ≤ 2000</code>). Output: one number for each test.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0</td>
+</tr>
+<tr>
+<td>20</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>10201</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>All four sample answers are right.</li>
+<li>The code has two loops for the notes, not three. The number of 5-taka notes is calculated.</li>
+<li>The student says the number of steps in the worst case: about 10,000 for one test and about 1,000,000 for all tests.</li>
+</ol>
+<p>Mark it at the desk. A student with three loops and right answers is halfway. Ask them which loop is not needed.</p>
+<p>Solution for the teacher:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> t;
+    cin &gt;&gt; t;
+    <span class="pl-k">while</span> (t--) {
+        <span class="pl-k">int</span> n;
+        cin &gt;&gt; n;
+        <span class="pl-k">int</span> ways = <span class="pl-c1">0</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> a = <span class="pl-c1">0</span>; <span class="pl-c1">20</span> * a &lt;= n; a++) {
+            <span class="pl-k">for</span> (<span class="pl-k">int</span> b = <span class="pl-c1">0</span>; <span class="pl-c1">20</span> * a + <span class="pl-c1">10</span> * b &lt;= n; b++) {
+                <span class="pl-k">int</span> rest = n - <span class="pl-c1">20</span> * a - <span class="pl-c1">10</span> * b;
+                <span class="pl-k">if</span> (rest % <span class="pl-c1">5</span> == <span class="pl-c1">0</span>) ways++;
+            }
+        }
+        cout &lt;&lt; ways &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C03.md.</p>
+<h2>5 · Home task list</h2>
+<p>Do the Core rows first. For "not checked" rows only the Codeforces tags are known, and tags are sometimes wrong. The code-read rows show the main idea in the last column, so try the problem before you read it.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/378/A" rel="nofollow">378A Playing with Dice</a></td>
+<td>800</td>
+<td>Enumerate the six faces, comparing absolute distance to each player</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/711/A" rel="nofollow">711A Bus to Udayland</a></td>
+<td>800</td>
+<td>Scan each five-seat row for two adjacent free seats, stop immediately</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1097/A" rel="nofollow">1097A Gennady and a Card Game</a></td>
+<td>800</td>
+<td>Compare two-character tokens field by field over a small list</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/935/A" rel="nofollow">935A Fafa and his Company</a></td>
+<td>800</td>
+<td>Leaders must divide the rest, so count divisors of n below n</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1015/A" rel="nofollow">1015A Points in Segments</a></td>
+<td>800</td>
+<td>Mark covered positions in a boolean array, then list the unmarked</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1560/A" rel="nofollow">1560A Dislike of Threes</a></td>
+<td>800</td>
+<td>Precompute the filtered sequence once, then answer queries by index</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1230/A" rel="nofollow">1230A Dawid and Bags of Candies</a></td>
+<td>800</td>
+<td>Enumerate all subsets of four bags for an equal split</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/894/A" rel="nofollow">894A QAQ</a></td>
+<td>800</td>
+<td>Keep running counts of Q and QA to count QAQ subsequences</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1512/B" rel="nofollow">1512B Almost Rectangle</a></td>
+<td>800</td>
+<td>Case-split on whether the two stars share row, column, or neither</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1808/A" rel="nofollow">1808A Lucky Numbers</a></td>
+<td>900</td>
+<td>tags: brute force, implementation (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1823/B" rel="nofollow">1823B Sort with Step</a></td>
+<td>900</td>
+<td>tags: brute force, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1559/B" rel="nofollow">1559B Mocha and Red and Blue</a></td>
+<td>900</td>
+<td>tags: dp, greedy (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can look at the limits and say if two loops fit in the time.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a loop over all pairs <code class="notranslate">i &lt; j</code> without checking a pair twice.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can remove a loop by calculating the last variable.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can stop a search as soon as the answer is known.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain each of my Core solutions without looking at notes.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Forgetting <code class="notranslate">t</code> when counting steps.</li>
+<li>Starting <code class="notranslate">j</code> at 0, so each pair is counted twice and a position is paired with itself.</li>
+<li>Using <code class="notranslate">break</code> and expecting both loops to stop.</li>
+<li>Dividing without checking <code class="notranslate">%</code> first.</li>
+<li>Not setting the counter or flag back to its start value for each new test.</li>
+<li>Looping over positions when the values are the real candidates.</li>
+</ul>
+<p><strong>Watch</strong></p>
+<ul>
+<li>Some students cannot trace a nested loop yet. Ask them to write <code class="notranslate">i</code> and <code class="notranslate">j</code> in a table for <code class="notranslate">n = 4</code>.</li>
+<li>Before a student types, ask: "What are the candidates, and how many are there?"</li>
+<li>In 935A the plain loop is enough. Do not teach the loop to √n now. It comes in Week 7.</li>
+<li>In 1230A four loops with values 0 and 1 are enough. Bitmasks come in Week 14.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Cut Idea 2 to ten minutes. Keep Idea 3 and the class task.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

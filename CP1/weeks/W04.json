@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 4,
+ "topic": "Frequency counting: array as a counter, map, set",
+ "band": "900",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1296B",
+   "title": "Food Buying",
+   "url": "https://codeforces.com/problemset/problem/1296/B",
+   "rating": "900",
+   "trains": "Simulate a shrinking process; it ends fast",
+   "source": "code-read band"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1679A",
+   "title": "AvtoBus",
+   "url": "https://codeforces.com/problemset/problem/1679/A",
+   "rating": "900",
+   "trains": "tags: brute force, greedy, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1742C",
+   "title": "Stripes",
+   "url": "https://codeforces.com/problemset/problem/1742/C",
+   "rating": "900",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1607B",
+   "title": "Odd Grasshopper",
+   "url": "https://codeforces.com/problemset/problem/1607/B",
+   "rating": "900",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "567A",
+   "title": "Lineland Mail",
+   "url": "https://codeforces.com/problemset/problem/567/A",
+   "rating": "900",
+   "trains": "tags: greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1606A",
+   "title": "AB Balance",
+   "url": "https://codeforces.com/problemset/problem/1606/A",
+   "rating": "900",
+   "trains": "tags: strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1665B",
+   "title": "Array Cloning Technique",
+   "url": "https://codeforces.com/problemset/problem/1665/B",
+   "rating": "900",
+   "trains": "tags: constructive algorithms, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1714A",
+   "title": "Everyone Loves to Sleep",
+   "url": "https://codeforces.com/problemset/problem/1714/A",
+   "rating": "900",
+   "trains": "tags: implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1555A",
+   "title": "PizzaForces",
+   "url": "https://codeforces.com/problemset/problem/1555/A",
+   "rating": "900",
+   "trains": "tags: brute force, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1833B",
+   "title": "Restore the Weather",
+   "url": "https://codeforces.com/problemset/problem/1833/B",
+   "rating": "900",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1771A",
+   "title": "Hossam and Combinatorics",
+   "url": "https://codeforces.com/problemset/problem/1771/A",
+   "rating": "900",
+   "trains": "tags: combinatorics, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1709B",
+   "title": "Also Try Minecraft",
+   "url": "https://codeforces.com/problemset/problem/1709/B",
+   "rating": "900",
+   "trains": "tags: data structures, dp, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

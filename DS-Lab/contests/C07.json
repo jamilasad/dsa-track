@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 7,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1797B",
+   "title": "Li Hua and Pattern",
+   "url": "https://codeforces.com/problemset/problem/1797/B",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1997C",
+   "title": "Even Positions",
+   "url": "https://codeforces.com/problemset/problem/1997/C",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, data structures, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1702C",
+   "title": "Train and Queries",
+   "url": "https://codeforces.com/problemset/problem/1702/C",
+   "rating": "1100",
+   "trains": "tags: data structures, greedy (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

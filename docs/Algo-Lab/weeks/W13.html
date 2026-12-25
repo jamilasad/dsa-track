@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 13 — Graham scan · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W13.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W13</div>
+<div class="weeknav"><a href="W12.html">← Week 12</a><a href="../contests/C13.html">Thursday contest 13</a><a href="../Task_List.html">Task list</a><a href="W14.html">Week 14 →</a></div>
+<main>
+<h1>CSE-2422 · Week 13 — Graham scan</h1>
+<blockquote>
+<p><strong>Open question for Jamil:</strong> computational geometry is not clearly required by the syllabus. The week is kept as in the lab plan. It is marked here.</p>
+</blockquote>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can use the cross product to tell a left turn from a right turn.<br>
+A student can write Graham scan from a blank file.<br>
+A student can handle collinear points, duplicate points and fewer than three points.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>The problem. Put nails on a board. Stretch a rubber band around them. The band is the convex hull.</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: the cross product.</td>
+</tr>
+<tr>
+<td>30–60</td>
+<td>Idea 2: Graham scan by hand on six points. Draw it before typing it.</td>
+</tr>
+<tr>
+<td>60–75</td>
+<td>Idea 3: the edge cases. Then type the code.</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Cost. Sorting is O(n log n). The scan is O(n), because each point is pushed once and popped at most once.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 · Which way do we turn?</strong> For points a, b, c compute<br>
+<code class="notranslate">(b.x-a.x)*(c.y-a.y) - (b.y-a.y)*(c.x-a.x)</code>.<br>
+Positive means left turn. Negative means right turn. Zero means the three points are on one line. We use only integers, so there is no rounding error.</p>
+<p><strong>Idea 2 · The scan.</strong> Points: (0,0), (4,0), (2,1), (4,3), (0,3), (2,0).<br>
+Start at the lowest point (0,0). If two points are lowest, take the left one.<br>
+Sort the others by angle around it. On the same angle, the nearer point comes first.<br>
+Order: (2,0), (4,0), (2,1), (4,3), (0,3).</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>New point</th>
+<th>Popped</th>
+<th>Stack after the step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(2,0)</td>
+<td>none</td>
+<td>(0,0) (2,0)</td>
+</tr>
+<tr>
+<td>(4,0)</td>
+<td>(2,0), straight line</td>
+<td>(0,0) (4,0)</td>
+</tr>
+<tr>
+<td>(2,1)</td>
+<td>none</td>
+<td>(0,0) (4,0) (2,1)</td>
+</tr>
+<tr>
+<td>(4,3)</td>
+<td>(2,1), right turn</td>
+<td>(0,0) (4,0) (4,3)</td>
+</tr>
+<tr>
+<td>(0,3)</td>
+<td>none</td>
+<td>(0,0) (4,0) (4,3) (0,3)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 3 · Edge cases.</strong> Remove duplicates first. With fewer than three different points, print them. If all points are on one line, the answer is the two end points. This code keeps only the corners.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">struct</span> <span class="pl-en">Point</span> { <span class="pl-k">long</span> <span class="pl-k">long</span> x, y; };
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">cross</span>(Point a, Point b, Point c) {
+    <span class="pl-k">return</span> (b.<span class="pl-smi">x</span> - a.<span class="pl-smi">x</span>) * (c.<span class="pl-smi">y</span> - a.<span class="pl-smi">y</span>) - (b.<span class="pl-smi">y</span> - a.<span class="pl-smi">y</span>) * (c.<span class="pl-smi">x</span> - a.<span class="pl-smi">x</span>);
+}
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">dist2</span>(Point a, Point b) {
+    <span class="pl-k">return</span> (a.<span class="pl-smi">x</span> - b.<span class="pl-smi">x</span>) * (a.<span class="pl-smi">x</span> - b.<span class="pl-smi">x</span>) + (a.<span class="pl-smi">y</span> - b.<span class="pl-smi">y</span>) * (a.<span class="pl-smi">y</span> - b.<span class="pl-smi">y</span>);
+}
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    vector&lt;Point&gt; <span class="pl-c1">p</span>(n);
+    <span class="pl-k">for</span> (Point &amp;q : p) cin &gt;&gt; q.<span class="pl-smi">x</span> &gt;&gt; q.<span class="pl-smi">y</span>;
+
+    <span class="pl-c"><span class="pl-c">//</span> lowest point first; duplicates become neighbours</span>
+    <span class="pl-c1">sort</span>(p.<span class="pl-c1">begin</span>(), p.<span class="pl-c1">end</span>(), [](Point a, Point b) {
+        <span class="pl-k">return</span> a.<span class="pl-smi">y</span> != b.<span class="pl-smi">y</span> ? a.<span class="pl-smi">y</span> &lt; b.<span class="pl-smi">y</span> : a.<span class="pl-smi">x</span> &lt; b.<span class="pl-smi">x</span>;
+    });
+    p.<span class="pl-c1">erase</span>(<span class="pl-c1">unique</span>(p.<span class="pl-c1">begin</span>(), p.<span class="pl-c1">end</span>(), [](Point a, Point b) {
+        <span class="pl-k">return</span> a.<span class="pl-smi">x</span> == b.<span class="pl-smi">x</span> &amp;&amp; a.<span class="pl-smi">y</span> == b.<span class="pl-smi">y</span>;
+    }), p.<span class="pl-c1">end</span>());
+
+    vector&lt;Point&gt; h;
+    <span class="pl-k">if</span> (p.<span class="pl-c1">size</span>() &lt; <span class="pl-c1">3</span>) {
+        h = p;
+    } <span class="pl-k">else</span> {
+        Point o = p[<span class="pl-c1">0</span>];
+        <span class="pl-c1">sort</span>(p.<span class="pl-c1">begin</span>() + <span class="pl-c1">1</span>, p.<span class="pl-c1">end</span>(), [&amp;](Point a, Point b) {
+            <span class="pl-k">long</span> <span class="pl-k">long</span> c = <span class="pl-c1">cross</span>(o, a, b);
+            <span class="pl-k">if</span> (c != <span class="pl-c1">0</span>) <span class="pl-k">return</span> c &gt; <span class="pl-c1">0</span>;
+            <span class="pl-k">return</span> <span class="pl-c1">dist2</span>(o, a) &lt; <span class="pl-c1">dist2</span>(o, b);
+        });
+        <span class="pl-k">for</span> (Point q : p) {
+            <span class="pl-c"><span class="pl-c">//</span> pop on every turn that is not a left turn</span>
+            <span class="pl-k">while</span> (h.<span class="pl-c1">size</span>() &gt;= <span class="pl-c1">2</span> &amp;&amp; <span class="pl-c1">cross</span>(h[h.<span class="pl-c1">size</span>() - <span class="pl-c1">2</span>], h.<span class="pl-c1">back</span>(), q) &lt;= <span class="pl-c1">0</span>)
+                h.<span class="pl-c1">pop_back</span>();
+            h.<span class="pl-c1">push_back</span>(q);
+        }
+    }
+    <span class="pl-k">for</span> (Point q : h) cout &lt;&lt; q.<span class="pl-smi">x</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; q.<span class="pl-smi">y</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>The code is safe in <code class="notranslate">long long</code> when coordinates are between -10^9 and 10^9.</p>
+<h2>3 · Class task</h2>
+<p>Read n points. Print the convex hull in counter-clockwise order, starting from the lowest point. Write your choice for collinear points in a comment.</p>
+<p><strong>Done</strong> means the program gives the right output on these four tests, run in front of the teacher or TA:</p>
+<ol>
+<li>The six points above → (0,0), (4,0), (4,3), (0,3).</li>
+<li>(0,0), (1,1), (2,2), (3,3) → (0,0), (3,3).</li>
+<li>Two points only → both points.</li>
+<li>(1,1), (1,1), (1,1) → (1,1) once.</li>
+</ol>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C13.md</p>
+<h2>5 · Home task list</h2>
+<p>The 3 contest problems are not in this table. Core here is 7. With the contest it makes Core 10.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1307/B" rel="nofollow">1307B · Cow and Friend</a></td>
+<td>1300</td>
+<td>tags: geometry, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/820/B" rel="nofollow">820B · Mister B and Angle in Polygon</a></td>
+<td>1300</td>
+<td>tags: constructive algorithms, geometry, math (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/check-if-it-is-a-straight-line/" rel="nofollow">LC 1232 · Check If It Is a Straight Line</a></td>
+<td>Easy</td>
+<td>Cross product tests if points are on one line</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/k-closest-points-to-origin/" rel="nofollow">LC 973 · K Closest Points to Origin</a></td>
+<td>Medium</td>
+<td>Compare squared distances; no square root</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/2189" rel="nofollow">CSES 2189 · Point Location Test (CSES, Geometry)</a></td>
+<td>own</td>
+<td>Left, right or on the line, by cross product</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W13-T1 · Graham scan</td>
+<td>own</td>
+<td>Hull in counter-clockwise order from the lowest point, from a blank file</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W13-T2 · Degenerate cases</td>
+<td>own</td>
+<td>All collinear, fewer than three points, duplicates</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/40/A" rel="nofollow">40A · Find Color</a></td>
+<td>1300</td>
+<td>tags: constructive algorithms, geometry, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1271/C" rel="nofollow">1271C · Shawarma Tent</a></td>
+<td>1300</td>
+<td>tags: brute force, geometry, greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1165/C" rel="nofollow">1165C · Good String</a></td>
+<td>1300</td>
+<td>tags: greedy (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/erect-the-fence/" rel="nofollow">LC 587 · Erect the Fence</a></td>
+<td>Hard</td>
+<td>Convex hull that keeps every point on the boundary</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/2195" rel="nofollow">CSES 2195 · Convex Hull (CSES, Geometry)</a></td>
+<td>own</td>
+<td>Your hull on a judge; check how points on an edge are counted</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W13-T3 · Hull on 100,000 points, timed</td>
+<td>own</td>
+<td>Time the sort and the scan apart; the sort dominates</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul>
+<li>I can tell left turn, right turn and straight line with one formula.</li>
+<li>I can trace Graham scan by hand on six points.</li>
+<li>I can write Graham scan from a blank file.</li>
+<li>I can say what my program prints when all points are on one line.</li>
+<li>I can say why the total cost is O(n log n).</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p>Common mistakes:</p>
+<ul>
+<li>Using <code class="notranslate">atan2</code> or slopes with <code class="notranslate">double</code>. Use the cross product.</li>
+<li>Using <code class="notranslate">int</code> in the cross product. It overflows.</li>
+<li>Writing <code class="notranslate">&lt; 0</code> where <code class="notranslate">&lt;= 0</code> is needed, or the reverse. This changes what happens to collinear points.</li>
+<li>Popping with <code class="notranslate">if</code> instead of <code class="notranslate">while</code>.</li>
+<li>Sorting the start point together with the others by angle.</li>
+</ul>
+<p>Watch for:</p>
+<ul>
+<li>LC 587 and possibly CSES 2195 want points on the edges too. The class code removes them, so it will not pass as written. One easy way: sort by (x, y), build the lower and upper chains, pop only on a right turn, then remove repeated points.</li>
+<li>The five Codeforces problems are chosen by tags only. Their content is not checked. Read them before you give help.</li>
+</ul>
+<p>If time is short: skip the timing drill (slot 13). Keep the hand trace and the edge cases.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

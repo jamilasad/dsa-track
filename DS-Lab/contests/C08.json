@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 8,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1511B",
+   "title": "GCD Length",
+   "url": "https://codeforces.com/problemset/problem/1511/B",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1739B",
+   "title": "Array Recovery",
+   "url": "https://codeforces.com/problemset/problem/1739/B",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "2044D",
+   "title": "Harder Problem",
+   "url": "https://codeforces.com/problemset/problem/2044/D",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

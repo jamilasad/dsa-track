@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 02 — How numbers are stored: ints, floats, and why == lies · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W02.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W02</div>
+<div class="weeknav"><a href="W01.html">← Week 1</a><a href="../contests/C02.html">Thursday contest 2</a><a href="../Task_List.html">Task list</a><a href="W03.html">Week 3 →</a></div>
+<main>
+<h1>CSE-2322 · Week 02 — How numbers are stored: ints, floats, and why <code class="notranslate">==</code> lies</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write a small number in binary and read it back. They can say why an <code class="notranslate">int</code> overflows and choose <code class="notranslate">long long</code> in time. They can show a case where <code class="notranslate">==</code> on two <code class="notranslate">double</code> values gives the wrong answer, and fix it with an epsilon. They can test a prime in about √n steps.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Return to week 1: two students read out their timing tables</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Worked idea 1: the bits of an <code class="notranslate">int</code> and a <code class="notranslate">char</code></td>
+</tr>
+<tr>
+<td>35–60</td>
+<td>Worked idea 2: why <code class="notranslate">0.1 + 0.2</code> is not <code class="notranslate">0.3</code></td>
+</tr>
+<tr>
+<td>60–75</td>
+<td>Worked idea 3: prime check, to n and then to √n</td>
+</tr>
+<tr>
+<td>75–110</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Home list</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Worked idea 1 · The bits of an int and a char (25 min)</h3>
+<p>Start on the board. Write 13 in binary: divide by 2, keep the remainders, read them from bottom to top. 13 is <code class="notranslate">1101</code>. Then go back: 8 + 4 + 0 + 1 = 13.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> x = <span class="pl-c1">5</span>, y = -<span class="pl-c1">5</span>;
+cout &lt;&lt; bitset&lt;<span class="pl-c1">32</span>&gt;(x) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+cout &lt;&lt; bitset&lt;<span class="pl-c1">32</span>&gt;(y) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+
+<span class="pl-k">char</span> c = <span class="pl-s"><span class="pl-pds">'</span>A<span class="pl-pds">'</span></span>;
+cout &lt;&lt; (<span class="pl-k">int</span>)c &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; bitset&lt;<span class="pl-c1">8</span>&gt;(c) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>It prints:</p>
+<pre class="notranslate"><code class="notranslate">00000000000000000000000000000101
+11111111111111111111111111111011
+65 01000001
+</code></pre>
+<ul>
+<li>An <code class="notranslate">int</code> has 32 bits here. The left bit tells the sign.</li>
+<li>To get −5 from 5: flip every bit, then add 1. This is called two's complement.</li>
+<li>A <code class="notranslate">char</code> is a small number. <code class="notranslate">'A'</code> is 65. So <code class="notranslate">c - '0'</code> turns a digit character into its value.</li>
+</ul>
+<p>Now overflow. The largest <code class="notranslate">int</code> is 2,147,483,647.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> a = <span class="pl-c1">100000</span>, b = <span class="pl-c1">100000</span>;
+<span class="pl-k">long</span> <span class="pl-k">long</span> bad  = a * b;              <span class="pl-c"><span class="pl-c">//</span> multiplied as int first: overflow</span>
+<span class="pl-k">long</span> <span class="pl-k">long</span> good = (<span class="pl-k">long</span> <span class="pl-k">long</span>)a * b;   <span class="pl-c"><span class="pl-c">//</span> 10000000000</span></pre></div>
+<p>Say it clearly: the type of the <strong>variable on the left</strong> does not save you. The multiplication is done first, in <code class="notranslate">int</code>. Signed overflow is undefined behaviour in C++, so do not promise students one fixed wrong value.</p>
+<h3>Worked idea 2 · Why 0.1 + 0.2 is not 0.3 (25 min)</h3>
+<p>Ask first: "What does this print?" Take a vote. Then run it.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">double</span> s = <span class="pl-c1">0.1</span> + <span class="pl-c1">0.2</span>;
+cout &lt;&lt; (s == <span class="pl-c1">0.3</span>) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+cout &lt;&lt; setprecision(<span class="pl-c1">17</span>) &lt;&lt; s &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>It prints <code class="notranslate">0</code> and then <code class="notranslate">0.30000000000000004</code>.</p>
+<p>The reason: 1/3 never ends in decimal. In the same way, 0.1 never ends in binary. The computer keeps only the first bits. So the stored value is very close to 0.1, but not equal to it.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Type</th>
+<th>Size</th>
+<th>Digits you can trust</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">float</code></td>
+<td>4 bytes</td>
+<td>about 6 to 7</td>
+</tr>
+<tr>
+<td><code class="notranslate">double</code></td>
+<td>8 bytes</td>
+<td>about 15 to 16</td>
+</tr>
+</tbody>
+</table></div>
+<p>The fix is to ask "are they close?", not "are they equal?".</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">equalD</span>(<span class="pl-k">double</span> a, <span class="pl-k">double</span> b) {
+    <span class="pl-k">return</span> <span class="pl-c1">fabs</span>(a - b) &lt; <span class="pl-c1">1e-9</span>;
+}</pre></div>
+<p>One more case. Ask how many times this loop runs:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> cnt = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">double</span> q = <span class="pl-c1">0</span>; q &lt; <span class="pl-c1">1.0</span>; q += <span class="pl-c1">0.1</span>) cnt++;
+cout &lt;&lt; cnt &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>Most students say 10. It prints 11, because the small errors add up and <code class="notranslate">q</code> is just below 1.0 after ten steps. The rule: <strong>count with an <code class="notranslate">int</code>, never with a <code class="notranslate">double</code>.</strong></p>
+<h3>Worked idea 3 · Prime check, to n and then to √n (15 min)</h3>
+<p>If n = a × b, then the smaller one is at most √n. So we can stop there.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">isPrime</span>(<span class="pl-k">long</span> <span class="pl-k">long</span> n) {
+    <span class="pl-k">if</span> (n &lt; <span class="pl-c1">2</span>) <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">long</span> <span class="pl-k">long</span> i = <span class="pl-c1">2</span>; i * i &lt;= n; i++)
+        <span class="pl-k">if</span> (n % i == <span class="pl-c1">0</span>) <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+    <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+}</pre></div>
+<p>For n = 1,000,000,007 the loop runs 31,621 times. A loop up to n would run about a billion times. Link this to week 1: the cost fell from O(n) to O(√n).</p>
+<p>Write <code class="notranslate">i * i &lt;= n</code>, not <code class="notranslate">i &lt;= sqrt(n)</code>. The first uses only whole numbers, so nothing is rounded. Keep <code class="notranslate">i</code> as <code class="notranslate">long long</code>, so <code class="notranslate">i * i</code> does not overflow.</p>
+<h2>3 · Class task</h2>
+<p><strong>Look at the bits, then compare safely.</strong></p>
+<ol>
+<li>Print the bit pattern of an <code class="notranslate">int</code>, a <code class="notranslate">char</code>, a <code class="notranslate">float</code> and a <code class="notranslate">double</code>.</li>
+<li>Print the pattern of one positive <code class="notranslate">int</code> and of the same number with a minus sign. Say what changed.</li>
+<li>Write <code class="notranslate">equalD(double a, double b)</code> with an epsilon.</li>
+<li>Show one case where <code class="notranslate">==</code> is wrong and <code class="notranslate">equalD</code> is right.</li>
+</ol>
+<p>For the <code class="notranslate">float</code> and the <code class="notranslate">double</code>, copy the bytes into an integer of the same size:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">float</span> f = <span class="pl-c1">0</span>.<span class="pl-c1">1f</span>;
+<span class="pl-k">unsigned</span> <span class="pl-k">int</span> u;
+<span class="pl-en">memcpy</span>(&amp;u, &amp;f, <span class="pl-k">sizeof</span>(u));
+cout &lt;&lt; bitset&lt;<span class="pl-c1">32</span>&gt;(u) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+
+<span class="pl-k">double</span> d = <span class="pl-c1">0.1</span>;
+<span class="pl-k">unsigned</span> <span class="pl-k">long</span> <span class="pl-k">long</span> v;
+<span class="pl-en">memcpy</span>(&amp;v, &amp;d, <span class="pl-k">sizeof</span>(v));
+cout &lt;&lt; bitset&lt;<span class="pl-c1">64</span>&gt;(v) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>Four patterns are on the screen: 32, 8, 32 and 64 bits long.</li>
+<li>The student can turn 5 into −5 on paper with flip and add 1, using 8 bits.</li>
+<li><code class="notranslate">equalD</code> uses <code class="notranslate">fabs</code>. Without it, <code class="notranslate">equalD(1, 5)</code> returns true.</li>
+<li>The <code class="notranslate">==</code> case is run live, not only described.</li>
+</ul>
+<p>Marked on the spot.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C02.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 7 problems here, plus the 3 contest problems. Extra is 6.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/798/A" rel="nofollow">798A · Mike and palindrome</a></td>
+<td>1000</td>
+<td>tags: brute force, constructive algorithms, strings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1251/A" rel="nofollow">1251A · Broken Keyboard</a></td>
+<td>1000</td>
+<td>tags: brute force, strings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/number-of-1-bits/" rel="nofollow">LC 191 · Number of 1 Bits</a></td>
+<td>Easy</td>
+<td>Read an integer bit by bit</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/plus-one/" rel="nofollow">LC 66 · Plus One</a></td>
+<td>Easy</td>
+<td>Carry through an array of digits</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W02-T1 · Binary conversion both ways, and the int limit</td>
+<td>own</td>
+<td>Digit loop in base 2, and overflow</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W02-T2 · Float or int (Assiut Sheet A-U)</td>
+<td>own</td>
+<td>The type of the variable changes the answer</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W02-T3 · Prime check timed: to n, then to the square root</td>
+<td>own</td>
+<td>O(n) against O(sqrt n), counted and timed</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1861/B" rel="nofollow">1861B · Two Binary Strings</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, dp, greedy (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1388/B" rel="nofollow">1388B · Captain Flint and a Long Voyage</a></td>
+<td>1000</td>
+<td>tags: greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/3/A" rel="nofollow">3A · Shortest path of the king</a></td>
+<td>1000</td>
+<td>tags: greedy, shortest paths (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/add-binary/" rel="nofollow">LC 67 · Add Binary</a></td>
+<td>Easy</td>
+<td>Binary addition with a carry, on strings</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/excel-sheet-column-title/" rel="nofollow">LC 168 · Excel Sheet Column Title</a></td>
+<td>Easy</td>
+<td>Base 26 with digits from 1 to 26</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W02-T4 · Convert To Decimal 2 (Assiut Sheet B-X)</td>
+<td>own</td>
+<td>Positional notation, from another base to decimal</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces rows are a rating ladder. They do not follow the week's topic. Only their tags are known, and a tag can be wrong.</p>
+<h3>The own tasks</h3>
+<p><strong>DS-W02-T1 · Binary and overflow.</strong> Write two functions: <code class="notranslate">string toBinary(int n)</code> for n ≥ 0, and <code class="notranslate">long long toDecimal(string s)</code>. Do not use <code class="notranslate">bitset</code>. Then answer on paper: what is the largest n for which <code class="notranslate">n * n</code> still fits in an <code class="notranslate">int</code>? Check your answer in code with <code class="notranslate">long long</code>.<br>
+Done: <code class="notranslate">toBinary(13)</code> gives <code class="notranslate">1101</code>, <code class="notranslate">toBinary(0)</code> gives <code class="notranslate">0</code>, <code class="notranslate">toDecimal("1101")</code> gives 13, and the paper answer is 46340.</p>
+<p><strong>DS-W02-T2 · Float or int.</strong> <a href="https://codeforces.com/group/MWSDmqGsZm/contest/219158/problem/U" rel="nofollow">Assiut Sheet A, problem U</a>. Decide if a value is whole or has a fraction. Done: accepted, and one line on how you compared the values.</p>
+<p><strong>DS-W02-T3 · Prime check, timed.</strong> Write the check that tries every i up to n−1, and the check that stops at √n. Count the steps of each for n = 10,007, 1,000,003 and 1,000,000,007. All three are prime. Time them too. Done: a table with steps and time, and one sentence that links the steps to O(n) and O(√n).</p>
+<p><strong>DS-W02-T4 · Convert To Decimal 2.</strong> <a href="https://codeforces.com/group/MWSDmqGsZm/contest/219432/problem/X" rel="nofollow">Assiut Sheet B, problem X</a>. Done: accepted.</p>
+<h3>Small hints for LeetCode</h3>
+<ul>
+<li><strong>LC 191:</strong> look at the last bit with <code class="notranslate">n &amp; 1</code>. Then move right with <code class="notranslate">n &gt;&gt;= 1</code>.</li>
+<li><strong>LC 66:</strong> start from the last digit. A 9 becomes 0 and the carry goes on. Test <code class="notranslate">9 9 9</code>.</li>
+<li><strong>LC 67:</strong> add from the right, as on paper. Keep a carry. Do not convert to <code class="notranslate">int</code>: the strings can be too long.</li>
+<li><strong>LC 168:</strong> it is like base 26, but the digits go from 1 to 26, not 0 to 25. Subtract 1 before each division.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a small number in binary and turn it back, by hand.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why <code class="notranslate">(long long)a * b</code> is right and <code class="notranslate">a * b</code> can overflow.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can show a case where <code class="notranslate">==</code> on doubles is wrong.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write <code class="notranslate">equalD</code> with <code class="notranslate">fabs</code> and an epsilon.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why a prime check stops at √n.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The student writes <code class="notranslate">a - b &lt; eps</code> without <code class="notranslate">fabs</code>.</li>
+<li>The student writes <code class="notranslate">long long x = a * b;</code> with two <code class="notranslate">int</code> values and thinks it is safe.</li>
+<li>The student writes <code class="notranslate">cout &lt;&lt; s</code> and sees <code class="notranslate">0.3</code>. The default print shows 6 digits. Use <code class="notranslate">setprecision(17)</code>.</li>
+<li><code class="notranslate">isPrime(1)</code> returns true. The line <code class="notranslate">if (n &lt; 2)</code> is missing.</li>
+<li><code class="notranslate">toBinary(0)</code> returns an empty string.</li>
+<li>The student uses <code class="notranslate">pow(2, i)</code> for whole numbers. It returns a <code class="notranslate">double</code>. Multiply by 2 in a loop.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>1e-9 is a good start for small values. It is not right for every size. For very large values, two doubles that should be equal can differ by more than that. If a student asks, say this. Do not teach relative error today.</li>
+<li>If a problem can be solved with whole numbers only, do that. No epsilon is needed then.</li>
+<li>In T3 the slow check at 1,000,000,007 can take several seconds. This is expected.</li>
+<li>On a Mac's default compiler <code class="notranslate">bits/stdc++.h</code> is missing. The class task needs <code class="notranslate">&lt;bitset&gt;</code>, <code class="notranslate">&lt;cstring&gt;</code>, <code class="notranslate">&lt;cmath&gt;</code> and <code class="notranslate">&lt;iomanip&gt;</code>.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Cut the timing part of worked idea 3. Students do it at home in T3.</li>
+<li>Do not cut the <code class="notranslate">0.1 + 0.2</code> vote. It is the centre of the week.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

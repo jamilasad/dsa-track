@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 02 — Casework and early exit · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W02.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W02</div>
+<div class="weeknav"><a href="W01.html">← Week 1</a><a href="../contests/C02.html">Thursday contest 2</a><a href="../Task_List.html">Task list</a><a href="W03.html">Week 3 →</a></div>
+<main>
+<h1>CSE-1230 · Week 02 — Casework and early exit</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can list all the cases of a problem on paper before writing code. They can put the cases in a safe order, so that each input falls into exactly one. They stop as soon as the answer is decided. They can replace some if-chains with <code class="notranslate">min</code> and <code class="notranslate">max</code>.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Go over week 1: one Core problem and one common wrong answer</td>
+</tr>
+<tr>
+<td>15–25</td>
+<td>What casework is, and the four questions</td>
+</tr>
+<tr>
+<td>25–45</td>
+<td>Worked idea 1: the order of the cases</td>
+</tr>
+<tr>
+<td>45–65</td>
+<td>Worked idea 2: zero, divisible, impossible</td>
+</tr>
+<tr>
+<td>65–80</td>
+<td>Worked idea 3: <code class="notranslate">min</code> and <code class="notranslate">max</code> instead of many ifs</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Home list</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What casework is (10 min)</h3>
+<p>Casework means: split all inputs into a few groups, and answer each group on its own. About one problem in three at this level needs it.</p>
+<p>Ask four questions before you code:</p>
+<ol>
+<li>What are the special inputs? Try zero, one, equal values, negative values.</li>
+<li>Is there a case with no answer?</li>
+<li>Does every input fall into one case? Does any input fall into two?</li>
+<li>Which case decides the answer fastest? Put it first.</li>
+</ol>
+<h3>Worked idea 1 — the order of the cases (20 min)</h3>
+<p>Three positive side lengths are given, each up to 10^9. Print INVALID, EQUILATERAL, ISOSCELES or SCALENE. A triangle is valid when each pair of sides adds to more than the third side.</p>
+<p>Ask first: what happens if we test "two sides equal" before "valid"? Try <code class="notranslate">1 1 5</code>. It would print ISOSCELES, but this triangle does not exist. So the invalid case must come first.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> a, b, c;
+    cin &gt;&gt; a &gt;&gt; b &gt;&gt; c;
+    <span class="pl-k">if</span> (a + b &lt;= c || b + c &lt;= a || a + c &lt;= b) {
+        cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>INVALID<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        <span class="pl-k">return</span> <span class="pl-c1">0</span>;                    <span class="pl-c"><span class="pl-c">//</span> early exit: the answer is decided</span>
+    }
+    <span class="pl-k">if</span> (a == b &amp;&amp; b == c) {
+        cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>EQUILATERAL<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    } <span class="pl-k">else</span> <span class="pl-k">if</span> (a == b || b == c || a == c) {
+        cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>ISOSCELES<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    } <span class="pl-k">else</span> {
+        cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>SCALENE<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+<p>Points to make:</p>
+<ul>
+<li>An equilateral triangle also has two equal sides. So the EQUILATERAL test must come before the ISOSCELES test.</li>
+<li>The sum of two sides can pass the <code class="notranslate">int</code> limit. That is why the sides are <code class="notranslate">long long</code>.</li>
+<li><code class="notranslate">return 0</code> ends the whole program. With many test cases, use <code class="notranslate">continue</code> instead.</li>
+</ul>
+<h3>Worked idea 2 — zero, divisible, impossible (20 min)</h3>
+<p>You stand at <code class="notranslate">x</code> on a line. You want to reach <code class="notranslate">y</code>. Each move goes exactly <code class="notranslate">k</code> steps, left or right, and <code class="notranslate">k</code> is at least 1. Print the smallest number of moves, or -1 if you cannot reach <code class="notranslate">y</code>.</p>
+<p>Let the class find the cases. Only the distance <code class="notranslate">d = |x - y|</code> matters.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Case</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">d = 0</code></td>
+<td>0 moves</td>
+</tr>
+<tr>
+<td><code class="notranslate">d</code> is divisible by <code class="notranslate">k</code></td>
+<td><code class="notranslate">d / k</code> moves</td>
+</tr>
+<tr>
+<td><code class="notranslate">d</code> is not divisible by <code class="notranslate">k</code></td>
+<td>-1</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> t;
+cin &gt;&gt; t;
+<span class="pl-k">while</span> (t--) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> x, y, k;
+    cin &gt;&gt; x &gt;&gt; y &gt;&gt; k;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> d = <span class="pl-c1">abs</span>(x - y);
+    <span class="pl-k">if</span> (d % k != <span class="pl-c1">0</span>) {
+        cout &lt;&lt; -<span class="pl-c1">1</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        <span class="pl-k">continue</span>;                <span class="pl-c"><span class="pl-c">//</span> go to the next test case</span>
+    }
+    cout &lt;&lt; d / k &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;       <span class="pl-c"><span class="pl-c">//</span> d = 0 gives 0, so it needs no case</span>
+}</pre></div>
+<p>The first case disappeared. The formula already gives 0 when <code class="notranslate">d = 0</code>. Always check if a special case is already covered.</p>
+<p>Then show how negative numbers break a parity test. In C++, <code class="notranslate">-3 % 2</code> is <code class="notranslate">-1</code>, not <code class="notranslate">1</code>. So <code class="notranslate">x % 2 == 1</code> is false for <code class="notranslate">x = -3</code>. Write <code class="notranslate">x % 2 != 0</code> to test for odd.</p>
+<h3>Worked idea 3 — <code class="notranslate">min</code> and <code class="notranslate">max</code> instead of many ifs (15 min)</h3>
+<p>A box needs 2 red parts and 3 blue parts. You have <code class="notranslate">r</code> red and <code class="notranslate">b</code> blue. How many boxes can you make?</p>
+<p>With ifs, you ask which colour runs out first. With <code class="notranslate">min</code>, there is nothing to ask:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">cout &lt;&lt; min(r / <span class="pl-c1">2</span>, b / <span class="pl-c1">3</span>) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>The same idea caps a value. If you want to move <code class="notranslate">x</code> steps but the wall is at <code class="notranslate">w</code>, you reach <code class="notranslate">min(x, w)</code>. If a value must not go below 0, write <code class="notranslate">max(0LL, v)</code> when <code class="notranslate">v</code> is <code class="notranslate">long long</code>. Both values must have the same type.</p>
+<p><strong>Test your cases.</strong> Before you submit, write one small input for each case on paper. Work out each answer by hand, then run them all.</p>
+<h2>3 · Class task</h2>
+<p><strong>CP1-W02-T1 — Two bookings.</strong> (35 minutes, alone, marked at the desk)</p>
+<p>A room has two bookings. The first is from time <code class="notranslate">a</code> to time <code class="notranslate">b</code>. The second is from time <code class="notranslate">c</code> to time <code class="notranslate">d</code>. For each test case print one line:</p>
+<ul>
+<li><code class="notranslate">SEPARATE</code> if there is a gap between them,</li>
+<li><code class="notranslate">TOUCH</code> if one ends exactly when the other starts,</li>
+<li><code class="notranslate">OVERLAP x</code> if they share time, where <code class="notranslate">x</code> is the length of the shared time.</li>
+</ul>
+<p>The first line has <code class="notranslate">t</code>. Each test case has <code class="notranslate">a b c d</code>.</p>
+<p>Limits: <code class="notranslate">1 ≤ t ≤ 1000</code>, <code class="notranslate">a &lt; b</code>, <code class="notranslate">c &lt; d</code>, all times are from -10^9 to 10^9.</p>
+<pre class="notranslate"><code class="notranslate">Input
+5
+1 3 5 8
+5 8 1 5
+1 6 4 9
+2 10 3 5
+-4 -1 -4 -1
+
+Output
+SEPARATE
+TOUCH
+OVERLAP 2
+OVERLAP 2
+OVERLAP 3
+</code></pre>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>All five sample cases print correctly in one run.</li>
+<li>The student shows the list of cases on paper, written before the code.</li>
+<li>The student can say what happens when the second booking comes first, and when one booking is inside the other.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C02.md.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 6 problems here, plus the 4 contest problems. Finish the Core by Sunday night. All links are on Codeforces.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1915/A" rel="nofollow">1915A Odd One Out</a></td>
+<td>800</td>
+<td>Few comparisons that cover every case</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/723/A" rel="nofollow">723A The New Year: Meeting Friends</a></td>
+<td>800</td>
+<td>Replacing many order cases with <code class="notranslate">min</code> and <code class="notranslate">max</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1281/A" rel="nofollow">1281A Suffix Three</a></td>
+<td>800</td>
+<td>One case for each word ending; string indexing</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1360/A" rel="nofollow">1360A Minimal Square</a></td>
+<td>800</td>
+<td><code class="notranslate">max</code> instead of an if-chain</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1311/A" rel="nofollow">1311A Add Odd or Subtract Even</a></td>
+<td>800</td>
+<td>Cases from the sign and the parity of a difference</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1294/A" rel="nofollow">1294A Collecting Coins</a></td>
+<td>800</td>
+<td>Maximum of three, then a divisibility check</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1551/A" rel="nofollow">1551A Polycarp and Coins</a></td>
+<td>800</td>
+<td>Cases from the remainder after dividing by 3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1451/A" rel="nofollow">1451A Subtract or Divide</a></td>
+<td>800</td>
+<td>Small special cases first, then parity</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1343/B" rel="nofollow">1343B Balanced Array</a></td>
+<td>800</td>
+<td>Early exit when no answer exists, then build one</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1207/A" rel="nofollow">1207A There Are Two Types Of Burgers</a></td>
+<td>800</td>
+<td>Take the better option first; <code class="notranslate">min</code> to cap an amount</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1118/A" rel="nofollow">1118A Water Buying</a></td>
+<td>800</td>
+<td>Two price cases and one leftover; <code class="notranslate">long long</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1257/A" rel="nofollow">1257A Two Rival Students</a></td>
+<td>800</td>
+<td><code class="notranslate">min</code> to cap an answer at its limit</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the list of cases on paper before I write code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why my cases are in this order.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write one small test for each case and check it by hand.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can choose correctly between <code class="notranslate">break</code>, <code class="notranslate">continue</code> and <code class="notranslate">return 0</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can replace an if-chain with <code class="notranslate">min</code> or <code class="notranslate">max</code> when only the smallest or largest value matters.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>A wide case is tested before a narrow one. The narrow one is then never reached.</li>
+<li>Separate <code class="notranslate">if</code> lines are used where <code class="notranslate">else if</code> is needed. Two answers are printed for one test case.</li>
+<li><code class="notranslate">return 0</code> inside the test case loop. The program stops after the first test case.</li>
+<li><code class="notranslate">x % 2 == 1</code> is used to test for odd when <code class="notranslate">x</code> can be negative.</li>
+<li><code class="notranslate">=</code> is written instead of <code class="notranslate">==</code> in a condition.</li>
+<li><code class="notranslate">min(a, b)</code> with one <code class="notranslate">int</code> and one <code class="notranslate">long long</code>. It does not compile. Make both the same type.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Ask to see the paper list of cases before you look at any code.</li>
+<li>In the class task, many students write a separate case for each order of the four times. Let them try. Then ask: "When does the shared time start? When does it end?"</li>
+<li>Problem 5 has cases that depend on both sign and parity. Ask for a small table first.</li>
+<li>Problem 6 has a case with no valid answer. Ask what must be true before the coins can be shared.</li>
+<li>Problem 9 has more than one valid output. A student's output can differ from the sample and still be right.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Cut worked idea 3 to the one-line <code class="notranslate">min</code> example.</li>
+<li>Keep worked idea 1. The order of cases is the main point of the week.</li>
+</ul>
+<p><strong>One solution to the class task</strong></p>
+<p>The shared time starts at the later start and ends at the earlier end.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> t;
+    cin &gt;&gt; t;
+    <span class="pl-k">while</span> (t--) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> a, b, c, d;
+        cin &gt;&gt; a &gt;&gt; b &gt;&gt; c &gt;&gt; d;
+        <span class="pl-k">long</span> <span class="pl-k">long</span> lo = <span class="pl-c1">max</span>(a, c);
+        <span class="pl-k">long</span> <span class="pl-k">long</span> hi = <span class="pl-c1">min</span>(b, d);
+        <span class="pl-k">if</span> (lo &gt; hi) {
+            cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>SEPARATE<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        } <span class="pl-k">else</span> <span class="pl-k">if</span> (lo == hi) {
+            cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>TOUCH<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        } <span class="pl-k">else</span> {
+            cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>OVERLAP <span class="pl-pds">"</span></span> &lt;&lt; hi - lo &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        }
+    }
+}</pre></div>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

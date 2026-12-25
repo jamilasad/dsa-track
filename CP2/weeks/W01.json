@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 1,
+ "topic": "Contest discipline: limits, complexity budget, fast input",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1203C",
+   "title": "Common Divisors",
+   "url": "https://codeforces.com/problemset/problem/1203/C",
+   "rating": "1300",
+   "trains": "tags: implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "352B",
+   "title": "Jeff and Periods",
+   "url": "https://codeforces.com/problemset/problem/352/B",
+   "rating": "1300",
+   "trains": "Group the positions by value with a map, then check that the gaps are equal",
+   "source": "code-read band"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1705C",
+   "title": "Mark and His Unfinished Essay",
+   "url": "https://codeforces.com/problemset/problem/1705/C",
+   "rating": "1400",
+   "trains": "tags: brute force, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 49",
+   "title": "Group Anagrams",
+   "url": "https://leetcode.com/problems/group-anagrams/",
+   "rating": "Medium",
+   "trains": "Group words with a map; the key is the sorted word",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 2191",
+   "title": "Sort the Jumbled Numbers",
+   "url": "https://leetcode.com/problems/sort-the-jumbled-numbers/",
+   "rating": "Medium",
+   "trains": "Sort by a key you compute; keep the order of ties",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1092",
+   "title": "Two Sets (CSES, Introductory Problems)",
+   "url": "https://cses.fi/problemset/task/1092",
+   "rating": "own",
+   "trains": "Check if it is possible first, then build the answer",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2A",
+   "title": "Winner",
+   "url": "https://codeforces.com/problemset/problem/2/A",
+   "rating": "1500",
+   "trains": "tags: hashing, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1506E",
+   "title": "Restoring the Permutation",
+   "url": "https://codeforces.com/problemset/problem/1506/E",
+   "rating": "1500",
+   "trains": "tags: constructive algorithms, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1527C",
+   "title": "Sequence Pair Weight",
+   "url": "https://codeforces.com/problemset/problem/1527/C",
+   "rating": "1600",
+   "trains": "tags: hashing, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 151",
+   "title": "Reverse Words in a String",
+   "url": "https://leetcode.com/problems/reverse-words-in-a-string/",
+   "rating": "Medium",
+   "trains": "Split a string into words; handle extra spaces",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 148",
+   "title": "Sort List",
+   "url": "https://leetcode.com/problems/sort-list/",
+   "rating": "Medium",
+   "trains": "Merge sort on a linked list (revision)",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1755",
+   "title": "Palindrome Reorder (CSES, Introductory Problems)",
+   "url": "https://cses.fi/problemset/task/1755",
+   "rating": "own",
+   "trains": "Count letters; at most one odd count",
+   "source": "CSES problem set"
+  }
+ ]
+}

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 Data Structures Lab — Course Plan · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/00_Course_Plan.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> / 00 Course Plan</div>
+
+<main>
+<h1>CSE-2322 Data Structures Lab — Course Plan</h1>
+<p>Semester 3. 1 credit. One 2-hour lab a week for 15 weeks. It runs beside the theory course CSE-2321.</p>
+<p>Status: draft for Jamil's review. Items marked <strong>[Decide]</strong> or <strong>[Dept]</strong> are not settled. They are listed again in section 9.</p>
+<h2>1 · Where this course sits</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Course</th>
+<th>Semester</th>
+<th>Codeforces band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSE-1230 Competitive Programming 1</td>
+<td>2</td>
+<td>800 → 1000</td>
+</tr>
+<tr>
+<td><strong>CSE-2322 Data Structures Lab</strong></td>
+<td><strong>3</strong></td>
+<td><strong>1100, plus a few 1200–1300 that need a structure</strong></td>
+</tr>
+<tr>
+<td>CSE-2422 Computer Algorithms Lab</td>
+<td>4</td>
+<td>1200 → 1300</td>
+</tr>
+<tr>
+<td>CSE-2430 Competitive Programming 2</td>
+<td>5</td>
+<td>1400 → 1600</td>
+</tr>
+</tbody>
+</table></div>
+<p>The aim of the four courses together: a student can solve a Codeforces 1400 problem and pass a technical interview.</p>
+<h2>2 · What the course receives and what it hands on</h2>
+<p><strong>It receives</strong> students from CP1. They can solve 800–900 problems. About a third can solve a 1000. They know loops, arrays, strings and simple functions in C++.</p>
+<p><strong>It hands on</strong> to the Algorithms Lab:</p>
+<ol>
+<li>Every basic structure built by hand once: array, linked list, stack, queue, tree, heap, hash table.</li>
+<li>Recursion, and how the call stack runs it.</li>
+<li>Binary search with correct bounds: lower bound, upper bound, search on the answer.</li>
+<li>The 1100 ladder solved, and a first contact with 1200–1300 problems that need a structure.</li>
+<li>About 55 LeetCode problems, almost all Easy.</li>
+</ol>
+<h2>3 · Three rules of the lab</h2>
+<ol>
+<li><strong>Build it by hand first.</strong> Each structure is written in C++ as a small class. STL (<code class="notranslate">stack</code>, <code class="notranslate">queue</code>, <code class="notranslate">priority_queue</code>, <code class="notranslate">set</code>, <code class="notranslate">map</code>) is allowed only after the student has built that structure once.</li>
+<li><strong>Plain C++17.</strong> <code class="notranslate">#include &lt;bits/stdc++.h&gt;</code> is fine. No macros. No <code class="notranslate">#define int long long</code>.</li>
+<li><strong>Your own code.</strong> A student must be able to explain any code they submit. The viva checks this.</li>
+</ol>
+<h2>4 · The week</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Day</th>
+<th>What happens</th>
+<th>Hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab day</td>
+<td>2-hour class. The teacher shows 2–3 ideas. One class task is marked on the spot.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Thursday</td>
+<td>2-hour practice contest run by the teaching assistant. 3 problems.</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Rest of the week</td>
+<td>Home task list.</td>
+<td>about 4</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>about 8</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each week has <strong>16 problems: Core 10 and Extra 6.</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Part</th>
+<th>Count</th>
+<th>Core</th>
+<th>Extra</th>
+<th>Comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thursday contest</td>
+<td>3</td>
+<td>3</td>
+<td>0</td>
+<td>Codeforces, the week's contest pool</td>
+</tr>
+<tr>
+<td>Ladder</td>
+<td>5</td>
+<td>2</td>
+<td>3</td>
+<td>Codeforces 1000 (weeks 1–4), 1100 (weeks 5–15)</td>
+</tr>
+<tr>
+<td>LeetCode</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>Easy problems on the week's topic</td>
+</tr>
+<tr>
+<td>Own tasks</td>
+<td>4</td>
+<td>3</td>
+<td>1</td>
+<td>Hand-marked tasks on the week's structure, and kept workbook tasks</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>16</strong></td>
+<td><strong>10</strong></td>
+<td><strong>6</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>In weeks 10–15, three of the five ladder problems are 1200–1300 problems that need a data structure. These three are Extra.</li>
+<li>Week 7 is the mid lab exam. Its home list is 8 problems (4 Core, 4 Extra), all revision.</li>
+<li>The ladder is a rating track. It does not have to match the week's topic. The topic practice comes from LeetCode and the own tasks.</li>
+</ul>
+<p><strong>Floor</strong> (a passing student) = the Core every week. <strong>Full</strong> (an A+ student) = every problem.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th></th>
+<th>14 normal weeks</th>
+<th>Week 7</th>
+<th>Semester</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Floor</td>
+<td>14 × 10 = 140</td>
+<td>3 contest + 4 home = 7</td>
+<td><strong>147</strong></td>
+</tr>
+<tr>
+<td>Full</td>
+<td>14 × 16 = 224</td>
+<td>3 contest + 8 home = 11</td>
+<td><strong>235</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The shared brief says 150 and 240. Those numbers assume 15 equal weeks. The numbers above take week 7's shorter list into account, and they count a contest in week 7. <strong>[Decide]</strong> whether week 7 has a Thursday contest.</p>
+<h2>5 · Weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Ladder rating</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Complexity, timing, and what a loop costs</td>
+<td>1000</td>
+<td>Handle check and judge rules</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How numbers are stored: ints, floats, and why <code class="notranslate">==</code> lies</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>One-dimensional arrays: traverse, insert, delete, search, bubble sort</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Two-dimensional arrays, row-major order, strings</td>
+<td>1000</td>
+<td>Lab Test 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Linked list 1: pointers, nodes, traversal, search</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Linked list 2: insert, delete, reverse, merge, the two-way list</td>
+<td>1100</td>
+<td>Viva round 1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mid lab exam. No new topic</td>
+<td>1100</td>
+<td>Mid lab exam</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Stack: the ADT, bracket matching, postfix</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Recursion and the call stack</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Queue, circular queue, deque, priority queue</td>
+<td>1100 + 1200–1300</td>
+<td>Lab Test 2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sorting: insertion, selection, counting, radix</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Searching: binary search, lower and upper bound, search on the answer</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Trees and binary search trees</td>
+<td>1100 + 1200–1300</td>
+<td>Viva round 2</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Heaps, heapsort and the priority queue</td>
+<td>1100 + 1200–1300</td>
+<td>Project demonstration</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Hashing and collision handling; the trie if time allows</td>
+<td>1100 + 1200–1300</td>
+<td>Final practical</td>
+</tr>
+</tbody>
+</table></div>
+<p>The weekly sheets are in <code class="notranslate">weeks/W01.md</code> … <code class="notranslate">weeks/W15.md</code>. The contests are in <code class="notranslate">contests/C01.md</code> … <code class="notranslate">contests/C15.md</code>.</p>
+<h2>6 · Marks</h2>
+<p>The syllabus gives five heads: attendance 10, assignment and lab test 40, mid lab 15, project 20, final 15. This plan splits the 40 into five parts.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Syllabus head</th>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance (10)</td>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+</tr>
+<tr>
+<td>Assignment and lab test (40)</td>
+<td>Thursday contests</td>
+<td>12</td>
+<td>12 contests, best 10, about 1.2 each</td>
+</tr>
+<tr>
+<td></td>
+<td>Weekly Core list</td>
+<td>12</td>
+<td>1 a week for 12 working weeks, read on Sunday night</td>
+</tr>
+<tr>
+<td></td>
+<td>Lab Test 1 — arrays and strings</td>
+<td>4</td>
+<td>week 4</td>
+</tr>
+<tr>
+<td></td>
+<td>Lab Test 2 — stack, queue, recursion</td>
+<td>4</td>
+<td>week 10</td>
+</tr>
+<tr>
+<td></td>
+<td>Viva on your own code</td>
+<td>8</td>
+<td>weeks 6 and 13, 4 each</td>
+</tr>
+<tr>
+<td>Mid lab (15)</td>
+<td>Mid lab exam</td>
+<td>15</td>
+<td>week 7</td>
+</tr>
+<tr>
+<td>Project (20)</td>
+<td>Project</td>
+<td>20</td>
+<td>demonstrated in week 14</td>
+</tr>
+<tr>
+<td>Final (15)</td>
+<td>Final practical</td>
+<td>15</td>
+<td>week 15</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>How each part is marked:</p>
+<ul>
+<li><strong>Thursday contests (12).</strong> A contest counts if the student solves at least 1 problem in the two hours. Full mark for the contest at 3 solved. Proposed scale for one contest: 1 solved = 0.4, 2 solved = 0.8, 3 solved = 1.2. The best 10 of 12 count. <strong>[Decide]</strong> the scale.</li>
+<li><strong>Weekly Core list (12).</strong> On Sunday night the TA reads the tracker. The week's mark is 1 if all 7 home Core problems are done, 0.5 if at least 4 are done, 0 otherwise. <strong>[Decide]</strong> the scale.</li>
+<li><strong>Which 12 weeks count.</strong> Proposed: weeks 2–6 and 8–14. Week 1 is setup, week 7 is the mid, week 15 is the final. <strong>[Decide]</strong></li>
+<li><strong>Lab tests (4 + 4).</strong> 40 minutes, on the lab machine, closed book, one hand-written task on the structure. Sets are in <code class="notranslate">Exam_Bank.md</code>.</li>
+<li><strong>Viva (4 + 4).</strong> The teacher opens one of the student's accepted submissions from the last weeks and asks the student to explain it and change one thing. Two to three minutes a student.</li>
+<li><strong>Mid lab (15) and final practical (15).</strong> On the lab machine, closed book. Sets are in <code class="notranslate">Exam_Bank.md</code>. The mid covers weeks 1–6. The final covers weeks 8–15.</li>
+<li><strong>Project (20).</strong> A small application that uses several structures, at least one of them non-linear. Groups are formed by week 8. Demonstration, short report and questions in week 14.</li>
+</ul>
+<h2>7 · How Thursday works</h2>
+<ol>
+<li>The TA sets the contest on VJudge before Thursday. Three problems, easiest first.</li>
+<li>It runs for 2 hours in the lab. Students work alone.</li>
+<li>The target is 3 solved. A student with 1 solved after an hour gets help from the TA.</li>
+<li>The TA gives a hint, not code. The TA guide says when to hint and how much.</li>
+<li>Problems not solved in the contest stay in the week's Core. The student finishes them at home before Sunday night.</li>
+</ol>
+<p>Details: <code class="notranslate">contests/TA_Guide.md</code>.</p>
+<h2>8 · Rules for students</h2>
+<ol>
+<li>One Codeforces handle, one LeetCode account, one VJudge account. They are registered in week 1 and do not change.</li>
+<li>Only submissions from the registered accounts count.</li>
+<li>The week closes on Sunday night. Late problems count for the Floor total. They do not count for that week's Core mark.</li>
+<li>Copied code gets zero for the item, for both students. The viva is the check.</li>
+<li>Reading an editorial is allowed after 30 minutes of real effort. Then close it and write the code yourself.</li>
+<li>Use of an AI tool to write the solution is treated as copied code. <strong>[Decide]</strong> the exact wording.</li>
+<li>A missed contest is not repeated. The best-10-of-12 rule covers two absences.</li>
+</ol>
+<h2>9 · Open items</h2>
+<p><strong>For Jamil to decide</strong></p>
+<ol>
+<li>Assignment and lab test: the syllabus table's column heading says 10, its totals row says 40. This plan uses 40.</li>
+<li>Project 20 and final 15 (the syllabus) against project 15 and final 20 (the older workbook). This plan follows the syllabus.</li>
+<li>Mid lab exam in week 7. The older teaching plan had it in week 9. If the university fixes the mid week, the grid moves.</li>
+<li>Whether week 7 has a Thursday contest, and which 12 contests and 12 Core weeks are counted (section 6).</li>
+<li>The scales for the contest mark and the Core mark (section 6).</li>
+<li>The standing String Bank (15 problems due by week 6 in the older workbook) is dropped in this plan. See <code class="notranslate">Workbook_Cut.md</code>.</li>
+<li>The rule on AI tools (section 8).</li>
+</ol>
+<p><strong>Needs the department's approval [Dept]</strong></p>
+<ol>
+<li>The split of the 40 marks into contests, Core list, lab tests and viva.</li>
+<li>A TA and a lab room every Thursday for 2 hours. This is outside the 2 credit hours.</li>
+<li>Heaps moved into their own week (week 14) and hashing into week 15, beside the final practical.</li>
+<li>Any change to the CLO wording. See <code class="notranslate">Lab_Manual.md</code>.</li>
+<li>Counting work on outside judges (Codeforces, LeetCode, VJudge) towards marks.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

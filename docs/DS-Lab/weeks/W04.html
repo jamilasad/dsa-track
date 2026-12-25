@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 04 — Two-dimensional arrays, row-major order, strings · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W04.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W04</div>
+<div class="weeknav"><a href="W03.html">← Week 3</a><a href="../contests/C04.html">Thursday contest 4</a><a href="../Task_List.html">Task list</a><a href="W05.html">Week 5 →</a></div>
+<main>
+<h1>CSE-2322 · Week 04 — Two-dimensional arrays, row-major order, strings</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can read a matrix and work along its rows and its columns.<br>
+They can find the address of <code class="notranslate">a[i][j]</code> in row-major and in column-major order.<br>
+They can pass one row of a matrix to a function that takes a plain array.<br>
+They can find a pattern in a text by hand-written code and count the comparisons.</p>
+<h2>2 · In class (2 hours)</h2>
+<p>Lab Test 1 is this week. It takes the first 35 minutes, so the teaching part is short.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–35</td>
+<td><strong>Lab Test 1</strong> — arrays and strings, 4 marks. The question sets are planned for <code class="notranslate">Exam_Bank.md</code>.</td>
+</tr>
+<tr>
+<td>35–55</td>
+<td>Idea 1: a matrix in memory, row by row.</td>
+</tr>
+<tr>
+<td>55–67</td>
+<td>Idea 2: a row is an array. A column is not.</td>
+</tr>
+<tr>
+<td>67–82</td>
+<td>Idea 3: find a pattern in a text and count C.</td>
+</tr>
+<tr>
+<td>82–115</td>
+<td>Class task. Mark it on the spot.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 · A matrix in memory (20 minutes)</strong></p>
+<p>Memory is one long line. C++ stores row 0 first, then row 1, then row 2. This is row-major order.</p>
+<p>For a matrix with <code class="notranslate">m</code> rows and <code class="notranslate">n</code> columns, counting from 0, with <code class="notranslate">w</code> bytes for each element:</p>
+<ul>
+<li>Row-major: <code class="notranslate">address = base + w * (n * i + j)</code></li>
+<li>Column-major: <code class="notranslate">address = base + w * (m * j + i)</code></li>
+</ul>
+<p>Let the computer show it:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> a[<span class="pl-c1">3</span>][<span class="pl-c1">4</span>];
+cout &lt;&lt; (<span class="pl-k">char</span>*)&amp;a[<span class="pl-c1">1</span>][<span class="pl-c1">2</span>] - (<span class="pl-k">char</span>*)&amp;a[<span class="pl-c1">0</span>][<span class="pl-c1">0</span>] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;   <span class="pl-c"><span class="pl-c">//</span> 24</span></pre></div>
+<p>Check by hand: <code class="notranslate">4 * (4 * 1 + 2) = 24</code>. In column-major order it would be <code class="notranslate">4 * (3 * 2 + 1) = 28</code>.</p>
+<p>The theory class often counts from 1. Then use <code class="notranslate">i - 1</code> and <code class="notranslate">j - 1</code> in the formula.</p>
+<p><strong>Idea 2 · A row is an array (12 minutes)</strong></p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">isPalindrome</span>(<span class="pl-k">int</span> row[], <span class="pl-k">int</span> n) {
+    <span class="pl-k">int</span> left = <span class="pl-c1">0</span>, right = n - <span class="pl-c1">1</span>;
+    <span class="pl-k">while</span> (left &lt; right) {
+        <span class="pl-k">if</span> (row[left] != row[right]) <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+        left++;
+        right--;
+    }
+    <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+}</pre></div>
+<p>Test it on a plain array. Then call it as <code class="notranslate">isPalindrome(a[i], n)</code>. It works, because row <code class="notranslate">i</code> is <code class="notranslate">n</code> boxes side by side.</p>
+<p>Ask: "Can we pass column <code class="notranslate">j</code> in the same way?" No. The boxes of a column are not side by side. We must copy the column into a plain array first.</p>
+<p><strong>Idea 3 · Find a pattern in a text (15 minutes)</strong></p>
+<p>A string is an array of characters. Put the pattern at each position of the text. Compare letter by letter. Stop at the first letter that is different.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">findPattern</span>(string t, string p, <span class="pl-k">int</span> &amp;C) {
+    <span class="pl-k">int</span> n = t.<span class="pl-c1">size</span>(), m = p.<span class="pl-c1">size</span>();
+    C = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> k = <span class="pl-c1">0</span>; k + m &lt;= n; k++) {
+        <span class="pl-k">int</span> j = <span class="pl-c1">0</span>;
+        <span class="pl-k">while</span> (j &lt; m) {
+            C++;                          <span class="pl-c"><span class="pl-c">//</span> one letter comparison</span>
+            <span class="pl-k">if</span> (t[k + j] != p[j]) <span class="pl-k">break</span>;
+            j++;
+        }
+        <span class="pl-k">if</span> (j == m) <span class="pl-k">return</span> k;             <span class="pl-c"><span class="pl-c">//</span> index from 0</span>
+    }
+    <span class="pl-k">return</span> -<span class="pl-c1">1</span>;
+}</pre></div>
+<p>Trace <code class="notranslate">p = abc</code>, <code class="notranslate">t = ababc</code>.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Start index</th>
+<th>Comparisons</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>3</td>
+<td>a and b match, c does not</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>the first letter does not match</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>found</td>
+</tr>
+</tbody>
+</table></div>
+<p>C = 7. The answer is index 2.</p>
+<h2>3 · Class task</h2>
+<p><strong>Row sums, column sums and palindrome rows.</strong> Read <code class="notranslate">m</code> and <code class="notranslate">n</code>, then the matrix. Print:</p>
+<ol>
+<li>the sum of each row, on one line</li>
+<li>the sum of each column, on one line</li>
+<li>the numbers of the rows that are palindromes, counting from 1, or <code class="notranslate">none</code></li>
+</ol>
+<p>Use the function <code class="notranslate">isPalindrome(int row[], int n)</code> for part 3.</p>
+<p>Sample input:</p>
+<pre class="notranslate"><code class="notranslate">3 4
+1 2 2 1
+3 4 5 3
+7 0 0 7
+</code></pre>
+<p>Sample output:</p>
+<pre class="notranslate"><code class="notranslate">6 15 14
+11 6 7 11
+1 3
+</code></pre>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>The sample output is correct.</li>
+<li>It works when <code class="notranslate">m</code> and <code class="notranslate">n</code> are different.</li>
+<li>The palindrome check is a function that takes one row.</li>
+<li>The student can say why the same call does not work for a column.</li>
+</ol>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C04.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 7 problems here. The 3 contest problems make it 10. Extra is 6.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W04-T1 · Address calculator: row-major and column-major</td>
+<td>own</td>
+<td>The address formula, checked against real memory</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W04-T2 · Matrix multiplication with a count</td>
+<td>own</td>
+<td>Three loops; matching sizes</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W04-T3 · Pattern matching with a comparison count</td>
+<td>own</td>
+<td>A string as an array; count comparisons</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/" rel="nofollow">LC 28 · Find the Index of the First Occurrence in a String</a></td>
+<td>Easy</td>
+<td>Pattern matching with two loops</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/richest-customer-wealth/" rel="nofollow">LC 1672 · Richest Customer Wealth</a></td>
+<td>Easy</td>
+<td>Row sums and their maximum</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1111/A" rel="nofollow">1111A · Superhero Transformation</a></td>
+<td>1000</td>
+<td>tags: implementation, strings (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1223/B" rel="nofollow">1223B · Strings Equalization</a></td>
+<td>1000</td>
+<td>tags: strings (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W04-T4 · Sparse matrix check and triplet list</td>
+<td>own</td>
+<td>Count zeros; store only what is needed</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/merge-strings-alternately/" rel="nofollow">LC 1768 · Merge Strings Alternately</a></td>
+<td>Easy</td>
+<td>Walk two strings together</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/reshape-the-matrix/" rel="nofollow">LC 566 · Reshape the Matrix</a></td>
+<td>Easy</td>
+<td>Row-major numbering with / and %</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/462/A" rel="nofollow">462A · Appleman and Easy Task</a></td>
+<td>1000</td>
+<td>tags: brute force, implementation (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2039/B" rel="nofollow">2039B · Shohag Loves Strings</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy, implementation, strings (not checked)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1265/A" rel="nofollow">1265A · Beautiful String</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Codeforces rows have not been checked by us. Read the statement yourself. The tags may be wrong.</p>
+<h3>The four own tasks</h3>
+<p><strong>DS-W04-T1 · Address calculator (Core).</strong> Read <code class="notranslate">base</code>, <code class="notranslate">w</code>, <code class="notranslate">m</code>, <code class="notranslate">n</code>, <code class="notranslate">i</code> and <code class="notranslate">j</code>. Here <code class="notranslate">i</code> and <code class="notranslate">j</code> count from 1. Print the row-major address and the column-major address. Test with <code class="notranslate">200 4 3 4 2 3</code>. The answers are 224 and 228. Then declare <code class="notranslate">int a[3][4]</code> and print the real distance in bytes from <code class="notranslate">a[0][0]</code> to <code class="notranslate">a[1][2]</code>. It must be 24.</p>
+<p><strong>DS-W04-T2 · Matrix multiplication (Core).</strong> Read matrix A (<code class="notranslate">m × n</code>) and matrix B (<code class="notranslate">p × q</code>). If <code class="notranslate">n</code> and <code class="notranslate">p</code> are different, print <code class="notranslate">not possible</code>. If not, print A × B. Count the multiplications and print the count. Test:</p>
+<pre class="notranslate"><code class="notranslate">A = 1 2 3      B = 1 2      A x B =  7  4
+    4 5 6          0 1              16 13
+                   2 0      multiplications = 12
+</code></pre>
+<p><strong>DS-W04-T3 · Pattern matching with C (Core).</strong> Read a pattern P and a text T. Print the index of the first match, counting from 0, and the number of letter comparisons C. If there is no match, print -1 and C. Do not use <code class="notranslate">find</code>. Test with this table:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>P</th>
+<th>T</th>
+<th>Index</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>abc</td>
+<td>ababc</td>
+<td>2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>aab</td>
+<td>abbabbbbabaaaabbb</td>
+<td>12</td>
+<td>22</td>
+</tr>
+<tr>
+<td>aaa</td>
+<td>aabaab</td>
+<td>-1</td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DS-W04-T4 · Sparse matrix (Extra).</strong> Read a matrix. In this task it is sparse if more than half of its elements are 0. Print <code class="notranslate">sparse</code> or <code class="notranslate">not sparse</code>. If it is sparse, print one line <code class="notranslate">row column value</code> for each element that is not 0. Then say how many numbers you stored, and how many the full matrix stores.</p>
+<h3>Short hints for the LeetCode rows</h3>
+<ul>
+<li><strong>LC 28:</strong> this is task T3 without the count. Do T3 first.</li>
+<li><strong>LC 1768:</strong> take one letter from each word in turn. Then add what is left.</li>
+<li><strong>LC 1672:</strong> one row is one customer. Find the largest row sum.</li>
+<li><strong>LC 566:</strong> number the elements in row-major order. Element <code class="notranslate">k</code> is at row <code class="notranslate">k / n</code> and column <code class="notranslate">k % n</code>.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can read and print a matrix that is not square.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a row-major and a column-major address by hand.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can pass one row to a function, and I can say why a column is different.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can multiply two matrices with three loops.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count the comparisons when I search for a pattern in a text.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li><code class="notranslate">m</code> and <code class="notranslate">n</code> are swapped in a loop. A square test hides this. Always test with a 2 × 3 or a 3 × 4 matrix.</li>
+<li>The row-major formula uses <code class="notranslate">m</code> where it needs <code class="notranslate">n</code>. Ask: "How many boxes are in one full row?" That number is <code class="notranslate">n</code>.</li>
+<li>The row sum is not set back to 0 for the next row.</li>
+<li>In matrix multiplication the sum is not set back to 0 for each cell.</li>
+<li>C is counted once for each position. It must be counted once for each letter comparison.</li>
+<li>The last start position is missed, because <code class="notranslate">k + m &lt; n</code> is used in place of <code class="notranslate">k + m &lt;= n</code>.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Index from 0 or from 1. The code uses 0. The theory exam often uses 1. Make students write which one they use.</li>
+<li>When a function takes a whole matrix, C++ needs the number of columns: <code class="notranslate">int a[][50]</code>. The reason is the row-major formula. It needs <code class="notranslate">n</code> to find a row.</li>
+</ul>
+<p><strong>Lab Test 1</strong></p>
+<ul>
+<li>Start on time. Collect at 35 minutes.</li>
+<li>The test covers week 3 and simple strings. It should not ask for this week's matrix work, because that is taught after the test.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Shorten Idea 3. Show the trace table and leave the code for task T3.</li>
+<li>In the class task, accept parts 1 and 2 in the lab. Part 3 can be shown at the start of week 5.</li>
+<li>Do not cut the row-major idea.</li>
+</ul>
+<p><strong>Auto-judged practice for weak students (not counted):</strong> the HackerRank array contest has <a href="https://www.hackerrank.com/contests/array-problems-1746719397/challenges/row-major-order" rel="nofollow">Row Major Order</a> and <a href="https://www.hackerrank.com/contests/array-problems-1746719397/challenges/column-major-order" rel="nofollow">Column Major Order</a>.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 04 — Monotonic stack and deque; stack and queue design · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W04.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W04</div>
+<div class="weeknav"><a href="W03.html">← Week 3</a><a href="../contests/C04.html">Thursday contest 4</a><a href="../Task_List.html">Task list</a><a href="W05.html">Week 5 →</a></div>
+<main>
+<h1>CSE-2430 · Week 04 — Monotonic stack and deque; stack and queue design</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>find the next greater or next smaller value for every position in O(n)</li>
+<li>keep the minimum or maximum of a sliding window in O(n) with a deque</li>
+<li>design a stack or queue where every operation is O(1), and explain the cost aloud</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Questions from last Thursday. Then one line on why we keep only useful values</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: the monotonic stack</td>
+</tr>
+<tr>
+<td>35–60</td>
+<td>Idea 2: the monotonic deque</td>
+</tr>
+<tr>
+<td>60–75</td>
+<td>Idea 3: a stack that knows its minimum</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p>Students know <code class="notranslate">push</code>, <code class="notranslate">pop</code> and <code class="notranslate">top</code>. Do not re-teach them. The new skill is to decide which values can be thrown away.</p>
+<p><strong>Idea 1 — The monotonic stack (25 min).</strong> For each position, find the position of the next greater value on its right. If there is none, print -1.</p>
+<p>Ask first: "We read from left to right. Which positions are still waiting for an answer?" Put them on a stack. When a bigger value arrives, it answers the waiting positions on top.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">ans</span>(n, -<span class="pl-c1">1</span>);
+stack&lt;<span class="pl-k">int</span>&gt; st;                       <span class="pl-c"><span class="pl-c">//</span> positions still waiting</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+    <span class="pl-k">while</span> (!st.<span class="pl-c1">empty</span>() &amp;&amp; a[st.<span class="pl-c1">top</span>()] &lt; a[i]) {
+        ans[st.<span class="pl-c1">top</span>()] = i;           <span class="pl-c"><span class="pl-c">//</span> a[i] is the first greater value</span>
+        st.<span class="pl-c1">pop</span>();
+    }
+    st.<span class="pl-c1">push</span>(i);
+}</pre></div>
+<p>Trace <code class="notranslate">4 2 3 5 1</code> on the board.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>i</th>
+<th>a[i]</th>
+<th>Answered now</th>
+<th>Stack after (positions)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>4</td>
+<td>none</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>none</td>
+<td>0 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>position 1</td>
+<td>0 2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+<td>positions 2 and 0</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>none</td>
+<td>3 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Positions 3 and 4 stay on the stack. Their answer is -1.</p>
+<p>Each position is pushed once and popped at most once. So the total is O(n).</p>
+<p>The four versions differ only in the comparison and the direction. For "next smaller", change <code class="notranslate">&lt;</code> to <code class="notranslate">&gt;</code>. For "previous greater", pop every value that is not greater than <code class="notranslate">a[i]</code>, and then the top is the answer.</p>
+<p><strong>Idea 2 — The monotonic deque (25 min).</strong> Find the minimum of every window of length k.</p>
+<p>Ask first: "The window holds 5, and then 3 arrives after it. Can 5 ever be the minimum again?" No. The 3 is smaller and it leaves later. So throw the 5 away. The values left in the deque go up from front to back, and the front is the minimum.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">deque&lt;<span class="pl-k">int</span>&gt; dq;                       <span class="pl-c"><span class="pl-c">//</span> positions, values go up</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+    <span class="pl-k">while</span> (!dq.<span class="pl-c1">empty</span>() &amp;&amp; a[dq.<span class="pl-c1">back</span>()] &gt;= a[i]) dq.<span class="pl-c1">pop_back</span>();
+    dq.<span class="pl-c1">push_back</span>(i);
+    <span class="pl-k">if</span> (dq.<span class="pl-c1">front</span>() &lt;= i - k) dq.<span class="pl-c1">pop_front</span>();   <span class="pl-c"><span class="pl-c">//</span> left the window</span>
+    <span class="pl-k">if</span> (i &gt;= k - <span class="pl-c1">1</span>) cout &lt;&lt; a[dq.<span class="pl-c1">front</span>()] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Try <code class="notranslate">5 3 4 1 2 6</code> with k = 3. The output is <code class="notranslate">3 1 1 1</code>.</p>
+<p>Two rules to write on the board:</p>
+<ol>
+<li>The back removes values that are <strong>useless</strong>.</li>
+<li>The front removes values that are <strong>too old</strong>.</li>
+</ol>
+<p><strong>Idea 3 — A stack that knows its minimum (15 min).</strong> Support <code class="notranslate">push</code>, <code class="notranslate">pop</code>, <code class="notranslate">top</code> and <code class="notranslate">getMin</code>, each in O(1).</p>
+<p>Ask first: "After a pop, what was the minimum before that value came?" We need the old minimum back. So store it with every value.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">MinStack</span> {
+    vector&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt; s;         <span class="pl-c"><span class="pl-c">//</span> value, minimum so far</span>
+    <span class="pl-k">void</span> <span class="pl-en">push</span>(<span class="pl-k">int</span> x) {
+        <span class="pl-k">int</span> m = x;
+        <span class="pl-k">if</span> (!s.<span class="pl-c1">empty</span>()) m = <span class="pl-c1">min</span>(m, s.<span class="pl-c1">back</span>().<span class="pl-smi">second</span>);
+        s.<span class="pl-c1">push_back</span>({x, m});
+    }
+    <span class="pl-k">void</span> <span class="pl-en">pop</span>() { s.<span class="pl-c1">pop_back</span>(); }
+    <span class="pl-k">int</span> <span class="pl-en">top</span>() { <span class="pl-k">return</span> s.<span class="pl-c1">back</span>().<span class="pl-smi">first</span>; }
+    <span class="pl-k">int</span> <span class="pl-en">getMin</span>() { <span class="pl-k">return</span> s.<span class="pl-c1">back</span>().<span class="pl-smi">second</span>; }
+};</pre></div>
+<p>The lesson for design problems: store a little more with each item, and the slow question becomes a quick look. LC 1381 in the home list uses the same lesson.</p>
+<h2>3 · Class task</h2>
+<p>There are n integers and a number L. Find the length of the longest subarray where the maximum minus the minimum is <strong>at most</strong> L. Limits: n up to 200000, values from 0 to 10⁹, L from 0 to 10⁹.</p>
+<p>Input: n and L, then the n numbers.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">4 4</code> / <code class="notranslate">8 2 4 7</code></td>
+<td><code class="notranslate">2</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">6 5</code> / <code class="notranslate">10 1 2 4 7 2</code></td>
+<td><code class="notranslate">4</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">3 0</code> / <code class="notranslate">5 5 5</code></td>
+<td><code class="notranslate">3</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>This task joins week 3 and week 4. The window comes from week 3. The minimum and maximum come from today.</p>
+<p>Hint to give only after 10 minutes: "Use two deques, one for the minimum and one for the maximum. When the window is bad, move l. When does a deque lose its front?"</p>
+<p><strong>Done</strong> means all three of these:</p>
+<ul>
+<li>the program is right on the three samples</li>
+<li>the program is O(n), with two deques</li>
+<li>the student can say why a value removed from the back can never be needed again</li>
+</ul>
+<p>A student who uses a <code class="notranslate">multiset</code> has an O(n log n) solution. Accept it as half done, and ask for the deques next. The teacher or TA marks it at the desk.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C04.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Do the Core rows first. "Not checked" means the tags come from Codeforces and nobody on the team has checked them. The Codeforces rows are the rating track, so they may not need this week's idea. Read the statement yourself before you choose a method.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1100/B" rel="nofollow">1100B · Build a Contest</a></td>
+<td>1300</td>
+<td>tags: data structures, implementation (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1279/C" rel="nofollow">1279C · Stack of Presents</a></td>
+<td>1400</td>
+<td>tags: data structures, implementation (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/612/C" rel="nofollow">612C · Replace To Make Regular Bracket Sequence</a></td>
+<td>1400</td>
+<td>tags: data structures, expression parsing, math (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/daily-temperatures/" rel="nofollow">LC 739 · Daily Temperatures</a></td>
+<td>Medium</td>
+<td>Monotonic stack of positions: the next greater value on the right</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/design-a-stack-with-increment-operation/" rel="nofollow">LC 1381 · Design a Stack With Increment Operation</a></td>
+<td>Medium</td>
+<td>Stack design: make the range update O(1) by storing the increment and passing it down on pop</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1645" rel="nofollow">CSES 1645 · Nearest Smaller Values (CSES, Sorting and Searching)</a></td>
+<td>own</td>
+<td>Monotonic stack: the nearest smaller value on the left</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1466/D" rel="nofollow">1466D · 13th Labour of Heracles</a></td>
+<td>1500</td>
+<td>tags: data structures, greedy, sortings, trees (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1883/D" rel="nofollow">1883D · In Love</a></td>
+<td>1500</td>
+<td>tags: data structures, greedy (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1779/C" rel="nofollow">1779C · Least Prefix Sum</a></td>
+<td>1600</td>
+<td>tags: data structures, greedy (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/" rel="nofollow">LC 84 · Largest Rectangle in Histogram</a></td>
+<td>Hard</td>
+<td>Monotonic stack: the nearest smaller bar on both sides gives the width of each rectangle</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/trapping-rain-water/" rel="nofollow">LC 42 · Trapping Rain Water</a></td>
+<td>Hard</td>
+<td>Water above a bar depends on the highest bar on each side; solve with a stack or with two pointers</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1644" rel="nofollow">CSES 1644 · Maximum Subarray Sum II (CSES, Sorting and Searching)</a></td>
+<td>own</td>
+<td>Prefix sums, plus a monotonic deque that keeps the smallest prefix in range</td>
+</tr>
+</tbody>
+</table></div>
+<p>One more job, not counted: solve LC 239 from week 3 again, now in O(n) with a deque.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write "next greater value" from memory, and change it to "next smaller".</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why each position is pushed once and popped at most once.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what the front and the back of a monotonic deque remove, and why.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can design a stack that returns its minimum in O(1).</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I solved the 6 Core home problems, and I can explain each one.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Solution of the class task</strong></p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n, L;
+    cin &gt;&gt; n &gt;&gt; L;
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;x : a) cin &gt;&gt; x;
+
+    deque&lt;<span class="pl-k">int</span>&gt; lo, hi;               <span class="pl-c"><span class="pl-c">//</span> positions; front of lo = min, front of hi = max</span>
+    <span class="pl-k">int</span> l = <span class="pl-c1">0</span>, best = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> r = <span class="pl-c1">0</span>; r &lt; n; r++) {
+        <span class="pl-k">while</span> (!lo.<span class="pl-c1">empty</span>() &amp;&amp; a[lo.<span class="pl-c1">back</span>()] &gt;= a[r]) lo.<span class="pl-c1">pop_back</span>();
+        <span class="pl-k">while</span> (!hi.<span class="pl-c1">empty</span>() &amp;&amp; a[hi.<span class="pl-c1">back</span>()] &lt;= a[r]) hi.<span class="pl-c1">pop_back</span>();
+        lo.<span class="pl-c1">push_back</span>(r);
+        hi.<span class="pl-c1">push_back</span>(r);
+        <span class="pl-k">while</span> (a[hi.<span class="pl-c1">front</span>()] - a[lo.<span class="pl-c1">front</span>()] &gt; L) {
+            <span class="pl-k">if</span> (lo.<span class="pl-c1">front</span>() == l) lo.<span class="pl-c1">pop_front</span>();
+            <span class="pl-k">if</span> (hi.<span class="pl-c1">front</span>() == l) hi.<span class="pl-c1">pop_front</span>();
+            l++;
+        }
+        best = <span class="pl-c1">max</span>(best, r - l + <span class="pl-c1">1</span>);
+    }
+    cout &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>The deques never become empty inside the inner loop. When l = r, the maximum and the minimum are the same value, so the difference is 0 and the loop stops.</p>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The stack holds values, but the problem needs a distance. Store positions. The value is always <code class="notranslate">a[position]</code>.</li>
+<li><code class="notranslate">top()</code> or <code class="notranslate">front()</code> is called on an empty container. Check <code class="notranslate">empty()</code> first, on the left side of <code class="notranslate">&amp;&amp;</code>.</li>
+<li><code class="notranslate">&lt;</code> and <code class="notranslate">&lt;=</code> are mixed up. Test with equal values, such as <code class="notranslate">5 5 5</code>.</li>
+<li>LC 84: the bars left on the stack at the end are forgotten. Add a bar of height 0 at the end.</li>
+<li>LC 1381: the student adds to every item in a loop. It passes, but it is not the O(1) idea.</li>
+<li>CSES 1644: sums need <code class="notranslate">long long</code>, and the window is on the prefix sums, not on the array.</li>
+</ul>
+<p><strong>What to watch.</strong> Many students can copy the loop but cannot say what the stack means. Ask: "What is true about every position on this stack?" The answer is: "It has not met a greater value yet."</p>
+<p><strong>About the Codeforces rows.</strong> All six rows are tags-only. No row in this week's pool is tagged as a monotonic stack or deque problem, because Codeforces has no such tag. We chose rows with the "data structures" tag. The topic practice is in the LeetCode and CSES rows. Read the editorial before you give a hint.</p>
+<p><strong>If time is short.</strong> Skip idea 3 and give it as reading (LC 155 is the same problem). Keep ideas 1 and 2, and the class task. For a weak group, give LC 1475 or LC 901 as a warm-up. They are not on the counted list.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

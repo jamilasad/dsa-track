@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 12 — Prefix sums and precomputation · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W12.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W12</div>
+<div class="weeknav"><a href="W11.html">← Week 11</a><a href="../contests/C12.html">Thursday contest 12</a><a href="../Task_List.html">Task list</a><a href="W13.html">Week 13 →</a></div>
+<main>
+<h1>CSE-1230 · Week 12 — Prefix sums and precomputation</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>build a prefix sum array and answer a range sum in one subtraction;</li>
+<li>see when a program repeats the same work, and do that work once before the queries;</li>
+<li>keep a running sum and its largest or smallest value in one pass;</li>
+<li>list all special numbers first when there are only a few of them.</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Questions from last week's list</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: prefix sums</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>Idea 2: running sum, best prefix, cut point</td>
+</tr>
+<tr>
+<td>50–70</td>
+<td>Idea 3: precompute, then answer</td>
+</tr>
+<tr>
+<td>70–115</td>
+<td>Class task. The week 12 viva runs at the same time</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Home list and Thursday contest</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · Prefix sums (25 min)</h3>
+<p><strong>Ask first.</strong> There are 100000 numbers and 100000 questions. Each question asks for the sum from position <code class="notranslate">l</code> to position <code class="notranslate">r</code>. A loop for each question can take 10000000000 steps. What work is repeated?</p>
+<p>Let <code class="notranslate">p[i]</code> be the sum of the first <code class="notranslate">i</code> numbers, with <code class="notranslate">p[0] = 0</code>.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>i</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a[i]</td>
+<td></td>
+<td>3</td>
+<td>1</td>
+<td>4</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>p[i]</td>
+<td>0</td>
+<td>3</td>
+<td>4</td>
+<td>8</td>
+<td>9</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div>
+<p>The sum from 2 to 4 is <code class="notranslate">p[4] - p[1] = 9 - 3 = 6</code>. Check it: 1 + 4 + 1 = 6.</p>
+<p><strong>Rule:</strong> sum from <code class="notranslate">l</code> to <code class="notranslate">r</code> is <code class="notranslate">p[r] - p[l - 1]</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n, q;
+    cin &gt;&gt; n &gt;&gt; q;
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">p</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> a;
+        cin &gt;&gt; a;
+        p[i] = p[i - <span class="pl-c1">1</span>] + a;
+    }
+    <span class="pl-k">while</span> (q--) {
+        <span class="pl-k">int</span> l, r;
+        cin &gt;&gt; l &gt;&gt; r;
+        cout &lt;&lt; p[r] - p[l - <span class="pl-c1">1</span>] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+<p>Three points to say aloud:</p>
+<ul>
+<li>Start at position 1. Then <code class="notranslate">l = 1</code> uses <code class="notranslate">p[0]</code>, and no special case is needed.</li>
+<li>Use <code class="notranslate">long long</code>. The sum is much larger than one number.</li>
+<li>The array must not change between questions.</li>
+</ul>
+<p><strong>Counting is also a sum.</strong> To count even numbers in a range, put 1 for an even number and 0 for an odd one. Then use the same prefix array.</p>
+<h3>Idea 2 · Running sum, best prefix, cut point (15 min)</h3>
+<p>Sometimes no array is needed. One variable is enough.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>, best = <span class="pl-c1">0</span>;       <span class="pl-c"><span class="pl-c">//</span> best = 0 means "take nothing"</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+    sum += a[i];
+    best = <span class="pl-c1">max</span>(best, sum);
+}</pre></div>
+<p>For <code class="notranslate">2 -5 4 3 -1</code> the running sum is 2, -3, 1, 4, 3. The best prefix sum is 4.</p>
+<p>Change <code class="notranslate">max</code> to <code class="notranslate">min</code> and you have the lowest point of the running sum.</p>
+<p><strong>Cut point.</strong> Cut the array into a left part and a right part. If the left sum is <code class="notranslate">sum</code>, the right sum is <code class="notranslate">total - sum</code>. So one pass checks every cut.</p>
+<h3>Idea 3 · Precompute, then answer (20 min)</h3>
+<p>Precompute means: do the work once, before the questions. There are two common forms.</p>
+<p><strong>Form A: a table for every value.</strong> The digit sum of <code class="notranslate">x</code> is the digit sum of <code class="notranslate">x / 10</code> plus the last digit. The smaller answer is already in the table.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">ds</span>(<span class="pl-c1">1000001</span>, <span class="pl-c1">0</span>);
+<span class="pl-k">for</span> (<span class="pl-k">int</span> x = <span class="pl-c1">1</span>; x &lt;= <span class="pl-c1">1000000</span>; x++) ds[x] = ds[x / <span class="pl-c1">10</span>] + x % <span class="pl-c1">10</span>;</pre></div>
+<p><strong>Form B: a short list of special numbers.</strong> Up to 1000000000 there are only 30 powers of two, counting 1. So build the list once and check each number in it. Do not test every number up to <code class="notranslate">n</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; powers;
+<span class="pl-k">for</span> (<span class="pl-k">long</span> <span class="pl-k">long</span> v = <span class="pl-c1">1</span>; v &lt;= <span class="pl-c1">1000000000</span>; v *= <span class="pl-c1">2</span>) powers.push_back(v);</pre></div>
+<p>Ask this for each new problem: <strong>"How many special numbers are there?"</strong> If there are few, make them all.</p>
+<h2>3 · Class task</h2>
+<p><strong>Digit sum queries.</strong> A number is <em>good</em> if its digit sum is divisible by 5. You get <code class="notranslate">q</code> questions. Each question gives <code class="notranslate">l</code> and <code class="notranslate">r</code>. Print how many good numbers are in the range from <code class="notranslate">l</code> to <code class="notranslate">r</code>, both ends included.</p>
+<p>Limits: <code class="notranslate">1 &lt;= q &lt;= 100000</code>, <code class="notranslate">1 &lt;= l &lt;= r &lt;= 1000000</code>.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">3</code> then <code class="notranslate">1 20</code>, <code class="notranslate">5 5</code>, <code class="notranslate">6 13</code></td>
+<td><code class="notranslate">3</code>, <code class="notranslate">1</code>, <code class="notranslate">0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The good numbers from 1 to 20 are 5, 14 and 19.</p>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>the sample is right;</li>
+<li>both tables are built once, before the first question;</li>
+<li>each question is answered with one subtraction;</li>
+<li>the student can say why the code uses <code class="notranslate">l - 1</code> and not <code class="notranslate">l</code>.</li>
+</ul>
+<p>Teacher's solution:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">const</span> <span class="pl-k">int</span> N = <span class="pl-c1">1000000</span>;
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">ds</span>(N + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>), <span class="pl-c1">p</span>(N + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x = <span class="pl-c1">1</span>; x &lt;= N; x++) {
+        ds[x] = ds[x / <span class="pl-c1">10</span>] + x % <span class="pl-c1">10</span>;
+        p[x] = p[x - <span class="pl-c1">1</span>];
+        <span class="pl-k">if</span> (ds[x] % <span class="pl-c1">5</span> == <span class="pl-c1">0</span>) p[x]++;
+    }
+    <span class="pl-k">int</span> q;
+    cin &gt;&gt; q;
+    <span class="pl-k">while</span> (q--) {
+        <span class="pl-k">int</span> l, r;
+        cin &gt;&gt; l &gt;&gt; r;
+        cout &lt;&lt; p[r] - p[l - <span class="pl-c1">1</span>] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+}</pre></div>
+<h2>4 · Thursday contest</h2>
+<p>See <a href="../contests/C12.html">contests/C12.md</a>.</p>
+<h2>5 · Home task list</h2>
+<p>Core first: 6 problems. Extra: 6 problems. The last four Extra rows go back to week 11.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1277/A" rel="nofollow">1277A Happy Birthday, Polycarp!</a></td>
+<td>1000</td>
+<td>Generate the 81 numbers made of one repeated digit, then count</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/893/B" rel="nofollow">893B Beautiful Divisors</a></td>
+<td>1000</td>
+<td>Generate the few special numbers first, then test each as a divisor</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/620/B" rel="nofollow">620B Grandfather Dovlet’s calculator</a></td>
+<td>1000</td>
+<td>A small table of segments per digit, then sum over the range</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/357/A" rel="nofollow">357A Group of Students</a></td>
+<td>1000</td>
+<td>Move a cut point and keep a running sum for both groups</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1469/B" rel="nofollow">1469B Red and Blue</a></td>
+<td>1000</td>
+<td>The best prefix sum of each of two arrays</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/978/C" rel="nofollow">978C Letters</a></td>
+<td>1000</td>
+<td>Prefix sums of block sizes, then find the block of each query</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/14/B" rel="nofollow">14B Young Photographer</a></td>
+<td>1000</td>
+<td>Overlap of many segments: largest left end, smallest right end</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1374/C" rel="nofollow">1374C Move Brackets</a></td>
+<td>1000</td>
+<td>Running balance and its minimum</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/777/A" rel="nofollow">777A Shell Game</a></td>
+<td>1000</td>
+<td>Swaps repeat with period six, so reduce n mod 6 (week 11 link)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/742/A" rel="nofollow">742A Arpa’s hard exam and Mehrdad’s naive cheat</a></td>
+<td>1000</td>
+<td>Last digits repeat with period four (week 11 link)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1237/A" rel="nofollow">1237A Balanced Rating Changes</a></td>
+<td>1000</td>
+<td>Halve the numbers and alternate the rounding on odds (parity)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1447/B" rel="nofollow">1447B Numbers Box</a></td>
+<td>1000</td>
+<td>The parity of the count of negatives never changes (invariant)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can build a prefix sum array with <code class="notranslate">p[0] = 0</code> and say what <code class="notranslate">p[i]</code> means.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the range sum from <code class="notranslate">l</code> to <code class="notranslate">r</code> without a loop.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can turn "how many in this range" into a sum of 0s and 1s.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the best prefix sum in one pass, with no array.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what to precompute, and I build it only once.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Writing <code class="notranslate">p[r] - p[l]</code>. This loses the number at position <code class="notranslate">l</code>.</li>
+<li>Using <code class="notranslate">int</code> for the prefix array of large numbers.</li>
+<li>Building the table again inside each test case or each question.</li>
+<li>Starting <code class="notranslate">best</code> at 0 when an empty prefix is not allowed. Then it must start at the first prefix sum.</li>
+<li>Slow input and output. For 100000 questions use <code class="notranslate">"\n"</code>, not <code class="notranslate">endl</code>. If it is still slow, add <code class="notranslate">ios::sync_with_stdio(false); cin.tie(nullptr);</code>.</li>
+</ul>
+<p><strong>Help for single problems</strong></p>
+<ul>
+<li>1277A: ask how many such numbers exist. There are 9 digits and 9 lengths, so 81.</li>
+<li>620B: ask for the cost of one digit first. Then the cost of one number.</li>
+<li>357A: ask what the right group's sum is when the left sum is known.</li>
+<li>1469B: ask whether the choice in one array changes the choice in the other.</li>
+<li>978C: CP1 does not teach binary search. If the queries come in increasing order, one pointer that only moves forward is enough. Tell students to check this in the statement.</li>
+<li>14B: ask what the largest left end and the smallest right end tell you. Have students check in the statement whether each pair of ends comes in order.</li>
+<li>1374C: write +1 for an opening bracket and -1 for a closing one. Watch the lowest point.</li>
+</ul>
+<p><strong>Viva (10 marks over weeks 6 and 12).</strong> The student explains two of their own solves. Pick solves from weeks 7 to 11. Good questions: "What does this variable hold after the third step?" and "What input would break this line?" A solve that cannot be explained is struck, with that week's mark. In a large class the viva will not fit in 45 minutes. Finish it on Thursday with the TA.</p>
+<p><strong>If time is short:</strong> cut the cut-point part of Idea 2. Do not cut the <code class="notranslate">p[0] = 0</code> rule or the class task.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

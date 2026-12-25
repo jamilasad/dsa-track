@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 10 — Constructive patterns · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W10.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W10</div>
+<div class="weeknav"><a href="W09.html">← Week 9</a><a href="../contests/C10.html">Thursday contest 10</a><a href="../Task_List.html">Task list</a><a href="W11.html">Week 11 →</a></div>
+<main>
+<h1>CSE-1230 · Week 10 — Constructive patterns</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>build an answer that follows the rules, instead of searching for it</li>
+<li>find a pattern by solving n = 1, 2, 3, 4 by hand</li>
+<li>say when no answer exists, and print what the problem asks for in that case</li>
+<li>check their own answer with a short checker, because many answers can be correct</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>What a constructive problem is. "Print any" means your output can differ from the sample</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: shift a simple list</td>
+</tr>
+<tr>
+<td>35–60</td>
+<td>Idea 2: put evens and odds in separate blocks</td>
+</tr>
+<tr>
+<td>60–80</td>
+<td>Idea 3: start with the smallest choice, put the rest in the last place</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write these four steps on the board. Use them for every example.</p>
+<ol>
+<li>Solve small cases by hand.</li>
+<li>Find the pattern.</li>
+<li>Find the cases where no answer exists.</li>
+<li>Check the rule on your output, not on the sample.</li>
+</ol>
+<p><strong>Idea 1 — Shift a simple list (25 min).</strong> Print the numbers 1 to n in an order where no number is in its own place. So <code class="notranslate">p[i] != i</code> for every i.</p>
+<p>Ask first: "Take 1 2 3 4. What is the smallest change that moves every number?" Move the first number to the end: <code class="notranslate">2 3 4 1</code>. For n = 1 there is no answer.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    <span class="pl-k">if</span> (n == <span class="pl-c1">1</span>) {
+        cout &lt;&lt; -<span class="pl-c1">1</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">2</span>; i &lt;= n; i++) cout &lt;&lt; i &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+    cout &lt;&lt; <span class="pl-c1">1</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p><strong>Idea 2 — Evens and odds in blocks (25 min).</strong> Print the numbers 1 to n in an order where two neighbours never differ by exactly 1.</p>
+<p>Ask first: "Which numbers can safely stand side by side?" Two even numbers never differ by 1. Two odd numbers never differ by 1. So print all the evens, then all the odds. Only the place where the blocks meet needs a check.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    <span class="pl-k">if</span> (n == <span class="pl-c1">2</span> || n == <span class="pl-c1">3</span>) {
+        cout &lt;&lt; -<span class="pl-c1">1</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">2</span>; i &lt;= n; i += <span class="pl-c1">2</span>) cout &lt;&lt; i &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i += <span class="pl-c1">2</span>) cout &lt;&lt; i &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+    cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>For n = 4 it prints <code class="notranslate">2 4 1 3</code>. The blocks meet at 4 and 1, and the difference is 3. For a bigger n the difference there is bigger. For n = 2 and n = 3 no order works. Let the students try them all by hand.</p>
+<p><strong>Idea 3 — Smallest first, the rest in the last place (20 min).</strong> Print n different positive integers with sum S.</p>
+<p>Ask first: "What is the smallest possible sum?" It is 1 + 2 + … + n = n(n+1)/2. If S is smaller, there is no answer. If not, print 1, 2, …, n−1, and make the last number whatever is left.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> n, S;
+    cin &gt;&gt; n &gt;&gt; S;
+    <span class="pl-k">if</span> (S &lt; n * (n + <span class="pl-c1">1</span>) / <span class="pl-c1">2</span>) {
+        cout &lt;&lt; -<span class="pl-c1">1</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">long</span> <span class="pl-k">long</span> i = <span class="pl-c1">1</span>; i &lt; n; i++) cout &lt;&lt; i &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+    cout &lt;&lt; S - n * (n - <span class="pl-c1">1</span>) / <span class="pl-c1">2</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>The last number is at least n, so it is different from all the others. Try n = 3, S = 10: the output is <code class="notranslate">1 2 7</code>.</p>
+<h2>3 · Class task</h2>
+<p>Read two integers a and b (0 to 100000, and a + b is at least 1). Print a string with exactly a zeros and b ones, where no two neighbours are equal. If no such string exists, print -1. If there are many answers, print any.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">3 2</code></td>
+<td><code class="notranslate">01010</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">2 2</code></td>
+<td><code class="notranslate">0101</code> or <code class="notranslate">1010</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">0 1</code></td>
+<td><code class="notranslate">1</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">2 4</code></td>
+<td><code class="notranslate">-1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hint to give only after 10 minutes: "The characters must take turns. How different can a and b be?"</p>
+<p>The answer exists only when a and b differ by at most 1. Start with the character that has more copies, then take turns.</p>
+<p><strong>Done</strong> means: the program is right on all four samples, and the student has checked three more outputs of their own. The check is: count the zeros, count the ones, and look for equal neighbours. The student can also say why <code class="notranslate">2 4</code> has no answer. The teacher or TA marks it at the desk.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C10.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Do the Core rows first. The tags come from Codeforces and nobody has checked them. Read each statement yourself before you choose a method.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1831/B" rel="nofollow">1831B · Array merging</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/688/B" rel="nofollow">688B · Lovely Palindromes</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, math (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1715/B" rel="nofollow">1715B · Beautiful Array</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1520/C" rel="nofollow">1520C · Not Adjacent Matrix</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms (not checked)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1659/A" rel="nofollow">1659A · Red Versus Blue</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy, implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1326/A" rel="nofollow">1326A · Bad Ugly Numbers</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, number theory (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1521/A" rel="nofollow">1521A · Nastia and Nearly Good Numbers</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1353/C" rel="nofollow">1353C · Board Moves</a></td>
+<td>1000</td>
+<td>tags: math (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1691/B" rel="nofollow">1691B · Shoe Shuffling</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy, implementation, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1614/B" rel="nofollow">1614B · Divan and a New Project</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1490/B" rel="nofollow">1490B · Balanced Remainders</a></td>
+<td>1000</td>
+<td>tags: brute force, constructive algorithms, math (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1772/C" rel="nofollow">1772C · Different Differences</a></td>
+<td>1000</td>
+<td>tags: constructive algorithms, greedy, math (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I solve n = 1, 2, 3, 4 by hand before I write code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when no answer exists, and why.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can check an output against the rules, even when it is different from the sample.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can use the three patterns: shift, blocks, and "the rest in the last place".</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I solved the 6 Core home problems, and I can explain each one.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The student thinks the program is wrong because it differs from the sample. Read the statement: does it say "print any"?</li>
+<li>The small cases are forgotten. Test n = 1, 2, 3 every time.</li>
+<li>The student tries all orders. For n = 10 there are already 3628800 orders. Go back to a pattern.</li>
+<li>The pattern is guessed from one case. Ask for two more cases before any code.</li>
+<li><code class="notranslate">n * (n + 1) / 2</code> overflows in <code class="notranslate">int</code>. Use <code class="notranslate">long long</code>.</li>
+</ul>
+<p><strong>What to watch.</strong> Weak students wait for the "trick". Give them n = 4 and a pencil. Ask "what did you do?" and let them turn their own steps into a loop.</p>
+<p><strong>If time is short.</strong> Skip idea 3 and give it as reading. Keep ideas 1 and 2, and the class task.</p>
+<p><strong>About the home list.</strong> All 12 problems are tags-only. We have no checked technique for them. Read the statement and the editorial before you give a hint. Problem 1353C has only the tag "math". It is here because the pool had no better constructive row without a "binary search" tag, and CP1 does not teach binary search.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

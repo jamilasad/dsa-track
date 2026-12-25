@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 06 — Linked list 2: insert, delete, reverse, merge, the two-way list · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W06.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W06</div>
+<div class="weeknav"><a href="W05.html">← Week 5</a><a href="../contests/C06.html">Thursday contest 6</a><a href="../Task_List.html">Task list</a><a href="W07.html">Week 7 →</a></div>
+<main>
+<h1>CSE-2322 · Week 06 — Linked list 2: insert, delete, reverse, merge, the two-way list</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can insert and delete at the front, at the end and at a position.<br>
+They can reverse a list with three pointers and merge two sorted lists.<br>
+They can build a two-way list and say what the second pointer costs.<br>
+They have explained their own code in viva round 1 (4 marks).</p>
+<h2>2 · In class (2 hours)</h2>
+<p>The viva and the class task run at the same time. Teach first, then call students one by one while the others code.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–15</td>
+<td>Idea 1: insert and delete change one or two arrows</td>
+</tr>
+<tr>
+<td>15–30</td>
+<td>Idea 2: reverse with three pointers. Draw first, type second.</td>
+</tr>
+<tr>
+<td>30–40</td>
+<td>Idea 3: the two-way list</td>
+</tr>
+<tr>
+<td>40–115</td>
+<td>Class task. Viva round 1 at the teacher's desk. The TA marks the class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Say who still needs a viva, and when. Read out the home list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — insert and delete.</strong> To insert or delete at a position, stop at the node <em>before</em> it. The front has no node before it, so it is a special case.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Node</span> {
+    <span class="pl-k">int</span> data;
+    Node* next;
+};
+
+<span class="pl-k">void</span> <span class="pl-en">insertFirst</span>(Node*&amp; head, <span class="pl-k">int</span> value) {
+    head = <span class="pl-k">new</span> Node{value, head};
+}
+
+<span class="pl-k">void</span> <span class="pl-en">deleteAt</span>(Node*&amp; head, <span class="pl-k">int</span> pos) {      <span class="pl-c"><span class="pl-c">//</span> pos counts from 1</span>
+    <span class="pl-k">if</span> (head == <span class="pl-c1">nullptr</span> || pos &lt; <span class="pl-c1">1</span>) <span class="pl-k">return</span>;
+    <span class="pl-k">if</span> (pos == <span class="pl-c1">1</span>) {
+        Node* old = head;
+        head = head-&gt;<span class="pl-smi">next</span>;
+        <span class="pl-k">delete</span> old;
+        <span class="pl-k">return</span>;
+    }
+    Node* prev = head;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; pos - <span class="pl-c1">1</span> &amp;&amp; prev-&gt;<span class="pl-smi">next</span> != <span class="pl-c1">nullptr</span>; i++) {
+        prev = prev-&gt;<span class="pl-smi">next</span>;
+    }
+    <span class="pl-k">if</span> (prev-&gt;<span class="pl-smi">next</span> == <span class="pl-c1">nullptr</span>) <span class="pl-k">return</span>;     <span class="pl-c"><span class="pl-c">//</span> no such node</span>
+    Node* old = prev-&gt;<span class="pl-smi">next</span>;
+    prev-&gt;<span class="pl-smi">next</span> = old-&gt;<span class="pl-smi">next</span>;
+    <span class="pl-k">delete</span> old;
+}</pre></div>
+<p>Ask: "Why is there an <code class="notranslate">&amp;</code> in <code class="notranslate">Node*&amp; head</code>?" Remove it and run. The caller's <code class="notranslate">head</code> does not change.</p>
+<p><strong>Idea 2 — reverse.</strong> Save the next node. Turn the arrow. Move both pointers.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">reverseList</span>(Node*&amp; head) {
+    Node* prev = <span class="pl-c1">nullptr</span>;
+    Node* cur = head;
+    <span class="pl-k">while</span> (cur != <span class="pl-c1">nullptr</span>) {
+        Node* nxt = cur-&gt;<span class="pl-smi">next</span>;   <span class="pl-c"><span class="pl-c">//</span> save</span>
+        cur-&gt;<span class="pl-smi">next</span> = prev;        <span class="pl-c"><span class="pl-c">//</span> turn</span>
+        prev = cur;              <span class="pl-c"><span class="pl-c">//</span> move</span>
+        cur = nxt;
+    }
+    head = prev;
+}</pre></div>
+<p>Ask: "What is lost if we skip the first line of the loop?" The rest of the list is lost.</p>
+<p><strong>Idea 3 — the two-way list.</strong> Each node also keeps the address of the node before it.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">DNode</span> {
+    <span class="pl-k">int</span> data;
+    DNode* prev;
+    DNode* next;
+};
+
+<span class="pl-k">void</span> <span class="pl-en">removeNode</span>(DNode*&amp; head, DNode*&amp; tail, DNode* p) {
+    <span class="pl-k">if</span> (p-&gt;<span class="pl-smi">prev</span> != <span class="pl-c1">nullptr</span>) p-&gt;<span class="pl-smi">prev</span>-&gt;<span class="pl-smi">next</span> = p-&gt;<span class="pl-smi">next</span>;
+    <span class="pl-k">else</span> head = p-&gt;<span class="pl-smi">next</span>;
+    <span class="pl-k">if</span> (p-&gt;<span class="pl-smi">next</span> != <span class="pl-c1">nullptr</span>) p-&gt;<span class="pl-smi">next</span>-&gt;<span class="pl-smi">prev</span> = p-&gt;<span class="pl-smi">prev</span>;
+    <span class="pl-k">else</span> tail = p-&gt;<span class="pl-smi">prev</span>;
+    <span class="pl-k">delete</span> p;
+}</pre></div>
+<p>With the address of a node in hand, this delete is O(1). In a one-way list we must first walk to the node before it. The cost is one more pointer in every node, and more arrows to keep right.</p>
+<p><strong>Merge</strong> is not taught on the board. It is LC 21 in the home list. Say one sentence: "Compare the two front nodes, take the smaller one, and join it to the end of the answer."</p>
+<h2>3 · Class task</h2>
+<p><strong>The full one-way list.</strong></p>
+<p>Write a class <code class="notranslate">LinkedList</code> with a private <code class="notranslate">head</code> and these functions:</p>
+<p><code class="notranslate">insertFirst(x)</code>, <code class="notranslate">insertLast(x)</code>, <code class="notranslate">insertAt(pos, x)</code>, <code class="notranslate">deleteFirst()</code>, <code class="notranslate">deleteAt(pos)</code>, <code class="notranslate">reverse()</code>, <code class="notranslate">display()</code>.</p>
+<p>Positions count from 1. <code class="notranslate">insertAt(pos, x)</code> puts <code class="notranslate">x</code> at position <code class="notranslate">pos</code>. If the position is not valid, change nothing and print <code class="notranslate">Invalid position</code>.</p>
+<p>Run these calls in <code class="notranslate">main</code>, in this order:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Call</th>
+<th>List after it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">insertLast(10)</code>, <code class="notranslate">insertLast(20)</code>, <code class="notranslate">insertLast(30)</code></td>
+<td>10 20 30</td>
+</tr>
+<tr>
+<td><code class="notranslate">insertFirst(5)</code></td>
+<td>5 10 20 30</td>
+</tr>
+<tr>
+<td><code class="notranslate">insertAt(3, 15)</code></td>
+<td>5 10 15 20 30</td>
+</tr>
+<tr>
+<td><code class="notranslate">deleteFirst()</code></td>
+<td>10 15 20 30</td>
+</tr>
+<tr>
+<td><code class="notranslate">deleteAt(4)</code></td>
+<td>10 15 20</td>
+</tr>
+<tr>
+<td><code class="notranslate">deleteAt(9)</code></td>
+<td>Invalid position, list stays the same</td>
+</tr>
+<tr>
+<td><code class="notranslate">reverse()</code></td>
+<td>20 15 10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>The output matches the table.</li>
+<li><code class="notranslate">deleteFirst()</code>, <code class="notranslate">reverse()</code> and <code class="notranslate">display()</code> do not crash on an empty list.</li>
+<li>Every deleted node is freed with <code class="notranslate">delete</code>.</li>
+<li><code class="notranslate">reverse()</code> moves arrows. It does not copy values into an array.</li>
+</ul>
+<h3>Viva round 1 (4 marks)</h3>
+<p>The student opens their own code from weeks 3–5. The teacher picks one function. About 2–3 minutes each.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Marks</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>"Tell me what this function does and what it returns."</td>
+</tr>
+<tr>
+<td>1</td>
+<td>"Point at this line. Draw the list before it and after it."</td>
+</tr>
+<tr>
+<td>1</td>
+<td>"What happens if the list is empty, or has one node?"</td>
+</tr>
+<tr>
+<td>1</td>
+<td>"Change it now." One small change, for example: count only the even values.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A student who cannot explain their own code gets 0 for that question, even if the code runs. In 75 minutes one teacher can hear about 25–30 students. For a larger class, start the viva in the Thursday session or let the TA run a second desk with the same four questions.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C06.md.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 7 home problems plus the 3 contest problems. Extra is 6.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/478/A" rel="nofollow">478A · Initial Bet</a></td>
+<td>1100</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1656/B" rel="nofollow">1656B · Subtract Operation</a></td>
+<td>1100</td>
+<td>tags: data structures, greedy, math, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/reverse-linked-list/" rel="nofollow">LC 206 · Reverse Linked List</a></td>
+<td>Easy</td>
+<td>Reverse in place with three pointers</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/merge-two-sorted-lists/" rel="nofollow">LC 21 · Merge Two Sorted Lists</a></td>
+<td>Easy</td>
+<td>Merge two sorted lists with a dummy node</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W06-T1 · Two-way list</td>
+<td>own</td>
+<td>Insert and delete at both ends of a two-way list, with no loop</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W06-T2 · Trace the reverse</td>
+<td>own</td>
+<td>Trace the three pointers of reverse by hand</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W06-T3 · Delete every x</td>
+<td>own</td>
+<td>Delete by value; the front as a special case, then the dummy node</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1463/A" rel="nofollow">1463A · Dungeon</a></td>
+<td>1100</td>
+<td>tags: binary search, math (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1800/C2" rel="nofollow">1800C2 · Powering the Hero (hard version)</a></td>
+<td>1100</td>
+<td>tags: data structures, greedy (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2050/B" rel="nofollow">2050B · Transfusion</a></td>
+<td>1100</td>
+<td>tags: brute force, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/palindrome-linked-list/" rel="nofollow">LC 234 · Palindrome Linked List</a></td>
+<td>Easy</td>
+<td>Join three pieces: middle, reverse, compare</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/" rel="nofollow">LC 19 · Remove Nth Node From End of List</a></td>
+<td>Medium</td>
+<td>Two pointers with a gap of n; the dummy node</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W06-T4 · Playlist</td>
+<td>own</td>
+<td>Move both ways and delete the current node in O(1)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The own tasks</h3>
+<p><strong>DS-W06-T1 · Two-way list.</strong> Build a class with <code class="notranslate">head</code> and <code class="notranslate">tail</code>. Write <code class="notranslate">insertFirst</code>, <code class="notranslate">insertLast</code>, <code class="notranslate">deleteFirst</code>, <code class="notranslate">deleteLast</code>, <code class="notranslate">displayForward</code> and <code class="notranslate">displayBackward</code>.<br>
+Test: <code class="notranslate">insertLast(1)</code>, <code class="notranslate">insertLast(2)</code>, <code class="notranslate">insertFirst(0)</code> prints <code class="notranslate">0 1 2</code> forward and <code class="notranslate">2 1 0</code> backward. Then <code class="notranslate">deleteLast()</code> and <code class="notranslate">deleteFirst()</code> leave <code class="notranslate">1</code>. One more <code class="notranslate">deleteLast()</code> leaves an empty list, and both <code class="notranslate">head</code> and <code class="notranslate">tail</code> are <code class="notranslate">nullptr</code>.<br>
+Done: all four insert and delete functions have no loop. Both displays agree after every call.</p>
+<p><strong>DS-W06-T2 · Trace the reverse.</strong> This is a task for pen and paper. The list is <code class="notranslate">4 → 7 → 1 → 9</code>. Make a table with the columns <code class="notranslate">prev</code>, <code class="notranslate">cur</code>, <code class="notranslate">nxt</code> and "list from prev". Fill one row at the end of each turn of the loop. Then answer: How many turns are there? Which line would you remove to lose the list? What is <code class="notranslate">head</code> before the last line of the function runs?<br>
+Done: four rows and three answers. Print the pointers' values from the code and compare them with your table.</p>
+<p><strong>DS-W06-T3 · Delete every x.</strong> Read a list and a value <code class="notranslate">x</code>. Delete every node that holds <code class="notranslate">x</code>. Free each one. Print the list, then the number of deleted nodes.<br>
+Test: list <code class="notranslate">3 3 5 3 8 3</code> with <code class="notranslate">x = 3</code> prints <code class="notranslate">5 8</code> and <code class="notranslate">4</code>. List <code class="notranslate">3 3 3</code> with <code class="notranslate">x = 3</code> prints an empty line and <code class="notranslate">3</code>.<br>
+Write it twice. First, treat the front as a special case. Then put a dummy node before <code class="notranslate">head</code> and see the special case go away.<br>
+Done: both versions pass both tests.</p>
+<p><strong>DS-W06-T4 · Playlist (extra).</strong> Keep songs in a two-way list, and keep a pointer <code class="notranslate">now</code> to the current song. Commands: <code class="notranslate">ADD name</code> puts a song at the end. <code class="notranslate">NEXT</code> and <code class="notranslate">BACK</code> move <code class="notranslate">now</code> and stay in place at the two ends. <code class="notranslate">REMOVE</code> deletes the current song. After <code class="notranslate">REMOVE</code>, <code class="notranslate">now</code> goes to the next song, or to the one before it if there is no next song. <code class="notranslate">SHOW</code> prints all songs with <code class="notranslate">*</code> before the current one. The first song added becomes the current one.<br>
+Done: <code class="notranslate">REMOVE</code> works at the front, in the middle, at the end and on the only song. On an empty list, <code class="notranslate">NEXT</code>, <code class="notranslate">BACK</code> and <code class="notranslate">REMOVE</code> do nothing.</p>
+<h3>Hints for the LeetCode problems</h3>
+<ul>
+<li><strong>LC 206:</strong> this is the class function. Write it from an empty file, not from your notes.</li>
+<li><strong>LC 21:</strong> make a dummy node and a pointer to the last node of the answer. When one list ends, join the rest of the other list in one step.</li>
+<li><strong>LC 234:</strong> three pieces you already have. Find the middle, reverse the second half, compare the two halves.</li>
+<li><strong>LC 19:</strong> move one pointer <code class="notranslate">n</code> steps ahead. Then move both. A dummy node helps when the first node must go.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can insert and delete at any position, and I stop at the node before it.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why <code class="notranslate">insertFirst</code> needs <code class="notranslate">Node*&amp; head</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write reverse from an empty file in 5 minutes and draw each turn.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can merge two sorted lists without making new value nodes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what a two-way list gives and what it costs.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Writing <code class="notranslate">prev-&gt;next = newNode</code> before <code class="notranslate">newNode-&gt;next = prev-&gt;next</code>. The rest of the list is lost. The new node must take the old arrow first.</li>
+<li>Reading <code class="notranslate">old-&gt;next</code> after <code class="notranslate">delete old</code>. It may seem to work and then fail later.</li>
+<li>Forgetting <code class="notranslate">head = prev</code> at the end of reverse. The list then prints one value.</li>
+<li>In the two-way list, fixing <code class="notranslate">next</code> and forgetting <code class="notranslate">prev</code>. Forward looks right and backward is wrong. Always print both ways.</li>
+<li>In the two-way list, not setting <code class="notranslate">tail</code> to <code class="notranslate">nullptr</code> when the last node goes.</li>
+</ul>
+<p><strong>What to watch.</strong> In the viva, listen for "it goes to the next one" without a drawing. Ask for the drawing. Write the mark down before the next student sits.</p>
+<p><strong>The ladder rows.</strong> All five show Codeforces tags only. Read the problem before you give a hint.</p>
+<p><strong>If time is short.</strong> Cut Idea 3 to the drawing alone. In the class task, <code class="notranslate">insertAt</code> can go home. Do not cut reverse, and do not cut the viva.</p>
+<p><strong>Next week.</strong> Week 7 is the mid lab exam. There is no new topic. Ask students to finish the Core of weeks 1–6 first.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

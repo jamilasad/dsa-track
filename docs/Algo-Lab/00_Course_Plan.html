@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Computer Algorithms Lab — Course Plan · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/00_Course_Plan.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / 00 Course Plan</div>
+
+<main>
+<h1>CSE-2422 · Computer Algorithms Lab — Course Plan</h1>
+<p><strong>Department of CSE · International Islamic University Chittagong</strong><br>
+<strong>Semester 4 · 1 credit · 2 hours a week · Prerequisite: CSE-2322 · Runs beside: CSE-2421 Computer Algorithms</strong></p>
+<p>Items marked <strong>[Approval]</strong> need the department's approval. Items marked <strong>[Decide]</strong> need a decision from the course teacher.</p>
+<hr>
+<h2>1 · The course in five lines</h2>
+<ol>
+<li>Each week the student writes one algorithm from a blank file. Then the student uses it to solve problems.</li>
+<li>The Codeforces ladder runs beside the topics. It goes from 1100 to 1300.</li>
+<li>Every Thursday a teaching assistant runs a 2-hour practice contest.</li>
+<li>A student solves 16 problems a week: Core 10 and Extra 6.</li>
+<li>The course ends with a mock interview in week 14 and a two-part final exam.</li>
+</ol>
+<hr>
+<h2>2 · Where the course sits</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Semester</th>
+<th>Course</th>
+<th>Codeforces band</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>CSE-1230 Competitive Programming 1</td>
+<td>800 → 1000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CSE-2322 Data Structures Lab</td>
+<td>1100, and a few 1200–1300 that need a structure</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td><strong>CSE-2422 Computer Algorithms Lab</strong></td>
+<td><strong>1200 → 1300</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>CSE-2430 Competitive Programming 2</td>
+<td>1400 → 1600</td>
+</tr>
+</tbody>
+</table></div>
+<p>After the pathway change there is no competitive-programming course in semester 4. So this lab carries three things that CP2 used to carry in this semester: the ladder, the weekly contests and one mock interview.</p>
+<h3>What the lab receives</h3>
+<p>From CP1 and the Data Structures Lab a student should already have:</p>
+<ul>
+<li>A Codeforces handle and a habit of weekly contests.</li>
+<li>C++17 with the STL: <code class="notranslate">vector</code>, <code class="notranslate">sort</code>, <code class="notranslate">map</code>, <code class="notranslate">set</code>, <code class="notranslate">stack</code>, <code class="notranslate">queue</code>, <code class="notranslate">priority_queue</code>.</li>
+<li>Arrays, strings, linked lists, stacks, queues, binary search, trees and heaps as structures.</li>
+<li>The skill to read a limit such as <code class="notranslate">n ≤ 2·10^5</code> and say which complexity will pass.</li>
+<li>Comfort with 1100-rated problems.</li>
+</ul>
+<p>Week 1 checks the handle. If the Data Structures Lab did not collect handles, week 1 collects them.</p>
+<h3>What the lab hands on to CP2</h3>
+<ul>
+<li>Greedy, with a short proof that the greedy choice is safe.</li>
+<li>Dynamic programming: memoisation, tabulation, and DP on two sequences.</li>
+<li>Graph algorithms: BFS, DFS, topological sort, Kruskal, Prim, Dijkstra, Bellman-Ford, Floyd-Warshall.</li>
+<li>Union-find with path compression.</li>
+<li>Comfort with 1300-rated problems.</li>
+</ul>
+<h3>What the lab does not teach</h3>
+<p>Segment trees, binary lifting, bitmask DP, and string algorithms beyond Rabin-Karp. These belong to CP2.</p>
+<hr>
+<h2>3 · The rule of the lab</h2>
+<p><strong>The <code class="notranslate">own</code> task implements the algorithm from a blank file. The LeetCode problem applies it.</strong></p>
+<p>LeetCode has no problem that asks a student to write merge sort, build a heap, or write Huffman coding. It lets the student use the library. So the syllabus items live in the <code class="notranslate">own</code> tasks, and these are marked by hand.</p>
+<p>Two more rules are said in week 1 and repeated all term:</p>
+<ul>
+<li><strong>A correct program that is too slow scores zero.</strong> The limit is part of the problem.</li>
+<li><strong>In the <code class="notranslate">own</code> tasks, the library version of the algorithm is not allowed.</strong> For example, no <code class="notranslate">std::sort</code> in the merge sort task and no <code class="notranslate">priority_queue</code> in the heap task.</li>
+</ul>
+<hr>
+<h2>4 · The weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">Wk</th>
+<th>Topic</th>
+<th>Class task, marked in the lab</th>
+<th>Ladder rating</th>
+<th>Thursday</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>Insertion sort, and the cost of a comparison</td>
+<td>Insertion sort with comparison and shift counters. Find the n where it no longer finishes in one second. Handle check.</td>
+<td>1100</td>
+<td>Contest 1</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Merge sort and quicksort</td>
+<td>Merge sort and randomised quicksort, both timed on 10^5 elements</td>
+<td>1100</td>
+<td>Contest 2</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Heaps and heapsort</td>
+<td>Binary max-heap from a blank file: insert, extractMax, O(n) buildHeap. Then heapsort.</td>
+<td>1100</td>
+<td>Contest 3</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Priority queues, counting sort, radix sort</td>
+<td>Stable counting sort, then radix sort built on it</td>
+<td>1200</td>
+<td>Contest 4</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Greedy, and proving you may be greedy</td>
+<td>Activity selection and fractional knapsack, plus a counterexample for 0/1 knapsack</td>
+<td>1200</td>
+<td>Contest 5</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Huffman coding</td>
+<td>Huffman tree, prefix codes, decode, compression ratio</td>
+<td>1200</td>
+<td>Contest 6</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Dynamic programming: memoisation first</td>
+<td>Climbing stairs and coin change, each both memoised and tabulated</td>
+<td>1200</td>
+<td>Contest 7</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>DP on two sequences: LCS and matrix chain</td>
+<td>LCS with reconstruction. Matrix chain with the bracket order.</td>
+<td>1200</td>
+<td><strong>Graded contest 1</strong> (1100, 1200, 1200)</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>Graphs 1: representation, BFS, DFS</td>
+<td>Adjacency list. BFS order and distances, DFS order, connected components.</td>
+<td>1200</td>
+<td>Contest 9</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>Graphs 2: topological sort, union-find, Kruskal</td>
+<td>Union-find with path compression, then Kruskal on top of it</td>
+<td>1300</td>
+<td>Contest 10</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>Graphs 3: Prim, Dijkstra, Bellman-Ford</td>
+<td>All three. Bellman-Ford must report a negative cycle.</td>
+<td>1300</td>
+<td>Contest 11</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>Floyd-Warshall, and the orientation test</td>
+<td>Floyd-Warshall with path reconstruction. Segment intersection.</td>
+<td>1300</td>
+<td>Contest 12</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td>Graham scan <strong>[Decide]</strong></td>
+<td>Convex hull in counter-clockwise order, with the degenerate cases handled</td>
+<td>1300</td>
+<td>Contest 13</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td>String matching: naive and Rabin-Karp</td>
+<td>Naive matching with a comparison count, then Rabin-Karp. <strong>Mock interview this week.</strong></td>
+<td>1300</td>
+<td>Contest 14</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>Number theory and backtracking; final</td>
+<td>Extended Euclid, modular power, sieve, N-Queens (n = 6)</td>
+<td>1300</td>
+<td><strong>Graded contest 2</strong> (1200, 1300, 1300)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes on the grid:</p>
+<ul>
+<li>The week order is the order of <code class="notranslate">CSE-2422_Teaching_Plan.md</code>. Greedy (weeks 5–6) comes before DP (weeks 7–8). The syllabus lists DP first. The teaching plan explains the swap.</li>
+<li>Weeks 1–3 use 1100 as a bridge from the Data Structures Lab.</li>
+<li>Week 13 (geometry) is an open question. The week is kept because the syllabus names Graham scan. See section 10.</li>
+<li>There are 13 practice contests and 2 graded contests. The graded contests take the Thursday slot of weeks 8 and 15.</li>
+</ul>
+<hr>
+<h2>5 · The week, hour by hour</h2>
+<p>A student is expected to practise about 8 hours a week. The contest is inside the 8 hours.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Part</th>
+<th>Time</th>
+<th>Who</th>
+<th>Marked?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Class: the teacher shows the algorithm and codes it live</td>
+<td>about 30 min</td>
+<td>teacher</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Class: the class task</td>
+<td>about 60 min</td>
+<td>students, staff walking round</td>
+<td>yes, on the spot</td>
+</tr>
+<tr>
+<td>Class: check and close</td>
+<td>about 30 min</td>
+<td>teacher and TA</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Thursday contest</td>
+<td>2 hours</td>
+<td>TA</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>Home task list</td>
+<td>about 4 hours</td>
+<td>student</td>
+<td>Core is read on Sunday night</td>
+</tr>
+</tbody>
+</table></div>
+<p>The live coding always includes one wrong attempt, fixed in front of the class.</p>
+<h3>The 16 problems</h3>
+<p>Each week has 16 problems: <strong>3 in the contest and 13 at home.</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Kind</th>
+<th align="right">Count</th>
+<th align="right">Core</th>
+<th align="right">Extra</th>
+<th>Where it comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contest</td>
+<td align="right">3</td>
+<td align="right">3</td>
+<td align="right">0</td>
+<td><code class="notranslate">contests/Cnn.md</code></td>
+</tr>
+<tr>
+<td>Ladder (Codeforces, by rating)</td>
+<td align="right">5</td>
+<td align="right">2</td>
+<td align="right">3</td>
+<td>the week's pool</td>
+</tr>
+<tr>
+<td>LeetCode (applies the week's algorithm)</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td>NeetCode lists</td>
+</tr>
+<tr>
+<td>Topic (CSES or Codeforces EDU)</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td>by name and section</td>
+</tr>
+<tr>
+<td>Own (implement from a blank file)</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">1</td>
+<td>the teaching plan's drills</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>16</strong></td>
+<td align="right"><strong>10</strong></td>
+<td align="right"><strong>6</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The ladder is a rating track. A ladder problem does not have to match the week's topic.</li>
+<li>LeetCode over the term: about 45 problems, mostly Medium, 4 Hard.</li>
+<li>The 4 Hard problems are all Extra: LC 23 Merge k Sorted Lists (week 4), LC 1235 Maximum Profit in Job Scheduling (week 8), LC 10 Regular Expression Matching (week 8), LC 51 N-Queens (week 15).</li>
+</ul>
+<h3>Floor and Full</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th></th>
+<th align="right">Each week</th>
+<th align="right">In the semester</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Floor</strong> — a passing student</td>
+<td align="right">Core 10</td>
+<td align="right">150</td>
+</tr>
+<tr>
+<td><strong>Full</strong> — an A+ student</td>
+<td align="right">all 16</td>
+<td align="right">240</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>6 · How Thursday works</h2>
+<ul>
+<li>Every Thursday a teaching assistant runs a 2-hour contest. It has 3 problems, ordered easiest first.</li>
+<li>The contest problems are part of the week's Core.</li>
+<li>A student should solve all 3. One mark component counts them (section 7).</li>
+<li>The TA helps a student who is stuck. The TA gives a small hint, not the solution. <code class="notranslate">contests/TA_Guide.md</code> says when and how much.</li>
+<li>After the contest, a student finishes any unsolved problem at home before Sunday night. This is called the upsolve.</li>
+<li>Weeks 8 and 15 are graded contests. No hints are given. The TA only answers questions about the statement.</li>
+</ul>
+<hr>
+<h2>7 · Marks (proposed) <strong>[Approval]</strong></h2>
+<p>The syllabus table for this lab is: attendance 10, continuous assessment 40, final exam or project 50. There is no mid-term.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th align="right">Marks</th>
+<th>When</th>
+<th>Syllabus head</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td align="right">10</td>
+<td>all term</td>
+<td>Attendance (10)</td>
+</tr>
+<tr>
+<td>Class task, marked in the lab</td>
+<td align="right">10</td>
+<td>weekly, best 10, 1 mark each</td>
+<td>Continuous (40)</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td align="right">12</td>
+<td>13 contests, best 10, 1.2 marks each</td>
+<td>Continuous (40)</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td align="right">10</td>
+<td>read on Sunday night, best 10 weeks, 1 mark each</td>
+<td>Continuous (40)</td>
+</tr>
+<tr>
+<td>Graded contests 1 and 2</td>
+<td align="right">8</td>
+<td>weeks 8 and 15, 4 marks each</td>
+<td>Continuous (40)</td>
+</tr>
+<tr>
+<td>Final exam, part 1: implement</td>
+<td align="right">20</td>
+<td>finals</td>
+<td>Final (50)</td>
+</tr>
+<tr>
+<td>Final exam, part 2: solve</td>
+<td align="right">20</td>
+<td>finals</td>
+<td>Final (50)</td>
+</tr>
+<tr>
+<td>Mock interview and viva</td>
+<td align="right">10</td>
+<td>week 14</td>
+<td>Final (50)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td align="right"><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>How each component is marked:</p>
+<ul>
+<li><strong>Class task (1 mark):</strong> the program runs and gives the right answer on the teacher's test, and the student can explain one line the teacher points at. Marked that day. No late marking.</li>
+<li><strong>Thursday contest (1.2 marks):</strong> 0.4 for each problem solved inside the 2 hours.</li>
+<li><strong>Weekly Core list (1 mark):</strong> the teacher reads the tracker on Sunday night. The 7 home Core problems are counted. 7 solved = 1 mark, 5 or 6 = 0.5, fewer = 0. <strong>[Decide]</strong> — the frame fixes "best 10 weeks, 10 marks"; the steps inside one week are a proposal.</li>
+<li><strong>Graded contests (4 marks each):</strong> three problems. Contest 1: 1100, 1200, 1200. Contest 2: 1200, 1300, 1300. These two contests assess CLO2. A proposed split is 1 + 1.5 + 1.5. <strong>[Decide]</strong></li>
+<li><strong>Final exam, part 1 (20 marks):</strong> one algorithm from the syllabus, written from a blank file. The library version is not allowed. <code class="notranslate">Exam_Bank.md</code> has four such tasks with marking points.</li>
+<li><strong>Final exam, part 2 (20 marks):</strong> three problems rated 1100, 1200 and 1300, on a judge.</li>
+<li><strong>Mock interview and viva (10 marks):</strong> see <code class="notranslate">Mock_Interview_Guide.md</code>.</li>
+</ul>
+<p>Two flags for the department:</p>
+<ol>
+<li><strong>The syllabus has no mid-term for this lab.</strong> This plan adds none.</li>
+<li><strong>The syllabus says "final exam or project" for the 50 marks.</strong> This plan uses the exam. It also puts the 10-mark mock interview and viva inside the 50, although the interview happens in week 14, before finals. This needs approval.</li>
+</ol>
+<p>One flag for the course teacher: the older teaching plan split the 40 continuous marks as class tasks 20, home assignments 12, contests 4 + 4. This plan splits them as 10, 10, 12 and 4 + 4, because the Thursday contests are new.</p>
+<hr>
+<h2>8 · Rules, printed in week 1</h2>
+<ol>
+<li>A correct program that is too slow scores zero.</li>
+<li>In an <code class="notranslate">own</code> task, write the algorithm yourself. The library version is not allowed there.</li>
+<li>Language: C++17. Small and plain code. No macros.</li>
+<li>The class task is marked in the lab on the day. There is no late marking.</li>
+<li>The Core list closes on Sunday night.</li>
+<li>You may discuss an idea with a friend. You may not copy code. Copied code scores zero for both students.</li>
+<li>In a graded contest and in the final exam: no phone, no internet except the judge, no help.</li>
+<li>One Codeforces handle per student for the whole term. Do not share it.</li>
+<li>If you are stuck for 30 minutes on a home problem, read the editorial, close it, and then write the code yourself.</li>
+</ol>
+<hr>
+<h2>9 · Files of the course</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+<th>Written by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">00_Course_Plan.md</code></td>
+<td>this file</td>
+<td>lead</td>
+</tr>
+<tr>
+<td><code class="notranslate">Lab_Manual.md</code></td>
+<td>the front matter in the department's order</td>
+<td>lead</td>
+</tr>
+<tr>
+<td><code class="notranslate">Mock_Interview_Guide.md</code></td>
+<td>the week 14 interview: format, 10 question pairs, marking</td>
+<td>lead</td>
+</tr>
+<tr>
+<td><code class="notranslate">weeks/W01.md … W15.md</code></td>
+<td>the weekly sheets</td>
+<td>week sessions</td>
+</tr>
+<tr>
+<td><code class="notranslate">weeks/W01.json … W15.json</code></td>
+<td>the home lists as data</td>
+<td>week sessions</td>
+</tr>
+<tr>
+<td><code class="notranslate">contests/C01 … C15</code></td>
+<td>the Thursday contests</td>
+<td>contests session</td>
+</tr>
+<tr>
+<td><code class="notranslate">contests/TA_Guide.md</code></td>
+<td>how the TA runs Thursday</td>
+<td>contests session</td>
+</tr>
+<tr>
+<td><code class="notranslate">Exam_Bank.md</code></td>
+<td>graded contest sets and final implement tasks</td>
+<td>week 15 session</td>
+</tr>
+<tr>
+<td><code class="notranslate">Weekly_Distribution.md</code>, <code class="notranslate">Task_List.md</code>, <code class="notranslate">Progress_Tracker.xlsx</code></td>
+<td>built from the JSON files</td>
+<td>coordinator</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>10 · What needs a decision or the department's approval</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">#</th>
+<th>Item</th>
+<th>Who</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>The marks table in section 7, as a whole</td>
+<td>department</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>The mock interview (10 marks, week 14) counted inside the 50 final marks</td>
+<td>department</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Final exam, not project, for the 50 marks</td>
+<td>department</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Week 13, Graham scan. The syllabus names it, so the week is kept. Geometry is rare at Codeforces 1300 and in interviews. Options: keep it; or cut it to half a class and give the other half to graph revision.</td>
+<td>course teacher, then department if content changes</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>The order of greedy and DP differs from the syllabus order (kept from the teaching plan)</td>
+<td>course teacher</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>The steps for the weekly Core mark and the split inside a graded contest</td>
+<td>course teacher</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Who interviews in week 14. One class cannot be interviewed by one teacher in 2 hours. See <code class="notranslate">Mock_Interview_Guide.md</code>, section 2.</td>
+<td>course teacher</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>The older teaching plan says the lab "runs in parallel with CSE-2430". After the pathway change that is no longer true. That file was not edited.</td>
+<td>course teacher</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>A teaching assistant for every Thursday, for 15 weeks</td>
+<td>department</td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

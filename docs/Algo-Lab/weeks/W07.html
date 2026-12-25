@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 07 — Dynamic programming: memoisation first · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W07.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W07</div>
+<div class="weeknav"><a href="W06.html">← Week 6</a><a href="../contests/C07.html">Thursday contest 7</a><a href="../Task_List.html">Task list</a><a href="W08.html">Week 8 →</a></div>
+<main>
+<h1>CSE-2422 · Week 07 — Dynamic programming: memoisation first</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can write a 1-D DP in two ways: memoised (top-down) and tabulated (bottom-up).<br>
+You can say what the state means, how one state uses smaller states, and what the base case is.<br>
+You can give the time and memory cost.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Min</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–20</td>
+<td>Fibonacci by plain recursion. Time it at n = 45. Draw the call tree and circle the repeated calls.</td>
+</tr>
+<tr>
+<td>20–35</td>
+<td>Add three lines of memo. Time it again.</td>
+</tr>
+<tr>
+<td>35–50</td>
+<td>The four questions: What is the state? What is the transition? What is the base case? Where is the answer?</td>
+</tr>
+<tr>
+<td>50–80</td>
+<td>Coin change, top-down and then bottom-up, side by side. Fill the table on the board.</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — memo.</strong> Solve each state once. Keep the answer.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> memo[<span class="pl-c1">100</span>];                 <span class="pl-c"><span class="pl-c">//</span> 0 = not solved yet</span>
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">fib</span>(<span class="pl-k">int</span> n) {
+    <span class="pl-k">if</span> (n &lt;= <span class="pl-c1">1</span>) <span class="pl-k">return</span> n;
+    <span class="pl-k">if</span> (memo[n] != <span class="pl-c1">0</span>) <span class="pl-k">return</span> memo[n];
+    <span class="pl-k">return</span> memo[n] = <span class="pl-c1">fib</span>(n - <span class="pl-c1">1</span>) + <span class="pl-c1">fib</span>(n - <span class="pl-c1">2</span>);
+}</pre></div>
+<p>Plain recursion takes exponential time. With the memo it takes O(n).</p>
+<p><strong>Idea 2 — coin change.</strong> <code class="notranslate">best(a)</code> = the fewest coins that make amount <code class="notranslate">a</code>.<br>
+Try every coin as the last coin. Use coins {1, 3, 4} and amount 6.<br>
+Greedy takes 4 + 1 + 1 (3 coins). The answer is 3 + 3 (2 coins).</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> <span class="pl-en">coinChange</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; coins, <span class="pl-k">int</span> amount) {
+    <span class="pl-k">const</span> <span class="pl-k">int</span> <span class="pl-c1">INF</span> = <span class="pl-c1">1000000000</span>;
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">dp</span>(amount + <span class="pl-c1">1</span>, <span class="pl-c1">INF</span>);
+    dp[<span class="pl-c1">0</span>] = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> a = <span class="pl-c1">1</span>; a &lt;= amount; a++)
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> c : coins)
+            <span class="pl-k">if</span> (c &lt;= a) dp[a] = <span class="pl-c1">min</span>(dp[a], dp[a - c] + <span class="pl-c1">1</span>);
+    <span class="pl-k">return</span> dp[amount] == <span class="pl-c1">INF</span> ? -<span class="pl-c1">1</span> : dp[amount];
+}</pre></div>
+<p>Time O(amount × number of coins). Memory O(amount).</p>
+<p><strong>Idea 3 — a state that skips.</strong> House robber: at house <code class="notranslate">i</code> you skip it (<code class="notranslate">dp[i-1]</code>)<br>
+or take it (<code class="notranslate">dp[i-2] + money[i]</code>). Draw this on the board. Do not write the code. It is in the home list.</p>
+<h2>3 · Class task</h2>
+<p>Solve <a href="https://leetcode.com/problems/climbing-stairs/" rel="nofollow">Climbing Stairs (LC 70)</a> and<br>
+<a href="https://leetcode.com/problems/coin-change/" rel="nofollow">Coin Change (LC 322)</a> <strong>both ways</strong>: memoised and tabulated.</p>
+<p><strong>Done</strong> means:</p>
+<ul>
+<li>All four programs pass on LeetCode.</li>
+<li>The student says which way uses less memory, and why. (The memo also keeps a recursion stack. A climbing stairs table can shrink to two variables.)</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C07.md</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/433/B" rel="nofollow">433B Kuriyama Mirai's Stones</a></td>
+<td>1200</td>
+<td>tags: dp, implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1343/C" rel="nofollow">1343C Alternating Subsequence</a></td>
+<td>1200</td>
+<td>tags: dp, greedy, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/coin-change/" rel="nofollow">LC 322 Coin Change</a></td>
+<td>Medium</td>
+<td>Try every last coin; INF for impossible</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/house-robber/" rel="nofollow">LC 198 House Robber</a></td>
+<td>Medium</td>
+<td>A transition that skips: take or leave</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1633" rel="nofollow">CSES 1633 Dice Combinations (CSES, Dynamic Programming)</a></td>
+<td>—</td>
+<td>Count the ways; sum over the last step, modulo</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>ALG-W07-T1 Fibonacci three ways: recursive, memoised, tabulated</td>
+<td>—</td>
+<td>From a blank file. Time all three and write the memory used by each</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>ALG-W07-T2 Coin change, memoised and tabulated</td>
+<td>—</td>
+<td>From a blank file. Both must give the same answers on your own tests</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1097/B" rel="nofollow">1097B Petr and a Combination Lock</a></td>
+<td>1200</td>
+<td>tags: bitmasks, brute force, dp (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1926/C" rel="nofollow">1926C Vlad and a Sum of Sum of Digits</a></td>
+<td>1200</td>
+<td>tags: dp, implementation (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1472/D" rel="nofollow">1472D Even-Odd Game</a></td>
+<td>1200</td>
+<td>tags: dp, games, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/min-cost-climbing-stairs/" rel="nofollow">LC 746 Min Cost Climbing Stairs</a></td>
+<td>Easy</td>
+<td>The stairs DP with a cost on each step</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1634" rel="nofollow">CSES 1634 Minimizing Coins (CSES, Dynamic Programming)</a></td>
+<td>—</td>
+<td>Coin change again with large limits</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>ALG-W07-T3 Coin change that prints the coins used</td>
+<td>—</td>
+<td>Store the chosen coin per amount; walk back</td>
+</tr>
+</tbody>
+</table></div>
+<p>LC 322 was started in class. At home, write it again from a blank file.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the state of a DP in one plain sentence.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can turn a slow recursion into a memoised one.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the same answer as a table, filled in the right order.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can give a set of coins where greedy gives the wrong answer.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can reduce a table to two variables when only two old values are used.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The memo uses 0 or -1 as "not solved", but that value can also be a real answer. Then the state is solved again and again.</li>
+<li>Coin change: <code class="notranslate">INF</code> set to <code class="notranslate">INT_MAX</code>, then <code class="notranslate">+ 1</code> overflows.</li>
+<li>Coin change: the program prints <code class="notranslate">INF</code> and not -1 when the amount cannot be made.</li>
+<li>The table is filled in the wrong order.</li>
+<li>The student writes code before the state sentence.</li>
+</ul>
+<p><strong>What to watch.</strong> Ask each student: "What does <code class="notranslate">dp[i]</code> mean?" If there is no clear answer, stop the coding.</p>
+<p><strong>If time is short.</strong> Skip idea 3. In the class task, ask for climbing stairs both ways and coin change one way. The second way goes home.</p>
+<p>The ladder problems are chosen by tags only. They are not checked. A tag "dp" does not promise that DP is needed. Read them before you give a hint.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

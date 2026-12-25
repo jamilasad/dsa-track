@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Computer Algorithms Lab — Lab Manual (front matter) · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/Lab_Manual.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / Lab Manual</div>
+
+<main>
+<h1>CSE-2422 · Computer Algorithms Lab — Lab Manual (front matter)</h1>
+<p>Status: a proposal. The two CLOs and the eight content modules are copied from <code class="notranslate">CSE-2422_Teaching_Plan.md</code>, which was written against the university syllabus of 2025-03-09. The syllabus itself was not opened while writing this file. The marks split, the Thursday contests and the mock interview are <strong>proposed</strong>. Points that need the department's approval are marked <strong>[Approval]</strong>.</p>
+<hr>
+<h2>1 · Course information</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course code</td>
+<td>CSE-2422</td>
+</tr>
+<tr>
+<td>Course title</td>
+<td>Computer Algorithms Lab</td>
+</tr>
+<tr>
+<td>Credit</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Contact hours</td>
+<td>2 hours a week, 15 weeks</td>
+</tr>
+<tr>
+<td>Semester</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Prerequisite</td>
+<td>CSE-2322 Data Structures Lab</td>
+</tr>
+<tr>
+<td>Taken in the same semester</td>
+<td>CSE-2421 Computer Algorithms (theory)</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>C++17</td>
+</tr>
+<tr>
+<td>Supervised practice</td>
+<td>A 2-hour contest every Thursday, run by a teaching assistant <strong>[Approval]</strong></td>
+</tr>
+<tr>
+<td>Expected practice</td>
+<td>About 8 hours a week, the contest included</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2 · Rationale</h2>
+<p>The theory course CSE-2421 teaches how an algorithm works and how much time it costs. This lab makes the student write each algorithm and use it.</p>
+<p>Writing an algorithm from a blank file shows whether a student understands it. Using it on an unseen problem with a time limit shows whether the student can choose it. The lab trains both. Each week has tasks of both kinds.</p>
+<p>The lab is the third of four courses in one pathway: Competitive Programming 1, Data Structures Lab, Computer Algorithms Lab and Competitive Programming 2. The aim of the four together is that a student can solve a Codeforces 1400 problem and pass a technical interview. This lab owns the Codeforces band 1200 to 1300.</p>
+<p>After the pathway change there is no competitive-programming course in semester 4. So this lab also carries the rating ladder, a weekly practice contest and one mock interview.</p>
+<h2>3 · Objectives</h2>
+<p>The course aims to:</p>
+<ol>
+<li>Make the student implement each algorithm of the syllabus from a blank file, without the library version.</li>
+<li>Make the student measure an algorithm: count its steps and time it on large input.</li>
+<li>Train the student to read the limits of a problem and choose an algorithm that is fast enough.</li>
+<li>Teach greedy with a short proof, dynamic programming, graph algorithms and union-find well enough to use them in the next course.</li>
+<li>Give weekly practice under a time limit on a competitive-programming platform.</li>
+<li>Prepare the student to explain code and its cost aloud, as in a technical interview.</li>
+</ol>
+<h2>4 · Course learning outcomes</h2>
+<p>The two CLOs below are the official ones, as recorded in the teaching plan. They are not changed.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>CLO</th>
+<th>Outcome</th>
+<th align="right">Weight</th>
+<th>Bloom level</th>
+<th>Mapped to</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLO1</td>
+<td><strong>Implement and debug</strong> algorithms; use algorithmic libraries and industry-standard tools for faster problem solving and performance evaluation</td>
+<td align="right">70%</td>
+<td>C3 Apply</td>
+<td>PLO5</td>
+<td>Class tasks, <code class="notranslate">own</code> tasks in the weekly Core list, final exam part 1, mock interview</td>
+</tr>
+<tr>
+<td>CLO2</td>
+<td><strong>Solve</strong> algorithmic problems under real-world constraints using competitive-programming platforms, optimising for efficiency and correctness while analysing performance trade-offs</td>
+<td align="right">30%</td>
+<td>C6 Create</td>
+<td>PLO3, EP1–EP3</td>
+<td>Graded contests 1 and 2, Thursday contests, final exam part 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes:</p>
+<ul>
+<li>CLO2 names a competitive-programming platform. A student meets it only by submitting under a time limit. This is why timed contests are a required part of the course.</li>
+<li>The frame of this plan says the two graded contests assess CLO2. The other components listed under CLO2 above are a proposal. <strong>[Approval]</strong></li>
+<li>No new CLO is proposed. If the department wants a separate outcome for the interview (explain an algorithm and its cost aloud), it would be at C2 Understand or A2 Respond. <strong>[Approval]</strong></li>
+<li>The department may ask for psychomotor levels for a lab course. None is given here.</li>
+</ul>
+<h2>5 · Content by week</h2>
+<h3>The official modules and where they are taught</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">#</th>
+<th>Official module</th>
+<th align="right">Weeks in syllabus</th>
+<th>Taught in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>Insertion sort, merge sort, quicksort with randomisation</td>
+<td align="right">2</td>
+<td>Weeks 1–2</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Heap, heapsort, priority queue, counting sort, radix sort</td>
+<td align="right">2</td>
+<td>Weeks 3–4</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>DP: matrix chain, LCS, memoisation, a CP problem</td>
+<td align="right">2</td>
+<td>Weeks 7–8</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Greedy and Huffman: activity selection, Huffman tree and prefix generation</td>
+<td align="right">2</td>
+<td>Weeks 5–6</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Graphs: BFS, DFS, Kruskal, Prim, Dijkstra, Bellman-Ford</td>
+<td align="right">3</td>
+<td>Weeks 9–11</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Floyd-Warshall, computational geometry, Graham scan</td>
+<td align="right">2</td>
+<td>Weeks 12–13</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Naive and Rabin-Karp string matching</td>
+<td align="right">1</td>
+<td>Week 14</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>Extended Euclid, primes, N-Queen, backtracking, modular power, fractional knapsack</td>
+<td align="right">1</td>
+<td>Week 15</td>
+</tr>
+</tbody>
+</table></div>
+<p>Modules 3 and 4 are taught in the other order: greedy first, then DP. Every other module is in the syllabus order. Fractional knapsack (module 8) is first met in week 5 with greedy.</p>
+<h3>Week by week</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th align="right">Wk</th>
+<th>Topic</th>
+<th>Class task, marked in the lab</th>
+<th>Ladder</th>
+<th>CLO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right">1</td>
+<td>Insertion sort, and the cost of a comparison</td>
+<td>Insertion sort with comparison and shift counters. Find the n where it no longer finishes in one second.</td>
+<td>1100</td>
+<td>1</td>
+</tr>
+<tr>
+<td align="right">2</td>
+<td>Merge sort and quicksort</td>
+<td>Merge sort and randomised quicksort, both timed on 10^5 elements</td>
+<td>1100</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>Heaps and heapsort</td>
+<td>Binary max-heap: insert, extractMax, O(n) buildHeap. Then heapsort.</td>
+<td>1100</td>
+<td>1</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>Priority queues, counting sort, radix sort</td>
+<td>Stable counting sort, then radix sort built on it</td>
+<td>1200</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">5</td>
+<td>Greedy, and proving you may be greedy</td>
+<td>Activity selection and fractional knapsack, plus a 0/1 counterexample</td>
+<td>1200</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">6</td>
+<td>Huffman coding</td>
+<td>Huffman tree, prefix codes, decode, compression ratio</td>
+<td>1200</td>
+<td>1</td>
+</tr>
+<tr>
+<td align="right">7</td>
+<td>Dynamic programming: memoisation first</td>
+<td>Climbing stairs and coin change, each both memoised and tabulated</td>
+<td>1200</td>
+<td>1</td>
+</tr>
+<tr>
+<td align="right">8</td>
+<td>DP on two sequences: LCS and matrix chain</td>
+<td>LCS with reconstruction. Matrix chain with the bracket order. <strong>Graded contest 1.</strong></td>
+<td>1200</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">9</td>
+<td>Graphs 1: representation, BFS, DFS</td>
+<td>Adjacency list. BFS order and distances, DFS order, connected components.</td>
+<td>1200</td>
+<td>1</td>
+</tr>
+<tr>
+<td align="right">10</td>
+<td>Graphs 2: topological sort, union-find, Kruskal</td>
+<td>Union-find with path compression, then Kruskal on top of it</td>
+<td>1300</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">11</td>
+<td>Graphs 3: Prim, Dijkstra, Bellman-Ford</td>
+<td>All three. Bellman-Ford must report a negative cycle.</td>
+<td>1300</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">12</td>
+<td>Floyd-Warshall, and the orientation test</td>
+<td>Floyd-Warshall with path reconstruction. Segment intersection.</td>
+<td>1300</td>
+<td>1</td>
+</tr>
+<tr>
+<td align="right">13</td>
+<td>Graham scan</td>
+<td>Convex hull in counter-clockwise order, degenerate cases handled</td>
+<td>1300</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">14</td>
+<td>String matching: naive and Rabin-Karp</td>
+<td>Naive matching with a comparison count, then Rabin-Karp. <strong>Mock interview.</strong></td>
+<td>1300</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td align="right">15</td>
+<td>Number theory and backtracking</td>
+<td>Extended Euclid, modular power, sieve, N-Queens (n = 6). <strong>Graded contest 2.</strong></td>
+<td>1300</td>
+<td>1, 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Week 13 is an open question for the course teacher. The week is kept because the syllabus names Graham scan.</p>
+<h3>The shape of each week</h3>
+<ul>
+<li><strong>Class (2 hours):</strong> the teacher codes the algorithm live, with one wrong attempt fixed in front of the class. Then the students do the class task. It is marked on the spot.</li>
+<li><strong>Thursday (2 hours):</strong> a contest of 3 problems, run by a teaching assistant.</li>
+<li><strong>Home (about 4 hours):</strong> 13 problems. 5 from the Codeforces ladder, 3 from LeetCode, 2 topic problems from CSES or Codeforces EDU, and 3 <code class="notranslate">own</code> tasks.</li>
+<li><strong>Core and Extra:</strong> 10 of the 16 problems are Core (3 contest, 2 ladder, 2 LeetCode, 1 topic, 2 own). The other 6 are Extra. A passing student does the Core every week: 150 in the semester. A top student does all 240.</li>
+<li><strong>The rule:</strong> the <code class="notranslate">own</code> task implements the algorithm from a blank file. The LeetCode problem applies it.</li>
+</ul>
+<h2>6 · Assessment (proposed) <strong>[Approval]</strong></h2>
+<p>The syllabus table: attendance 10, continuous assessment 40, final exam or project 50. There is no mid-term.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Syllabus head</th>
+<th>Component</th>
+<th align="right">Marks</th>
+<th>When</th>
+<th>CLO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance (10)</td>
+<td>Attendance</td>
+<td align="right">10</td>
+<td>all term</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Continuous (40)</td>
+<td>Class task, marked in the lab</td>
+<td align="right">10</td>
+<td>weekly, best 10, 1 each</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td>Thursday contests</td>
+<td align="right">12</td>
+<td>13 contests, best 10, 1.2 each</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>Weekly Core list</td>
+<td align="right">10</td>
+<td>read on Sunday night, best 10 weeks</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td></td>
+<td>Graded contests 1 and 2</td>
+<td align="right">8</td>
+<td>weeks 8 and 15, 4 each</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Final (50)</td>
+<td>Final exam, part 1: implement one algorithm of the syllabus from a blank file</td>
+<td align="right">20</td>
+<td>finals</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td>Final exam, part 2: solve three problems rated 1100, 1200, 1300</td>
+<td align="right">20</td>
+<td>finals</td>
+<td>2</td>
+</tr>
+<tr>
+<td></td>
+<td>Mock interview and viva</td>
+<td align="right">10</td>
+<td>week 14</td>
+<td>1</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td align="right"><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Points for approval:</p>
+<ol>
+<li>The syllabus has no mid-term for this lab. None is added.</li>
+<li>The syllabus allows a final exam or a project. This plan uses the exam.</li>
+<li>The mock interview and viva (10 marks) is counted inside the 50 final marks, but it is held in week 14.</li>
+<li>The CLO column is a proposal, except for the graded contests.</li>
+<li>By this table CLO2 is checked by 40 marks and CLO1 by 40 to 50. The official weights are CLO1 70% and CLO2 30%. The department may ask for the table to match the weights more closely.</li>
+</ol>
+<h3>Rules</h3>
+<ul>
+<li>A correct program that is too slow scores zero.</li>
+<li>The class task is marked on the day. There is no late marking.</li>
+<li>The Core list closes on Sunday night.</li>
+<li>In an <code class="notranslate">own</code> task and in final exam part 1, the library version of the algorithm is not allowed.</li>
+<li>Copied code scores zero for both students.</li>
+<li>A graded contest and the final exam are done alone, with no hints.</li>
+</ul>
+<h2>7 · Lab rules and tools</h2>
+<ul>
+<li>Language: C++17. Compiler: g++. Any editor.</li>
+<li>Code is small and plain. <code class="notranslate">#include &lt;bits/stdc++.h&gt;</code> is fine. No macros.</li>
+<li>Each student keeps one Codeforces handle for the term.</li>
+<li>Each student keeps one folder of <code class="notranslate">own</code> tasks, one file per task. The teacher may ask to see any file in the viva.</li>
+<li>To time a program, use <code class="notranslate">chrono</code>:</li>
+</ul>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">auto</span> start = <span class="pl-c1">chrono::steady_clock::now</span>();
+
+    <span class="pl-c"><span class="pl-c">//</span> the code to measure goes here</span>
+
+    <span class="pl-k">auto</span> stop = <span class="pl-c1">chrono::steady_clock::now</span>();
+    <span class="pl-k">long</span> <span class="pl-k">long</span> ms = chrono::duration_cast&lt;chrono::milliseconds&gt;(stop - start).<span class="pl-c1">count</span>();
+    cerr &lt;&lt; ms &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> ms<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+}</pre></div>
+<h2>8 · Books and judges</h2>
+<h3>Books</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Book</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cormen, Leiserson, Rivest and Stein, <em>Introduction to Algorithms</em></td>
+<td>Main text. The syllabus topics follow its chapters: sorting, heaps, DP, greedy, graphs, geometry, string matching, number theory</td>
+</tr>
+<tr>
+<td>Antti Laaksonen, <em>Competitive Programmer's Handbook</em></td>
+<td>Reference for the contest side: DP, graphs, union-find</td>
+</tr>
+<tr>
+<td>Steven Halim and Felix Halim, <em>Competitive Programming</em></td>
+<td>Reference. Problem types and contest practice</td>
+</tr>
+</tbody>
+</table></div>
+<p>The book list of the approved syllabus was not checked while writing this file. If the syllabus fixes a list, use that list. Editions and chapter numbers were not checked. <strong>[Approval]</strong></p>
+<h3>Judges and tools</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Site</th>
+<th>Use in this course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codeforces (codeforces.com)</td>
+<td>The ladder, 1100 to 1300. The student's handle is the record</td>
+</tr>
+<tr>
+<td>VJudge (vjudge.net)</td>
+<td>The Thursday contests and the two graded contests</td>
+</tr>
+<tr>
+<td>LeetCode (leetcode.com)</td>
+<td>The problems that apply each week's algorithm. Taken from the NeetCode lists</td>
+</tr>
+<tr>
+<td>CSES Problem Set (cses.fi) and Codeforces EDU</td>
+<td>The topic problems</td>
+</tr>
+<tr>
+<td>The club ladder page (IIUCCPS)</td>
+<td>A student can see solved and unsolved problems by rating</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9 · What needs the department's approval</h2>
+<ol>
+<li>The assessment table in section 6, and the five points under it.</li>
+<li>The Thursday contest as a fixed, supervised 2 hours with a teaching assistant.</li>
+<li>The mock interview in week 14 as an assessed component.</li>
+<li>The CLO-to-component mapping in sections 4 and 6.</li>
+<li>The book list in section 8.</li>
+<li>Any change to week 13 (Graham scan), if the course teacher proposes one.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

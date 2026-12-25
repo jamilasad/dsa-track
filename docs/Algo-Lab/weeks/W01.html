@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 01 — Insertion sort, and the cost of a comparison · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W01.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W01</div>
+<div class="weeknav"><a href="../contests/C01.html">Thursday contest 1</a><a href="../Task_List.html">Task list</a><a href="W02.html">Week 2 →</a></div>
+<main>
+<h1>CSE-2422 · Week 01 — Insertion sort, and the cost of a comparison</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can write insertion sort from a blank file. You can count its comparisons and shifts. You can say why it is too slow for large n.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>How the lab works: class task, Thursday contest, Core list. Check Codeforces handles, only if DS-Lab did not do it.</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td><strong>Idea 1: insertion sort.</strong> Trace <code class="notranslate">5 2 4 6 1 3</code> by hand. The left part is always sorted. Then type the code.</td>
+</tr>
+<tr>
+<td>35–60</td>
+<td><strong>Idea 2: count the work.</strong> Add the two counters. Run sorted, reversed and random input.</td>
+</tr>
+<tr>
+<td>60–80</td>
+<td><strong>Idea 3: the O(n²) wall.</strong> Time n = 1000, 10000, 100000. Ten times more data gives about a hundred times more work.</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Read the home list. Explain the LC 912 task.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> comps = <span class="pl-c1">0</span>, shifts = <span class="pl-c1">0</span>;
+<span class="pl-k">void</span> <span class="pl-en">insertionSort</span>(vector&lt;<span class="pl-k">int</span>&gt;&amp; a) {
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>(); i++) {
+        <span class="pl-k">int</span> key = a[i];
+        <span class="pl-k">int</span> j = i - <span class="pl-c1">1</span>;
+        <span class="pl-k">while</span> (j &gt;= <span class="pl-c1">0</span>) {
+            comps++;
+            <span class="pl-k">if</span> (a[j] &lt;= key) <span class="pl-k">break</span>;
+            a[j + <span class="pl-c1">1</span>] = a[j];
+            shifts++;
+            j--;
+        }
+        a[j + <span class="pl-c1">1</span>] = key;
+    }
+}</pre></div>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input of size n</th>
+<th>Comparisons</th>
+<th>Shifts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Already sorted</td>
+<td>n − 1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Reversed</td>
+<td>n(n − 1)/2</td>
+<td>n(n − 1)/2</td>
+</tr>
+<tr>
+<td>Random</td>
+<td>about n²/4</td>
+<td>about n²/4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Time it like this:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">auto</span> start = chrono::steady_clock::now();
+<span class="pl-en">insertionSort</span>(a);
+<span class="pl-k">auto</span> stop = chrono::steady_clock::now();
+cout &lt;&lt; chrono::duration&lt;<span class="pl-k">double</span>&gt;(stop - start).count() &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> s<span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<h2>3 · Class task</h2>
+<p>Write insertion sort with counters for comparisons and shifts. Read n and the array. Print the sorted array and both counts. In a comment, answer: at what n does this stop finishing in one second on this machine?</p>
+<p><strong>Done</strong> means: the output is correct for a given array, both counts are correct for a reversed array, and the comment gives a number with the measured times.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C01.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is 10 problems: the 3 contest problems and rows 1–7 below. Extra is rows 8–13.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/456/A" rel="nofollow">456A · Laptops</a></td>
+<td>1100</td>
+<td>tags: sortings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1832/B" rel="nofollow">1832B · Maximum Sum</a></td>
+<td>1100</td>
+<td>tags: brute force, sortings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/sort-an-array/" rel="nofollow">LC 912 · Sort an Array</a></td>
+<td>Medium</td>
+<td>Submit your insertion sort. Keep the Time Limit Exceeded verdict</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/duplicate-zeros/" rel="nofollow">LC 1089 · Duplicate Zeros</a></td>
+<td>Easy</td>
+<td>Shifting elements inside one array</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1621" rel="nofollow">CSES 1621 · Distinct Numbers</a></td>
+<td>Easy</td>
+<td>Sort first, then one scan</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>Algo-W01-T1 · Insertion sort with two counters</td>
+<td>own</td>
+<td>Count comparisons and shifts</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>Algo-W01-T2 · Find the one-second limit</td>
+<td>own</td>
+<td>Time n = 1000, 10000, 100000 and read the growth</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1827/A" rel="nofollow">1827A · Counting Orders</a></td>
+<td>1100</td>
+<td>tags: combinatorics, math, sortings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1682/B" rel="nofollow">1682B · AND Sorting</a></td>
+<td>1100</td>
+<td>tags: bitmasks, constructive algorithms, sortings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1722/D" rel="nofollow">1722D · Line</a></td>
+<td>1100</td>
+<td>tags: greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/merge-two-2d-arrays-by-summing-values/" rel="nofollow">LC 2570 · Merge Two 2D Arrays by Summing Values</a></td>
+<td>Easy</td>
+<td>The merge step on two sorted lists</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1084" rel="nofollow">CSES 1084 · Apartments</a></td>
+<td>Easy</td>
+<td>Sort both lists, then two pointers</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>Algo-W01-T3 · Best case and worst case</td>
+<td>own</td>
+<td>Compare counts on sorted, reversed and random input</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>LC 912:</strong> submit insertion sort first. Expect Time Limit Exceeded. That verdict is the result this week. Keep a screenshot. You pass it in week 2 with merge sort.</li>
+<li><strong>Own tasks:</strong> T1 is the class task, done again from a blank file. T2: write a table of n and time. T3: run n = 10000 sorted, reversed and random, and explain the three counts in two lines.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write insertion sort without looking.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can trace it on six numbers.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can give the best case and the worst case, and the input for each.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can measure the running time of a function.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why n = 100000 is too large for an O(n²) sort.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Common mistake: <code class="notranslate">a[j] &gt; key &amp;&amp; j &gt;= 0</code>. The index test must come first.</li>
+<li>Common mistake: <code class="notranslate">&gt;=</code> in place of <code class="notranslate">&gt;</code>. The sort is then not stable and does extra work.</li>
+<li>Common mistake: counting only shifts and calling them comparisons.</li>
+<li>Use <code class="notranslate">long long</code> for the counters. n(n − 1)/2 does not fit in <code class="notranslate">int</code> for n = 100000.</li>
+<li>Timing depends on the machine and on compiler options. Do not expect one answer for n.</li>
+<li>If time is short, skip the random-input run in class. Students do it in T3.</li>
+<li>The teaching plan also lists LC 88, LC 26 and LC 252. LC 88 and LC 26 are not in this week's pool. LC 252 is a paid problem on LeetCode, so it is not listed.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

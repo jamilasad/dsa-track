@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 14,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "118A",
+   "title": "String Task",
+   "url": "https://codeforces.com/problemset/problem/118/A",
+   "rating": "1000",
+   "trains": "tags: implementation, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1342A",
+   "title": "Road To Zero",
+   "url": "https://codeforces.com/problemset/problem/1342/A",
+   "rating": "1000",
+   "trains": "tags: greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1567B",
+   "title": "MEXor Mixup",
+   "url": "https://codeforces.com/problemset/problem/1567/B",
+   "rating": "1000",
+   "trains": "tags: bitmasks, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "313B",
+   "title": "Ilya and Queries",
+   "url": "https://codeforces.com/problemset/problem/313/B",
+   "rating": "1100",
+   "trains": "Prefix sums for range questions",
+   "source": "code-read band"
+  }
+ ]
+}

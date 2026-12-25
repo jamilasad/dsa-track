@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 13,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "37A",
+   "title": "Towers",
+   "url": "https://codeforces.com/problemset/problem/37/A",
+   "rating": "1000",
+   "trains": "Sort, then count runs",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "441A",
+   "title": "Valera and Antique Items",
+   "url": "https://codeforces.com/problemset/problem/441/A",
+   "rating": "1000",
+   "trains": "Check each group for any good item",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "385A",
+   "title": "Bear and Raspberry",
+   "url": "https://codeforces.com/problemset/problem/385/A",
+   "rating": "1000",
+   "trains": "Scan neighbouring pairs",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "1197B",
+   "title": "Pillars",
+   "url": "https://codeforces.com/problemset/problem/1197/B",
+   "rating": "1000",
+   "trains": "Walk in from the shape of the heights",
+   "source": "code-read bank"
+  }
+ ]
+}

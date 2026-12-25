@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 13 — Trees and binary search trees · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W13.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W13</div>
+<div class="weeknav"><a href="W12.html">← Week 12</a><a href="../contests/C13.html">Thursday contest 13</a><a href="../Task_List.html">Task list</a><a href="W14.html">Week 14 →</a></div>
+<main>
+<h1>CSE-2322 · Week 13 — Trees and binary search trees</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can build a binary search tree (BST) from a list of numbers with their own class.<br>
+They can print it in preorder, inorder and postorder, find its height, and search in it.<br>
+They can delete a node, also when it has two children.<br>
+They can say why a BST built from sorted input is slow.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Draw a tree. Name the root, a leaf, a child, a subtree and the height.</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Idea 1: the node and <code class="notranslate">insert</code>.</td>
+</tr>
+<tr>
+<td>25–40</td>
+<td>Idea 2: the three traversals and the height.</td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>Idea 3: delete, on the board only.</td>
+</tr>
+<tr>
+<td>55–115</td>
+<td>Class task. Viva round 2 runs at the same time, one student at a time.</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Read out the Core list. Remind the class about Thursday.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The rule we use for height:</strong> an empty tree has height 0 and a leaf has height 1. This is the same rule as in the theory class and in LC 104.</p>
+<p><strong>Idea 1 · The node and insert.</strong> Insert 50, 30, 70, 20, 40, 60, 80 on the board first. At each node ask one question: is the new key smaller or larger? Then show the code. A key that is already in the tree is ignored.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Node</span> {
+    <span class="pl-k">int</span> data;
+    Node* left;
+    Node* right;
+};
+
+<span class="pl-k">class</span> <span class="pl-en">BST</span> {
+<span class="pl-k">private:</span>
+    Node* root;
+
+    Node* <span class="pl-en">insertAt</span>(Node* cur, <span class="pl-k">int</span> x) {
+        <span class="pl-k">if</span> (cur == <span class="pl-c1">nullptr</span>) <span class="pl-k">return</span> <span class="pl-k">new</span> Node{x, <span class="pl-c1">nullptr</span>, <span class="pl-c1">nullptr</span>};
+        <span class="pl-k">if</span> (x &lt; cur-&gt;<span class="pl-smi">data</span>) cur-&gt;<span class="pl-smi">left</span> = <span class="pl-c1">insertAt</span>(cur-&gt;<span class="pl-smi">left</span>, x);
+        <span class="pl-k">else</span> <span class="pl-k">if</span> (x &gt; cur-&gt;<span class="pl-smi">data</span>) cur-&gt;<span class="pl-smi">right</span> = <span class="pl-c1">insertAt</span>(cur-&gt;<span class="pl-smi">right</span>, x);
+        <span class="pl-k">return</span> cur;
+    }
+
+    <span class="pl-k">void</span> <span class="pl-en">inorderAt</span>(Node* cur) {
+        <span class="pl-k">if</span> (cur == <span class="pl-c1">nullptr</span>) <span class="pl-k">return</span>;
+        <span class="pl-c1">inorderAt</span>(cur-&gt;<span class="pl-smi">left</span>);
+        cout &lt;&lt; cur-&gt;<span class="pl-smi">data</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+        <span class="pl-c1">inorderAt</span>(cur-&gt;<span class="pl-smi">right</span>);
+    }
+
+    <span class="pl-k">int</span> <span class="pl-en">heightAt</span>(Node* cur) {
+        <span class="pl-k">if</span> (cur == <span class="pl-c1">nullptr</span>) <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+        <span class="pl-k">return</span> <span class="pl-c1">1</span> + <span class="pl-c1">max</span>(<span class="pl-c1">heightAt</span>(cur-&gt;<span class="pl-smi">left</span>), <span class="pl-c1">heightAt</span>(cur-&gt;<span class="pl-smi">right</span>));
+    }
+
+<span class="pl-k">public:</span>
+    <span class="pl-en">BST</span>() { root = <span class="pl-c1">nullptr</span>; }
+    <span class="pl-k">void</span> <span class="pl-en">insert</span>(<span class="pl-k">int</span> x) { root = <span class="pl-c1">insertAt</span>(root, x); }
+    <span class="pl-k">void</span> <span class="pl-en">inorder</span>() { <span class="pl-c1">inorderAt</span>(root); cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>; }
+    <span class="pl-k">int</span> <span class="pl-en">height</span>() { <span class="pl-k">return</span> <span class="pl-c1">heightAt</span>(root); }
+};</pre></div>
+<p><strong>Idea 2 · Three traversals.</strong> Show <code class="notranslate">inorderAt</code> only. Ask the class where the <code class="notranslate">cout</code> line goes for the other two.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Traversal</th>
+<th>Order of work</th>
+<th>Output for the tree above</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Preorder</td>
+<td>node, left, right</td>
+<td>50 30 20 40 70 60 80</td>
+</tr>
+<tr>
+<td>Inorder</td>
+<td>left, node, right</td>
+<td>20 30 40 50 60 70 80</td>
+</tr>
+<tr>
+<td>Postorder</td>
+<td>left, right, node</td>
+<td>20 40 30 60 80 70 50</td>
+</tr>
+</tbody>
+</table></div>
+<p>Inorder of a BST is always sorted. Students can use this to check their own tree. The height here is 3.</p>
+<p><strong>Idea 3 · Delete has three cases.</strong> Draw all three. Do not write the full code. It is home task T2.</p>
+<ol>
+<li>The node is a leaf. Remove it.</li>
+<li>The node has one child. The child takes its place.</li>
+<li>The node has two children. Find the inorder successor: go right once, then left as far as possible. Copy its key into the node. Then delete the successor from the right subtree.</li>
+</ol>
+<p>Example: delete 50 from the tree above. The successor is 60. After the delete, preorder is 60 30 20 40 70 80.</p>
+<h2>3 · Class task</h2>
+<p><strong>Task.</strong> Write the <code class="notranslate">BST</code> class. Read <code class="notranslate">n</code> and then <code class="notranslate">n</code> numbers. Insert them in that order. Print preorder, inorder, postorder and the height. Then read one key and print <code class="notranslate">found</code> or <code class="notranslate">not found</code>.</p>
+<p>Input:</p>
+<pre class="notranslate"><code class="notranslate">8
+45 20 60 10 30 55 75 25
+55
+</code></pre>
+<p>Output:</p>
+<pre class="notranslate"><code class="notranslate">45 20 10 30 25 60 55 75
+10 20 25 30 45 55 60 75
+10 25 30 20 55 75 60 45
+4
+found
+</code></pre>
+<p><strong>Done means all of these:</strong></p>
+<ul>
+<li>The output matches the sample.</li>
+<li>The inorder line is sorted for a second input that the teacher gives.</li>
+<li><code class="notranslate">root</code> is private.</li>
+<li>The search follows one path. It does not visit every node.</li>
+<li>The student can point to the base case of each recursive function.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C13.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1157/A" rel="nofollow">1157A · Reachable Numbers</a></td>
+<td>1100</td>
+<td>tags: implementation (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/427/B" rel="nofollow">427B · Prison Transfer</a></td>
+<td>1100</td>
+<td>tags: data structures, implementation (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/" rel="nofollow">LC 104 · Maximum Depth of Binary Tree</a></td>
+<td>Easy</td>
+<td>Height by recursion: 1 + the larger of the two subtrees</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/search-in-a-binary-search-tree/" rel="nofollow">LC 700 · Search in a Binary Search Tree</a></td>
+<td>Easy</td>
+<td>Go left or right with one comparison at each node</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W13-T1 · Smallest, largest, node count, leaf count</td>
+<td>own</td>
+<td>Walking left or right, and counting by recursion</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W13-T2 · Delete from the BST, all three cases</td>
+<td>own</td>
+<td>Leaf, one child, two children (inorder successor)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W13-T3 · Same keys, two heights</td>
+<td>own</td>
+<td>How the insert order decides the height and the search cost</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1669/E" rel="nofollow">1669E · 2-Letter Strings</a></td>
+<td>1200</td>
+<td>Count pairs in one pass: look up each possible partner in a frequency map of the items already seen</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2053/B" rel="nofollow">2053B · Outstanding Impressionist</a></td>
+<td>1200</td>
+<td>tags: binary search, brute force, data structures, greedy (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1730/C" rel="nofollow">1730C · Minimum Notation</a></td>
+<td>1200</td>
+<td>tags: data structures, greedy, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/" rel="nofollow">LC 108 · Convert Sorted Array to Binary Search Tree</a></td>
+<td>Easy</td>
+<td>Take the middle as the root, then do the same on each half</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/delete-node-in-a-bst/" rel="nofollow">LC 450 · Delete Node in a BST</a></td>
+<td>Medium</td>
+<td>BST delete, with the two-child case, on a judge</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W13-T4 · Print the tree level by level</td>
+<td>own</td>
+<td>A queue of node pointers</td>
+</tr>
+</tbody>
+</table></div>
+<p>Codeforces problems marked "not checked" show only the tags from Codeforces. The tags can be wrong. Read the statement first.</p>
+<h3>The four own tasks</h3>
+<p>Use your own <code class="notranslate">BST</code> class from the lab. Start each one with this tree: insert 45, 20, 60, 10, 30, 55, 75, 25.</p>
+<p><strong>DS-W13-T1 · Smallest, largest, node count, leaf count.</strong> Add four functions to the class. Find the smallest and the largest by walking, not by visiting every node. Expected: smallest 10, largest 75, nodes 8, leaves 4.</p>
+<p><strong>DS-W13-T2 · Delete from the BST, all three cases.</strong> Add <code class="notranslate">remove(x)</code>. Use the inorder successor for two children. Delete 10, 30, 45 and 99 in this order, and print inorder after each. Expected:</p>
+<pre class="notranslate"><code class="notranslate">20 25 30 45 55 60 75
+20 25 45 55 60 75
+20 25 55 60 75
+20 25 55 60 75
+</code></pre>
+<p>10 is a leaf. 30 has one child. 45 has two children. 99 is not in the tree, so nothing changes. At the end, preorder is 55 20 25 60 75.</p>
+<p><strong>DS-W13-T3 · Same keys, two heights.</strong> Build one tree by inserting 1 to 1000 in order. Build another by inserting the same keys in a random order (use <code class="notranslate">shuffle</code>). Print both heights. The first must be 1000. The second is usually between 19 and 28. Write two sentences: why are they different, and what does this do to a search?</p>
+<p><strong>DS-W13-T4 · Print the tree level by level.</strong> Print one level on each line. Use a queue of <code class="notranslate">Node*</code>. Expected:</p>
+<pre class="notranslate"><code class="notranslate">45
+20 60
+10 30 55 75
+25
+</code></pre>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write <code class="notranslate">insert</code> for a BST without looking at notes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the three traversals and say which one gives sorted output.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the height with a short recursive function.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can delete a node with two children, on paper and in code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why sorted input gives a slow BST.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The student writes <code class="notranslate">insertAt(cur-&gt;left, x);</code> and forgets <code class="notranslate">cur-&gt;left =</code>. The new node is lost. The tree has only a root.</li>
+<li>There is no <code class="notranslate">nullptr</code> check at the top of a recursive function. The program crashes.</li>
+<li>The search calls both sides. It gives the right answer but ignores the BST rule. Ask how many nodes it visits.</li>
+<li>In the two-child delete, the student copies the successor's key but does not delete the successor. The key then appears twice in inorder.</li>
+<li>The student gets a height one less than the sample. They returned -1 for the empty tree. Some books do this. We use 0.</li>
+</ul>
+<p><strong>Viva round 2 (4 marks).</strong> Ask each student about code they wrote themselves. Good questions: What does this function return for an empty tree? What changes if I move this line? What is the cost of this search in the worst case? One hour gives about 2 minutes each for 30 students. If the section is larger, finish the viva on another day.</p>
+<p><strong>Watch for:</strong> the workbook puts trees and heaps in one week. Here heaps move to week 14. Do not start heaps this week.</p>
+<p><strong>If time is short:</strong> skip the delete drawing in class and point to the theory page on BST delete. Keep insert, inorder and height.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 11,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1360E",
+   "title": "Polygon",
+   "url": "https://codeforces.com/problemset/problem/1360/E",
+   "rating": "1300",
+   "trains": "tags: dp, graphs, implementation, shortest paths (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "330B",
+   "title": "Road Construction",
+   "url": "https://codeforces.com/problemset/problem/330/B",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, graphs (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1830A",
+   "title": "Copil Copac Draws Trees",
+   "url": "https://codeforces.com/problemset/problem/1830/A",
+   "rating": "1400",
+   "trains": "tags: dfs and similar, dp, graphs, trees (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1106D",
+   "title": "Lunar New Year and a Wander",
+   "url": "https://codeforces.com/problemset/problem/1106/D",
+   "rating": "1500",
+   "trains": "tags: data structures, dfs and similar, graphs, greedy, shortest paths (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 11 — Shortest paths: multi-source BFS, 0-1 BFS, Dijkstra · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W11.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W11</div>
+<div class="weeknav"><a href="W10.html">← Week 10</a><a href="../contests/C11.html">Thursday contest 11</a><a href="../Task_List.html">Task list</a><a href="W12.html">Week 12 →</a></div>
+<main>
+<h1>CSE-2430 · Week 11 — Shortest paths: multi-source BFS, 0-1 BFS, Dijkstra</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can look at the edge weights and choose the right algorithm.<br>
+They can start a BFS from many cells at once.<br>
+They can write 0-1 BFS with a deque, and Dijkstra with a priority queue, from a blank file.<br>
+They can add one extra fact to the state, such as "coupon used", and run the same algorithm.</p>
+<h2>2 · In class (2 hours)</h2>
+<p>The algorithms were taught in the Algorithms course. Do not teach them again from zero. Practise choosing and writing them fast.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Warm-up: students write a plain grid BFS on paper. Compare two answers</td>
+</tr>
+<tr>
+<td>10–20</td>
+<td>Idea 1: choose by the weights</td>
+</tr>
+<tr>
+<td>20–40</td>
+<td>Idea 2: multi-source BFS</td>
+</tr>
+<tr>
+<td>40–60</td>
+<td>Idea 3: 0-1 BFS</td>
+</tr>
+<tr>
+<td>60–80</td>
+<td>Idea 4: Dijkstra, and a bigger state</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Give out the home list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — Choose by the weights (10 min).</strong> Ask first: "What are the possible edge weights?"</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Weights</th>
+<th>Use</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All equal</td>
+<td>BFS with a queue</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>Only 0 and 1</td>
+<td>0-1 BFS with a deque</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td>Zero or more</td>
+<td>Dijkstra with a priority queue</td>
+<td>O(E log V)</td>
+</tr>
+<tr>
+<td>Some negative</td>
+<td>Bellman-Ford</td>
+<td>O(V · E)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 2 — Multi-source BFS (20 min).</strong> Example: a grid has several hospitals <code class="notranslate">H</code>. For every cell, find the distance to the nearest hospital.</p>
+<p>Ask first: "Do we run one BFS for each hospital?" No. That is too slow when there are many. Put all hospitals in the queue at the start, each with distance 0. Then run one normal BFS.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-en">dist</span>(n, vector&lt;<span class="pl-k">int</span>&gt;(m, -<span class="pl-c1">1</span>));
+queue&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt; q;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">0</span>; j &lt; m; j++)
+        <span class="pl-k">if</span> (g[i][j] == <span class="pl-s"><span class="pl-pds">'</span>H<span class="pl-pds">'</span></span>) {
+            dist[i][j] = <span class="pl-c1">0</span>;
+            q.<span class="pl-c1">push</span>({i, j});
+        }
+<span class="pl-k">int</span> dx[<span class="pl-c1">4</span>] = {<span class="pl-c1">1</span>, -<span class="pl-c1">1</span>, <span class="pl-c1">0</span>, <span class="pl-c1">0</span>}, dy[<span class="pl-c1">4</span>] = {<span class="pl-c1">0</span>, <span class="pl-c1">0</span>, <span class="pl-c1">1</span>, -<span class="pl-c1">1</span>};
+<span class="pl-k">while</span> (!q.empty()) {
+    <span class="pl-k">auto</span> [x, y] = q.<span class="pl-c1">front</span>();
+    q.<span class="pl-c1">pop</span>();
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> d = <span class="pl-c1">0</span>; d &lt; <span class="pl-c1">4</span>; d++) {
+        <span class="pl-k">int</span> a = x + dx[d], b = y + dy[d];
+        <span class="pl-k">if</span> (a &lt; <span class="pl-c1">0</span> || b &lt; <span class="pl-c1">0</span> || a &gt;= n || b &gt;= m) <span class="pl-k">continue</span>;
+        <span class="pl-k">if</span> (dist[a][b] != -<span class="pl-c1">1</span>) <span class="pl-k">continue</span>;
+        dist[a][b] = dist[x][y] + <span class="pl-c1">1</span>;
+        q.<span class="pl-c1">push</span>({a, b});
+    }
+}</pre></div>
+<p><strong>Idea 3 — 0-1 BFS (20 min).</strong> Example: roads are one-way. Driving along a road is free. Driving against it costs 1. Find the cheapest trip from city 1 to city <code class="notranslate">n</code>.</p>
+<p>For each road <code class="notranslate">u → v</code>, add the edge <code class="notranslate">(v, 0)</code> to <code class="notranslate">u</code> and the edge <code class="notranslate">(u, 1)</code> to <code class="notranslate">v</code>. A weight 0 edge does not increase the distance, so its vertex goes to the <strong>front</strong> of the deque. A weight 1 edge goes to the <strong>back</strong>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">dist</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">INT_MAX</span>);
+deque&lt;<span class="pl-k">int</span>&gt; dq;
+dist[<span class="pl-c1">1</span>] = <span class="pl-c1">0</span>;
+dq.push_back(<span class="pl-c1">1</span>);
+<span class="pl-k">while</span> (!dq.empty()) {
+    <span class="pl-k">int</span> u = dq.<span class="pl-c1">front</span>();
+    dq.<span class="pl-c1">pop_front</span>();
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> [v, w] : adj[u]) {
+        <span class="pl-k">if</span> (dist[u] + w &lt; dist[v]) {
+            dist[v] = dist[u] + w;
+            <span class="pl-k">if</span> (w == <span class="pl-c1">0</span>) dq.<span class="pl-c1">push_front</span>(v);
+            <span class="pl-k">else</span> dq.<span class="pl-c1">push_back</span>(v);
+        }
+    }
+}</pre></div>
+<p>Point out the difference from BFS. A distance can improve after it is first set. So the test is "is the new distance smaller?", not "is it unvisited?".</p>
+<p><strong>Idea 4 — Dijkstra, and a bigger state (20 min).</strong> Write the code once from blank.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-en">dist</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">LLONG_MAX</span>);
+priority_queue&lt;pair&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>,<span class="pl-k">int</span>&gt;, vector&lt;pair&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>,<span class="pl-k">int</span>&gt;&gt;,
+               greater&lt;pair&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>,<span class="pl-k">int</span>&gt;&gt;&gt; pq;
+dist[<span class="pl-c1">1</span>] = <span class="pl-c1">0</span>;
+pq.push({<span class="pl-c1">0</span>, <span class="pl-c1">1</span>});
+<span class="pl-k">while</span> (!pq.empty()) {
+    <span class="pl-k">auto</span> [d, u] = pq.<span class="pl-c1">top</span>();
+    pq.<span class="pl-c1">pop</span>();
+    <span class="pl-k">if</span> (d &gt; dist[u]) <span class="pl-k">continue</span>;      <span class="pl-c"><span class="pl-c">//</span> old entry</span>
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> [v, w] : adj[u]) {
+        <span class="pl-k">if</span> (d + w &lt; dist[v]) {
+            dist[v] = d + w;
+            pq.<span class="pl-c1">push</span>({dist[v], v});
+        }
+    }
+}</pre></div>
+<p>Then ask: "You have one free ticket. You may use it on one road. What must the program remember?" The city is not enough. The state is <code class="notranslate">(city, ticket used or not)</code>. This gives <code class="notranslate">2n</code> states and <code class="notranslate">dist[city][used]</code>. Draw the two copies of the graph. Do not write the full code. It is home problem 12.</p>
+<h2>3 · Class task</h2>
+<p><strong>CP2-W11 class task: Fewest walls to break.</strong> A grid has <code class="notranslate">n</code> rows and <code class="notranslate">m</code> columns. <code class="notranslate">S</code> is the start, <code class="notranslate">E</code> is the end, <code class="notranslate">.</code> is a free cell and <code class="notranslate">#</code> is a wall. You move up, down, left or right. You may enter a wall cell by breaking it. Print the smallest number of walls you must break to go from <code class="notranslate">S</code> to <code class="notranslate">E</code>.</p>
+<p>Limits: <code class="notranslate">1 ≤ n, m ≤ 1000</code>.</p>
+<pre class="notranslate"><code class="notranslate">Input          Output
+4 5            1
+S.#..
+.##..
+##.#.
+..#.E
+</code></pre>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>The code uses 0-1 BFS with a deque. The cost is paid when you <strong>enter</strong> a <code class="notranslate">#</code> cell.</li>
+<li>The sample gives the right answer.</li>
+<li>A grid with no walls gives 0.</li>
+<li>The student can say why a plain BFS that counts steps is wrong here.</li>
+</ol>
+<p>A student who finishes early solves it again with Dijkstra and compares the code.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <a href="../contests/C11.html">contests/C11.md</a>.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1948/C" rel="nofollow">1948C Arrow Path</a></td>
+<td>1300</td>
+<td>tags: brute force, constructive algorithms, dfs and similar, dp, graphs, shortest paths (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1661/B" rel="nofollow">1661B Getting Zero</a></td>
+<td>1300</td>
+<td>tags: bitmasks, brute force, dfs and similar, dp, graphs, greedy, shortest paths (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1540/A" rel="nofollow">1540A Great Graphs</a></td>
+<td>1400</td>
+<td>tags: constructive algorithms, graphs, greedy, shortest paths, sortings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/open-the-lock/" rel="nofollow">LC 752 Open the Lock</a></td>
+<td>Medium</td>
+<td>BFS where each four-digit code is a vertex</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/path-with-maximum-probability/" rel="nofollow">LC 1514 Path with Maximum Probability</a></td>
+<td>Medium</td>
+<td>Dijkstra with a max-heap: multiply probabilities, keep the largest</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1194" rel="nofollow">CSES 1194 Monsters (CSES, Graph Algorithms)</a></td>
+<td>Medium</td>
+<td>Multi-source BFS from all monsters, then BFS for the player with path output</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/839/C" rel="nofollow">839C Journey</a></td>
+<td>1500</td>
+<td>One DFS over the tree carrying a probability down, adding depth × probability at each leaf</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1437/D" rel="nofollow">1437D Minimal Height Tree</a></td>
+<td>1600</td>
+<td>tags: graphs, greedy, shortest paths, trees (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/601/A" rel="nofollow">601A The Two Routes</a></td>
+<td>1600</td>
+<td>tags: graphs, shortest paths (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/as-far-from-land-as-possible/" rel="nofollow">LC 1162 As Far from Land as Possible</a></td>
+<td>Medium</td>
+<td>Multi-source BFS from every land cell</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/" rel="nofollow">LC 1976 Number of Ways to Arrive at Destination</a></td>
+<td>Medium</td>
+<td>Dijkstra that also counts the shortest paths, modulo 10^9 + 7</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1195" rel="nofollow">CSES 1195 Flight Discount (CSES, Graph Algorithms)</a></td>
+<td>Medium</td>
+<td>Dijkstra on states (city, coupon used or not)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Core is rows 1–6. Extra is rows 7–12. "Not checked" means we know only the Codeforces tags. The tags can be wrong. CSES has no official rating; "Medium" is our label.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can choose between BFS, 0-1 BFS and Dijkstra from the weights.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can start a BFS from many sources in one queue.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write 0-1 BFS and say when a vertex goes to the front.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write Dijkstra from a blank file in 10 minutes, with <code class="notranslate">long long</code> distances.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what the state is when the problem gives me one free ticket.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Marking a vertex as final when it is pushed, in 0-1 BFS or Dijkstra. Its distance can still improve.</li>
+<li>Using <code class="notranslate">int</code> for distances. A path can be longer than one edge many times over. LC 1976 needs <code class="notranslate">long long</code> too.</li>
+<li>Using a max-heap by accident. A C++ <code class="notranslate">priority_queue</code> gives the largest first. LC 1514 is the case where that is what you want.</li>
+<li>Forgetting the line <code class="notranslate">if (d &gt; dist[u]) continue;</code>. The answer stays right, but the program can be too slow.</li>
+<li>Mixing rows and columns in the grid check.</li>
+</ul>
+<p><strong>Hints for the TA (LeetCode and CSES)</strong></p>
+<ul>
+<li>LC 752: each code has 8 neighbours. Check first whether <code class="notranslate">0000</code> is a dead end.</li>
+<li>LC 1514: start with probability 1. Multiply along the path. Keep the larger value.</li>
+<li>CSES 1194: first find when a monster can reach each cell. The player may enter a cell only if they arrive strictly earlier. Store the parent move to print the path.</li>
+<li>LC 1162: put all land cells in the queue. The last distance is the answer. If the grid is all land or all water, the answer is −1.</li>
+<li>LC 1976: a shorter distance replaces the count. An equal distance adds to the count.</li>
+<li>CSES 1195: the state is <code class="notranslate">(city, coupon used)</code>. The coupon halves one price, rounded down.</li>
+</ul>
+<p><strong>Codeforces rows.</strong> Read the editorial before you give a hint on rows 1–3, 8 and 9. Row 7 (839C) is a tree DFS, not a shortest path. It is here because its method was read from accepted code.</p>
+<p><strong>If time is short.</strong> Skip Idea 1's table for negative weights and the "finish early" part. Do not skip 0-1 BFS. It is probably the one new tool this week.</p>
+<p><strong>If the class is weak.</strong> Spend the first 20 minutes on plain grid BFS. Then teach Ideas 2 and 4 only, and change the class task to the hospital example.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

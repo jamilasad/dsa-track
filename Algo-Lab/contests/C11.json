@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 11,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1217A",
+   "title": "Creating a Character",
+   "url": "https://codeforces.com/problemset/problem/1217/A",
+   "rating": "1300",
+   "trains": "A formula, then clamp it to the legal range",
+   "source": "code-read band"
+  },
+  {
+   "slot": "B",
+   "id": "271B",
+   "title": "Prime Matrix",
+   "url": "https://codeforces.com/problemset/problem/271/B",
+   "rating": "1300",
+   "trains": "tags: binary search, brute force, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1667A",
+   "title": "Make it Increasing",
+   "url": "https://codeforces.com/problemset/problem/1667/A",
+   "rating": "1300",
+   "trains": "tags: brute force, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

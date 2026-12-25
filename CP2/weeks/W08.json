@@ -1,0 +1,104 @@
+{
+ "course": "CP2",
+ "week": 8,
+ "topic": "Mid contest and revision of weeks 1-7",
+ "band": "1300-1400",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1862D",
+   "title": "Ice Cream Balls",
+   "url": "https://codeforces.com/problemset/problem/1862/D",
+   "rating": "1300",
+   "trains": "tags: binary search, combinatorics, constructive algorithms, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1607D",
+   "title": "Blue-Red Permutation",
+   "url": "https://codeforces.com/problemset/problem/1607/D",
+   "rating": "1300",
+   "trains": "tags: greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1573B",
+   "title": "Swaps",
+   "url": "https://codeforces.com/problemset/problem/1573/B",
+   "rating": "1400",
+   "trains": "tags: greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 424",
+   "title": "Longest Repeating Character Replacement",
+   "url": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+   "rating": "Medium",
+   "trains": "Revision of week 3: a window that grows and shrinks",
+   "source": "added, not in pool"
+  },
+  {
+   "slot": 5,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "507B",
+   "title": "Amr and Pins",
+   "url": "https://codeforces.com/problemset/problem/507/B",
+   "rating": "1400",
+   "trains": "tags: geometry, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1355D",
+   "title": "Game With Array",
+   "url": "https://codeforces.com/problemset/problem/1355/D",
+   "rating": "1400",
+   "trains": "tags: constructive algorithms, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 153",
+   "title": "Find Minimum in Rotated Sorted Array",
+   "url": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+   "rating": "Medium",
+   "trains": "Revision of week 5: binary search on a yes/no condition",
+   "source": "added, not in pool"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1661",
+   "title": "Subarray Sums II (CSES, Sorting and Searching)",
+   "url": "https://cses.fi/problemset/task/1661",
+   "rating": "own",
+   "trains": "Revision of week 2: prefix sums and a map, with negative values",
+   "source": "CSES problem set"
+  }
+ ]
+}

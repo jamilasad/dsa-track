@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 10,
+ "topic": "Constructive patterns",
+ "band": "1000",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1831B",
+   "title": "Array merging",
+   "url": "https://codeforces.com/problemset/problem/1831/B",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "688B",
+   "title": "Lovely Palindromes",
+   "url": "https://codeforces.com/problemset/problem/688/B",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1715B",
+   "title": "Beautiful Array",
+   "url": "https://codeforces.com/problemset/problem/1715/B",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1520C",
+   "title": "Not Adjacent Matrix",
+   "url": "https://codeforces.com/problemset/problem/1520/C",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1659A",
+   "title": "Red Versus Blue",
+   "url": "https://codeforces.com/problemset/problem/1659/A",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1326A",
+   "title": "Bad Ugly Numbers",
+   "url": "https://codeforces.com/problemset/problem/1326/A",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1521A",
+   "title": "Nastia and Nearly Good Numbers",
+   "url": "https://codeforces.com/problemset/problem/1521/A",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1353C",
+   "title": "Board Moves",
+   "url": "https://codeforces.com/problemset/problem/1353/C",
+   "rating": "1000",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1691B",
+   "title": "Shoe Shuffling",
+   "url": "https://codeforces.com/problemset/problem/1691/B",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, greedy, implementation, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1614B",
+   "title": "Divan and a New Project",
+   "url": "https://codeforces.com/problemset/problem/1614/B",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1490B",
+   "title": "Balanced Remainders",
+   "url": "https://codeforces.com/problemset/problem/1490/B",
+   "rating": "1000",
+   "trains": "tags: brute force, constructive algorithms, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1772C",
+   "title": "Different Differences",
+   "url": "https://codeforces.com/problemset/problem/1772/C",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

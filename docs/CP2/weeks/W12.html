@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 12 — DP 1: one-dimensional patterns, knapsack, LIS · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W12.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W12</div>
+<div class="weeknav"><a href="W11.html">← Week 11</a><a href="../contests/C12.html">Thursday contest 12</a><a href="../Task_List.html">Task list</a><a href="W13.html">Week 13 →</a></div>
+<main>
+<h1>CSE-2430 · Week 12 — DP 1: one-dimensional patterns, knapsack, LIS</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can say in one sentence what <code class="notranslate">dp[i]</code> means before writing code.<br>
+They can solve "take or skip" problems on a line.<br>
+They can write 0/1 knapsack and unbounded knapsack, and say why the loops differ.<br>
+They can find the longest increasing subsequence in O(n log n).</p>
+<h2>2 · In class (2 hours)</h2>
+<p>DP was taught in the Algorithms course. This week is about seeing the pattern fast and writing it without errors.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Idea 1: four questions before any code</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 2: take or skip</td>
+</tr>
+<tr>
+<td>30–60</td>
+<td>Idea 3: knapsack, two loop orders</td>
+</tr>
+<tr>
+<td>60–80</td>
+<td>Idea 4: LIS</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Give out the home list</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — Four questions before any code (10 min).</strong> Write them on the board. Leave them there.</p>
+<ol>
+<li>What does <code class="notranslate">dp[i]</code> mean? Say it in one sentence.</li>
+<li>What was the last choice?</li>
+<li>What is the base case?</li>
+<li>In what order do I fill the table, and where is the answer?</li>
+</ol>
+<p><strong>Idea 2 — Take or skip (20 min).</strong> Example: numbers stand in a line. Choose some so that no two are neighbours. Make the sum as large as possible.</p>
+<p><code class="notranslate">dp[i]</code> = the best sum using only the first <code class="notranslate">i</code> numbers. The last choice is to skip number <code class="notranslate">i</code>, or to take it. If we take it, number <code class="notranslate">i-1</code> is not allowed.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-en">dp</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+dp[<span class="pl-c1">1</span>] = max(<span class="pl-c1">0LL</span>, a[<span class="pl-c1">1</span>]);              <span class="pl-c"><span class="pl-c">//</span> a is 1-indexed, long long</span>
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">2</span>; i &lt;= n; i++)
+    dp[i] = max(dp[i-<span class="pl-c1">1</span>], dp[i-<span class="pl-c1">2</span>] + a[i]);</pre></div>
+<p>Trace <code class="notranslate">2 7 9 3 1</code>. The table is <code class="notranslate">2 7 11 11 12</code>. The answer is 12.</p>
+<p>Then ask: "What changes if the line is a circle?" Now the first and the last are neighbours. Let students think. Do not give the answer. It is home problem 4.</p>
+<p><strong>Idea 3 — Knapsack, two loop orders (30 min).</strong> There are <code class="notranslate">n</code> items. Item <code class="notranslate">i</code> has weight <code class="notranslate">w[i]</code> and value <code class="notranslate">v[i]</code>. The bag holds weight <code class="notranslate">W</code>. <code class="notranslate">dp[c]</code> = the best value with capacity <code class="notranslate">c</code>.</p>
+<p>Each item <strong>once</strong> (0/1 knapsack). The capacity goes <strong>down</strong>:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-en">dp</span>(W + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> c = W; c &gt;= w[i]; c--)
+        dp[c] = max(dp[c], dp[c - w[i]] + v[i]);</pre></div>
+<p>Each item <strong>many times</strong> (unbounded knapsack). The capacity goes <strong>up</strong>:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> c = w[i]; c &lt;= W; c++)
+        dp[c] = max(dp[c], dp[c - w[i]] + v[i]);</pre></div>
+<p>Show why with one item, <code class="notranslate">w = 2</code>, <code class="notranslate">v = 3</code>, <code class="notranslate">W = 4</code>. Going down gives <code class="notranslate">dp[4] = 3</code>. Going up gives <code class="notranslate">dp[4] = 6</code>, because <code class="notranslate">dp[2]</code> already holds the item.</p>
+<p>Then show the second loop order question. To <strong>count</strong> ways, use <code class="notranslate">dp[c] += dp[c - coin]</code> with <code class="notranslate">dp[0] = 1</code>. With coins in the outer loop, <code class="notranslate">1 + 2</code> and <code class="notranslate">2 + 1</code> are one way. With the sum in the outer loop, they are two ways. Check with coins <code class="notranslate">1, 2</code> and sum 3: the counts are 2 and 3.</p>
+<p><strong>Idea 4 — LIS in O(n log n) (20 min).</strong> Start from the O(n²) idea: <code class="notranslate">dp[i]</code> = the longest increasing subsequence that ends at <code class="notranslate">i</code>. For <code class="notranslate">n = 200,000</code> this is too slow.</p>
+<p>Keep an array <code class="notranslate">tail</code>. <code class="notranslate">tail[k]</code> = the smallest last value of an increasing subsequence of length <code class="notranslate">k + 1</code>. A smaller last value is easier to extend.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; tail;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) {
+    <span class="pl-k">auto</span> it = <span class="pl-c1">lower_bound</span>(tail.<span class="pl-c1">begin</span>(), tail.<span class="pl-c1">end</span>(), x);
+    <span class="pl-k">if</span> (it == tail.<span class="pl-c1">end</span>()) tail.<span class="pl-c1">push_back</span>(x);
+    <span class="pl-k">else</span> *it = x;
+}
+cout &lt;&lt; tail.size() &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>Trace <code class="notranslate">3 1 4 1 5 2 6</code>. The final <code class="notranslate">tail</code> is <code class="notranslate">1 2 5 6</code>. The length is 4. Point out that <code class="notranslate">tail</code> is <strong>not</strong> the subsequence itself. Here <code class="notranslate">1 2 5 6</code> does not appear in this order in the array.</p>
+<h2>3 · Class task</h2>
+<p><strong>CP2-W12 class task: Exam night.</strong> You have <code class="notranslate">H</code> hours before an exam. There are <code class="notranslate">n</code> topics. Topic <code class="notranslate">i</code> needs <code class="notranslate">h[i]</code> hours and gives <code class="notranslate">m[i]</code> marks. You study a topic fully or not at all. Print two numbers: the most marks you can get, and the fewest hours that give those marks.</p>
+<p>Limits: <code class="notranslate">1 ≤ n ≤ 100</code>, <code class="notranslate">1 ≤ H ≤ 100,000</code>, <code class="notranslate">1 ≤ h[i] ≤ H</code>, <code class="notranslate">1 ≤ m[i] ≤ 10^9</code>.</p>
+<p>Input: <code class="notranslate">n H</code>, then the <code class="notranslate">n</code> values <code class="notranslate">h[i]</code>, then the <code class="notranslate">n</code> values <code class="notranslate">m[i]</code>.</p>
+<pre class="notranslate"><code class="notranslate">Input          Output
+4 10           90 7
+5 4 6 3
+10 40 30 50
+</code></pre>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>The student says what <code class="notranslate">dp[c]</code> means before writing code.</li>
+<li>The code uses one array, with the hours loop going down.</li>
+<li>The marks are stored in <code class="notranslate">long long</code>.</li>
+<li>The sample gives the right answer.</li>
+<li>The second number is the smallest <code class="notranslate">c</code> with <code class="notranslate">dp[c] = dp[H]</code>, and the student can say why.</li>
+</ol>
+<h2>4 · Thursday contest</h2>
+<p>See <a href="../contests/C12.html">contests/C12.md</a>.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1420/C1" rel="nofollow">1420C1 Pokémon Army (easy version)</a></td>
+<td>1300</td>
+<td>tags: constructive algorithms, dp, greedy (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1618/D" rel="nofollow">1618D Array and Operations</a></td>
+<td>1300</td>
+<td>tags: dp, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/987/C" rel="nofollow">987C Three displays</a></td>
+<td>1400</td>
+<td>tags: brute force, dp, implementation (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/house-robber-ii/" rel="nofollow">LC 213 House Robber II</a></td>
+<td>Medium</td>
+<td>Take or skip on a circle: solve two lines and take the better</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/coin-change-ii/" rel="nofollow">LC 518 Coin Change II</a></td>
+<td>Medium</td>
+<td>Unbounded knapsack that counts combinations: coins in the outer loop</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1145" rel="nofollow">CSES 1145 Increasing Subsequence (CSES, Dynamic Programming)</a></td>
+<td>Medium</td>
+<td>LIS in O(n log n) with lower_bound</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1272/D" rel="nofollow">1272D Remove One Element</a></td>
+<td>1500</td>
+<td>tags: brute force, dp (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1842/C" rel="nofollow">1842C Tenzing and Balls</a></td>
+<td>1500</td>
+<td>tags: dp (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1741/E" rel="nofollow">1741E Sending a Sequence Over the Network</a></td>
+<td>1600</td>
+<td>tags: dp (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/largest-divisible-subset/" rel="nofollow">LC 368 Largest Divisible Subset</a></td>
+<td>Medium</td>
+<td>LIS-shaped DP after sorting, with a parent array to rebuild the answer</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/burst-balloons/" rel="nofollow">LC 312 Burst Balloons</a></td>
+<td>Hard</td>
+<td>Interval DP: choose the balloon that bursts last</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1158" rel="nofollow">CSES 1158 Book Shop (CSES, Dynamic Programming)</a></td>
+<td>Medium</td>
+<td>0/1 knapsack in one array, budget loop going down</td>
+</tr>
+</tbody>
+</table></div>
+<p>Core is rows 1–6. Extra is rows 7–12. "Not checked" means we know only the Codeforces tags. The tags can be wrong. CSES has no official rating; "Medium" is our label.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what <code class="notranslate">dp[i]</code> means in one sentence before I code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can solve a take-or-skip problem on a line and on a circle.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why the 0/1 knapsack loop goes down and the unbounded loop goes up.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count combinations without counting the same one twice.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write LIS with <code class="notranslate">lower_bound</code> and say what <code class="notranslate">tail[k]</code> means.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Writing code before the meaning of <code class="notranslate">dp[i]</code> is clear. Send the student back to the four questions.</li>
+<li>Going up in a 0/1 knapsack. One item is then used many times.</li>
+<li>Swapping the loops in LC 518. This counts orders, not combinations.</li>
+<li>Using <code class="notranslate">upper_bound</code> for a strictly increasing subsequence. It allows equal values. Use <code class="notranslate">lower_bound</code>.</li>
+<li>Printing <code class="notranslate">tail</code> as the subsequence. Only its length is right.</li>
+<li>Forgetting <code class="notranslate">n = 1</code> in LC 213.</li>
+</ul>
+<p><strong>Hints for the TA (LeetCode and CSES)</strong></p>
+<ul>
+<li>LC 213: the first and last houses cannot both be taken. Solve the line without the first, then the line without the last.</li>
+<li>LC 518: <code class="notranslate">dp[0] = 1</code>. Coins go in the outer loop.</li>
+<li>LC 368: sort first. If <code class="notranslate">b</code> is divisible by <code class="notranslate">a</code>, and <code class="notranslate">a</code> by all smaller chosen numbers, then <code class="notranslate">b</code> is divisible by all of them. Store the parent index.</li>
+<li>LC 312 (Hard): do not ask which balloon bursts first. Ask which one bursts <strong>last</strong> between <code class="notranslate">l</code> and <code class="notranslate">r</code>. Add a 1 at each end. Fill by interval length. The time is O(n³).</li>
+<li>CSES 1145: the values are large, so a table indexed by value does not work.</li>
+<li>CSES 1158: use one array of size <code class="notranslate">x + 1</code>. A table of size <code class="notranslate">n × x</code> with <code class="notranslate">long long</code> uses too much memory.</li>
+</ul>
+<p><strong>Codeforces rows.</strong> All six ladder rows are known only by their tags. Many problems tagged "dp" are really greedy. Read the editorial before you give a hint.</p>
+<p><strong>If time is short.</strong> Cut the counting part of Idea 3 to a one-line remark. Do not cut the down-or-up loop.</p>
+<p><strong>If the class is weak.</strong> Teach Ideas 1, 2 and the 0/1 knapsack only. Give LIS as the O(n²) version, and move row 6 to the next week.</p>
+<p><strong>Spare problems.</strong> The pool has four more rows for this week: LC 53, LC 118, LC 279 and LC 1025. They are not on the list and do not count. LC 53 is a good warm-up for a student who is stuck.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

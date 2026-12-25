@@ -1,0 +1,104 @@
+{
+ "course": "DS-Lab",
+ "week": 7,
+ "topic": "Mid lab exam and revision",
+ "band": "1100",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1669D",
+   "title": "Colorful Stamp",
+   "url": "https://codeforces.com/problemset/problem/1669/D",
+   "rating": "1100",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "own",
+   "judge": "own",
+   "id": "DS-W07-T1",
+   "title": "Array revision: insert, delete, bubble sort",
+   "url": "",
+   "rating": "own",
+   "trains": "Shift values in an array; count comparisons and swaps",
+   "source": "own task"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "own",
+   "judge": "own",
+   "id": "DS-W07-T2",
+   "title": "String revision: no library functions",
+   "url": "",
+   "rating": "own",
+   "trains": "Walk a string by index; two pointers from both ends",
+   "source": "own task"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "own",
+   "judge": "own",
+   "id": "DS-W07-T3",
+   "title": "Linked list revision: insert, delete, reverse",
+   "url": "",
+   "rating": "own",
+   "trains": "Change links safely, with the head as a special case",
+   "source": "own task"
+  },
+  {
+   "slot": 5,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "296A",
+   "title": "Yaroslav and Permutations",
+   "url": "https://codeforces.com/problemset/problem/296/A",
+   "rating": "1100",
+   "trains": "tags: greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1365A",
+   "title": "Matrix Game",
+   "url": "https://codeforces.com/problemset/problem/1365/A",
+   "rating": "1100",
+   "trains": "tags: games, greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1610B",
+   "title": "Kalindrome Array",
+   "url": "https://codeforces.com/problemset/problem/1610/B",
+   "rating": "1100",
+   "trains": "tags: greedy, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "own",
+   "judge": "own",
+   "id": "DS-W07-T4",
+   "title": "Merge two sorted lists, then add the back links",
+   "url": "",
+   "rating": "own",
+   "trains": "Merge by moving links; turn a one-way list into a two-way list",
+   "source": "own task"
+  }
+ ]
+}

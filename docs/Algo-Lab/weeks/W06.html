@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 06 — Huffman coding · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W06.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W06</div>
+<div class="weeknav"><a href="W05.html">← Week 5</a><a href="../contests/C06.html">Thursday contest 6</a><a href="../Task_List.html">Task list</a><a href="W07.html">Week 7 →</a></div>
+<main>
+<h1>CSE-2422 · Week 06 — Huffman coding</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can build a Huffman tree with a <code class="notranslate">priority_queue</code>.<br>
+You can print the code of every symbol, count the total bits, and decode the bits back.<br>
+You can say why no code is a prefix of another.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Ask: "ASCII gives every letter 8 bits. Should a common letter and a rare letter cost the same?"</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1. Build the tree by hand for <code class="notranslate">abracadabra</code>.</td>
+</tr>
+<tr>
+<td>35–55</td>
+<td>Idea 2. Walk the tree and write the codes. Explain the prefix rule.</td>
+</tr>
+<tr>
+<td>55–70</td>
+<td>Idea 3. Decode, and compare the size with 8-bit ASCII.</td>
+</tr>
+<tr>
+<td>70–120</td>
+<td>Class task.</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is the last lab before the theory mid term. Say so.<br>
+Point at the sorting, greedy and string-matching weeks as the revision list.</p>
+<p><strong>Idea 1 · The tree.</strong> Counts: a=5, b=2, r=2, c=1, d=1.<br>
+Always join the two smallest: 1+1=2, then 2+2=4, then 2+4=6, then 5+6=11.</p>
+<p><strong>Idea 2 · The codes.</strong> Left edge is 0. Right edge is 1.<br>
+Symbols sit only at the leaves. So the path to one symbol never passes through another.<br>
+That is why no code is a prefix of another.</p>
+<p><strong>Idea 3 · The size.</strong> Total bits = the sum of the joined values = 2+4+6+11 = 23.<br>
+ASCII needs 11 × 8 = 88 bits. Huffman needs about 26% of that.<br>
+This count does not include the space to store the code table.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">struct</span> <span class="pl-en">Node</span> {
+    <span class="pl-k">int</span> freq;
+    <span class="pl-k">char</span> symbol;
+    Node *left, *right;
+};
+
+<span class="pl-k">struct</span> <span class="pl-en">Bigger</span> {
+    <span class="pl-k">bool</span> <span class="pl-en">operator</span>()(Node* a, Node* b) { <span class="pl-k">return</span> a-&gt;<span class="pl-smi">freq</span> &gt; b-&gt;<span class="pl-smi">freq</span>; }
+};
+
+<span class="pl-k">void</span> <span class="pl-en">makeCodes</span>(Node* node, string code, map&lt;<span class="pl-k">char</span>,string&gt;&amp; codes) {
+    <span class="pl-k">if</span> (node-&gt;<span class="pl-smi">left</span> == <span class="pl-c1">NULL</span>) {                       <span class="pl-c"><span class="pl-c">//</span> leaf</span>
+        codes[node-&gt;<span class="pl-smi">symbol</span>] = code.<span class="pl-c1">empty</span>() ? <span class="pl-s"><span class="pl-pds">"</span>0<span class="pl-pds">"</span></span> : code;
+        <span class="pl-k">return</span>;
+    }
+    <span class="pl-c1">makeCodes</span>(node-&gt;<span class="pl-smi">left</span>, code + <span class="pl-s"><span class="pl-pds">"</span>0<span class="pl-pds">"</span></span>, codes);
+    <span class="pl-c1">makeCodes</span>(node-&gt;<span class="pl-smi">right</span>, code + <span class="pl-s"><span class="pl-pds">"</span>1<span class="pl-pds">"</span></span>, codes);
+}
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    string text;
+    <span class="pl-c1">getline</span>(cin, text);
+    <span class="pl-k">if</span> (text.<span class="pl-c1">empty</span>()) <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+
+    map&lt;<span class="pl-k">char</span>,<span class="pl-k">int</span>&gt; count;
+    <span class="pl-k">for</span> (<span class="pl-k">char</span> c : text) count[c]++;
+
+    priority_queue&lt;Node*, vector&lt;Node*&gt;, Bigger&gt; pq;
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> p : count) pq.<span class="pl-c1">push</span>(<span class="pl-k">new</span> Node{p.<span class="pl-smi">second</span>, p.<span class="pl-smi">first</span>, <span class="pl-c1">NULL</span>, <span class="pl-c1">NULL</span>});
+    <span class="pl-k">while</span> (pq.<span class="pl-c1">size</span>() &gt; <span class="pl-c1">1</span>) {
+        Node* a = pq.<span class="pl-c1">top</span>(); pq.<span class="pl-c1">pop</span>();
+        Node* b = pq.<span class="pl-c1">top</span>(); pq.<span class="pl-c1">pop</span>();
+        pq.<span class="pl-c1">push</span>(<span class="pl-k">new</span> Node{a-&gt;<span class="pl-smi">freq</span> + b-&gt;<span class="pl-smi">freq</span>, <span class="pl-c1">0</span>, a, b});
+    }
+    Node* root = pq.<span class="pl-c1">top</span>();
+
+    map&lt;<span class="pl-k">char</span>,string&gt; codes;
+    <span class="pl-c1">makeCodes</span>(root, <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>, codes);
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> p : codes) cout &lt;&lt; p.<span class="pl-smi">first</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span> &lt;&lt; p.<span class="pl-smi">second</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+
+    string bits;
+    <span class="pl-k">for</span> (<span class="pl-k">char</span> c : text) bits += codes[c];
+    cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span>Total bits: <span class="pl-pds">"</span></span> &lt;&lt; bits.<span class="pl-c1">size</span>() &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+
+    string decoded;
+    Node* node = root;
+    <span class="pl-k">for</span> (<span class="pl-k">char</span> bit : bits) {
+        <span class="pl-k">if</span> (node-&gt;<span class="pl-smi">left</span> != <span class="pl-c1">NULL</span>) node = (bit == <span class="pl-s"><span class="pl-pds">'</span>0<span class="pl-pds">'</span></span>) ? node-&gt;<span class="pl-smi">left</span> : node-&gt;<span class="pl-smi">right</span>;
+        <span class="pl-k">if</span> (node-&gt;<span class="pl-smi">left</span> == <span class="pl-c1">NULL</span>) {
+            decoded += node-&gt;<span class="pl-smi">symbol</span>;
+            node = root;
+        }
+    }
+    cout &lt;&lt; decoded &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>The syllabus item: Huffman tree and prefix code generation.<br>
+Read a string. Build the tree. Print the code of every symbol. Print the total bits.<br>
+Decode the encoded string back to the original.</p>
+<p><strong>Done means:</strong> decoding returns the input exactly, and no code is a prefix of another.<br>
+Test with a normal sentence with spaces, and with <code class="notranslate">aaaa</code>.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C06.md</p>
+<h2>5 · Home task list</h2>
+<p>Core is rows 1–7. Extra is rows 8–13.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W06-T1 · Huffman coding on a real text file</td>
+<td>-</td>
+<td>Codes, total bits, decode, compression ratio against 8-bit ASCII</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W06-T2 · Least total cost of joining ropes</td>
+<td>-</td>
+<td>Join the two smallest each time with a min priority_queue; print the total cost</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/reorganize-string/" rel="nofollow">LC 767 · Reorganize String</a></td>
+<td>Medium</td>
+<td>Greedy with a heap: the Huffman tool used again</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/counting-bits/" rel="nofollow">LC 338 · Counting Bits</a></td>
+<td>Easy</td>
+<td>Count 1 bits for every number, using earlier answers</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1161" rel="nofollow">CSES 1161 · Stick Divisions</a></td>
+<td>-</td>
+<td>CSES Problem Set: the Huffman joining idea, read backwards</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1925/B" rel="nofollow">1925B · A Balanced Problemset?</a></td>
+<td>1200</td>
+<td>tags: brute force, greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1907/C" rel="nofollow">1907C · Removal of Unattractive Pairs</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, greedy, math, strings (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/reverse-bits/" rel="nofollow">LC 190 · Reverse Bits</a></td>
+<td>Easy</td>
+<td>Move bits one at a time with shifts</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1073" rel="nofollow">CSES 1073 · Towers</a></td>
+<td>-</td>
+<td>CSES, Sorting and Searching: a greedy choice kept in a multiset</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W06-T3 · Decode from a code table</td>
+<td>-</td>
+<td>Read symbols and codes; reject a table that is not prefix-free; decode a bit string</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1954/C" rel="nofollow">1954C · Long Multiplication</a></td>
+<td>1200</td>
+<td>tags: greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1454/C" rel="nofollow">1454C · Sequence Transformation</a></td>
+<td>1200</td>
+<td>tags: greedy, implementation (not checked)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2003/C" rel="nofollow">2003C · Turtle and Good Pairs</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, greedy, sortings, strings (not checked)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can build a Huffman tree by hand for six symbols.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can build it with a <code class="notranslate">priority_queue</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can print the codes and decode the bits.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why the codes are prefix-free.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the total bits and the compression ratio.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>The <code class="notranslate">priority_queue</code> gives the largest first by default. The comparison must be turned around.</li>
+<li>A text with only one symbol gives an empty code. Give it the code "0".</li>
+<li><code class="notranslate">cin &gt;&gt; text</code> stops at a space. Use <code class="notranslate">getline</code>.</li>
+<li>With equal counts, two students may get different codes. The total bits must be the same. Mark the total, not the codes.</li>
+<li>LC 767: take the two most frequent letters from a heap. There is no answer if one letter appears more than (n+1)/2 times.</li>
+<li>LC 338: the answer for i is the answer for i/2, plus the last bit of i. This is a first look at DP.</li>
+<li>The ladder problems are known here by their tags only. Read the editorial before helping.</li>
+<li>If time is short, build the tree by hand once and give the code to read. Keep the decoding.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Week 13 — Two pointers and the sliding window · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/weeks/W13.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP1/00_Course_Plan.html">CP1</a> / W13</div>
+<div class="weeknav"><a href="W12.html">← Week 12</a><a href="../contests/C13.html">Thursday contest 13</a><a href="../Task_List.html">Task list</a><a href="W14.html">Week 14 →</a></div>
+<main>
+<h1>CSE-1230 · Week 13 — Two pointers and the sliding window</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can walk an array with two positions instead of two nested loops. They can use one pointer from each end, keep a window of fixed size, and keep a window that grows and shrinks. They can say why each program is O(n), and when the method does not work.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Warm-up: one prefix sum question from week 12. Then ask: "n is 200 000. Can we try every pair?"</td>
+</tr>
+<tr>
+<td>10–35</td>
+<td>Idea 1: one pointer from each end</td>
+</tr>
+<tr>
+<td>35–55</td>
+<td>Idea 2: a window of fixed size</td>
+</tr>
+<tr>
+<td>55–80</td>
+<td>Idea 3: a window that grows and shrinks</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind them of Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · One pointer from each end (25 min)</h3>
+<p><strong>Question.</strong> The array is sorted. Are there two different positions whose sum is exactly X?</p>
+<p>Ask the class for the slow way first. It is two loops, O(n²). For n = 200 000 that is about 20 000 000 000 pairs. Too slow.</p>
+<p>Now put <code class="notranslate">l</code> on the smallest value and <code class="notranslate">r</code> on the largest.</p>
+<ul>
+<li>Sum too big: <code class="notranslate">a[r]</code> is too big even with the smallest value left. Drop it. <code class="notranslate">r--</code>.</li>
+<li>Sum too small: <code class="notranslate">a[l]</code> is too small even with the largest value left. Drop it. <code class="notranslate">l++</code>.</li>
+<li>Sum equal to X: stop.</li>
+</ul>
+<p>Trace with <code class="notranslate">1 3 4 6 8 11</code> and X = 10:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>l value</th>
+<th>r value</th>
+<th>Sum</th>
+<th>Move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>11</td>
+<td>12</td>
+<td>r--</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+<td>9</td>
+<td>l++</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>11</td>
+<td>r--</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6</td>
+<td>9</td>
+<td>l++</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6</td>
+<td>10</td>
+<td>found</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> x;
+    cin &gt;&gt; n &gt;&gt; x;
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) cin &gt;&gt; a[i];
+    <span class="pl-c1">sort</span>(a.<span class="pl-c1">begin</span>(), a.<span class="pl-c1">end</span>());
+
+    <span class="pl-k">int</span> l = <span class="pl-c1">0</span>, r = n - <span class="pl-c1">1</span>;
+    <span class="pl-k">bool</span> found = <span class="pl-c1">false</span>;
+    <span class="pl-k">while</span> (l &lt; r) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> sum = a[l] + a[r];
+        <span class="pl-k">if</span> (sum == x) { found = <span class="pl-c1">true</span>; <span class="pl-k">break</span>; }
+        <span class="pl-k">if</span> (sum &gt; x) r--;
+        <span class="pl-k">else</span> l++;
+    }
+    cout &lt;&lt; (found ? <span class="pl-s"><span class="pl-pds">"</span>YES<span class="pl-pds">"</span></span> : <span class="pl-s"><span class="pl-pds">"</span>NO<span class="pl-pds">"</span></span>) &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Every step removes one value for good. So there are at most n − 1 steps.</p>
+<p>The same shape checks mirrored positions in a string: compare <code class="notranslate">s[l]</code> with <code class="notranslate">s[r]</code>, then move both. No sorting is needed there. Three home problems use the two ends of a string or an array: 1027A, 725A and 1040A.</p>
+<h3>Idea 2 · A window of fixed size (20 min)</h3>
+<p><strong>Question.</strong> What is the largest sum of k values in a row?</p>
+<p>Do not add up each window again. When the window moves one step, one value comes in and one value goes out.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n, k;
+    cin &gt;&gt; n &gt;&gt; k;
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; k; i++) sum += a[i];
+    <span class="pl-k">long</span> <span class="pl-k">long</span> best = sum;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = k; i &lt; n; i++) {
+        sum += a[i];        <span class="pl-c"><span class="pl-c">//</span> comes in</span>
+        sum -= a[i - k];    <span class="pl-c"><span class="pl-c">//</span> goes out</span>
+        best = <span class="pl-c1">max</span>(best, sum);
+    }
+    cout &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>With <code class="notranslate">2 5 1 8 3 2</code> and k = 3 the sums are 8, 14, 12, 13. The answer is 14.</p>
+<p>Point out that <code class="notranslate">best</code> starts at the first sum, not at 0. If all values are negative, starting at 0 is wrong. Prefix sums from week 12 also solve this question. Ask a student to say how.</p>
+<h3>Idea 3 · A window that grows and shrinks (25 min)</h3>
+<p><strong>Question.</strong> All values are positive. What is the longest block with sum at most S?</p>
+<p>Move <code class="notranslate">r</code> one step at a time and add <code class="notranslate">a[r]</code>. While the sum is too big, remove <code class="notranslate">a[l]</code> and move <code class="notranslate">l</code>. After that the window is legal, so measure it.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> s;
+    cin &gt;&gt; n &gt;&gt; s;
+    vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt; <span class="pl-c1">a</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) cin &gt;&gt; a[i];
+
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+    <span class="pl-k">int</span> l = <span class="pl-c1">0</span>, best = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> r = <span class="pl-c1">0</span>; r &lt; n; r++) {
+        sum += a[r];
+        <span class="pl-k">while</span> (sum &gt; s) {
+            sum -= a[l];
+            l++;
+        }
+        best = <span class="pl-c1">max</span>(best, r - l + <span class="pl-c1">1</span>);
+    }
+    cout &lt;&lt; best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Trace with <code class="notranslate">4 2 1 1 3 2</code> and S = 7:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>r value</th>
+<th>Sum after adding</th>
+<th>Removed</th>
+<th>Window</th>
+<th>Length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>–</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>–</td>
+<td>4 2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>–</td>
+<td>4 2 1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>8</td>
+<td>4</td>
+<td>2 1 1</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7</td>
+<td>–</td>
+<td>2 1 1 3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>2</td>
+<td>1 1 3 2</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ask two questions and wait for answers.</p>
+<ol>
+<li>"There is a <code class="notranslate">while</code> inside a <code class="notranslate">for</code>. Is it O(n²)?" No. <code class="notranslate">l</code> only moves forward. It moves at most n times in the whole program. So the total is about 2n steps.</li>
+<li>"What if some values are negative?" The method fails. Adding a value may make the sum smaller, so removing from the left is no longer the right move.</li>
+</ol>
+<h2>3 · Class task</h2>
+<p><strong>CP1-W13 · Longest block with at most k zeros.</strong> 35 minutes. Marked on the spot. It has no online judge.</p>
+<p>You get n and k, then a string of n characters, each <code class="notranslate">0</code> or <code class="notranslate">1</code>. Print the length of the longest block of neighbouring characters that has at most k zeros.</p>
+<p>Limits: 1 ≤ n ≤ 200 000 and 0 ≤ k ≤ n.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">9 1</code> and <code class="notranslate">110101110</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><code class="notranslate">9 0</code> and <code class="notranslate">110101110</code></td>
+<td>3</td>
+</tr>
+<tr>
+<td><code class="notranslate">9 2</code> and <code class="notranslate">110101110</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code class="notranslate">3 0</code> and <code class="notranslate">000</code></td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done looks like this:</strong></p>
+<ul>
+<li>All four samples give the right output.</li>
+<li>The code has one <code class="notranslate">for</code> for <code class="notranslate">r</code> and one <code class="notranslate">while</code> for <code class="notranslate">l</code>. It does not try every pair.</li>
+<li>The student says out loud what is true about the window after the <code class="notranslate">while</code> ends.</li>
+<li>The student says why it is O(n).</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C13.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1077/B" rel="nofollow">1077B · Disturbed People</a></td>
+<td>1000</td>
+<td>Scan three neighbours at a time and fix a bad pattern at once</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/733/A" rel="nofollow">733A · Grasshopper And the String</a></td>
+<td>1000</td>
+<td>Longest gap between marked positions; count the virtual end too</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1027/A" rel="nofollow">1027A · Palindromic Twist</a></td>
+<td>1000</td>
+<td>Compare mirrored letters from both ends; the gap must be 0 or 2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1073/B" rel="nofollow">1073B · Vasya and Books</a></td>
+<td>1000</td>
+<td>One pointer that only moves forward answers every query</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/725/A" rel="nofollow">725A · Jumping Ball</a></td>
+<td>1000</td>
+<td>Scan in from the left end and from the right end</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1040/A" rel="nofollow">1040A · Palindrome Dance</a></td>
+<td>1000</td>
+<td>Pair mirrored positions and pay the cheaper colour</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1199/A" rel="nofollow">1199A · City Day</a></td>
+<td>1000</td>
+<td>Check each day against a window on both sides; clamp at the ends</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1139/B" rel="nofollow">1139B · Chocolates</a></td>
+<td>1000</td>
+<td>Sweep from right to left with a running cap; use long long</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/499/A" rel="nofollow">499A · Watching a movie</a></td>
+<td>1000</td>
+<td>Skip in whole blocks; the remainder is what is left to watch</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/507/A" rel="nofollow">507A · Amr and Music</a></td>
+<td>1000</td>
+<td>Sort (cost, index) pairs, then take the cheapest while the budget lasts</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1203/A" rel="nofollow">1203A · Circle of Students</a></td>
+<td>1000</td>
+<td>Walk around a ring in both directions with wraparound</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/672/B" rel="nofollow">672B · Different is Good</a></td>
+<td>1000</td>
+<td>Count distinct letters; more than 26 letters is impossible</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 12 are rated 1000. Do the Core in the order given. The Extra list also goes back to earlier weeks: greedy, sorting, counting and remainders.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find a pair with a given sum in a sorted array with one loop.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can move a window of size k one step without adding it all up again.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the grow-and-shrink window from an empty file.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why the <code class="notranslate">while</code> inside the <code class="notranslate">for</code> is still O(n).</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why the sum window fails when values are negative.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Using two ends on an array that is not sorted, for a pair sum. Mirrored letters in a string are different and need no sorting.</li>
+<li>Writing <code class="notranslate">l &lt;= r</code> for a pair. Then one position is used twice.</li>
+<li>Writing <code class="notranslate">if</code> in place of <code class="notranslate">while</code> when shrinking. One removal may not be enough.</li>
+<li>Measuring the window before it is legal again.</li>
+<li>Using <code class="notranslate">r - l</code> for the length. It is <code class="notranslate">r - l + 1</code>.</li>
+<li>Running past the end of the array inside an inner <code class="notranslate">while</code>. Check the index before reading the value.</li>
+<li>Using <code class="notranslate">int</code> for a sum. Use <code class="notranslate">long long</code>.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Some students copy the code but cannot say what the window means. Ask: "What is true about l to r right now?"</li>
+<li>The Core list has more end pointers and short scans than grow-and-shrink windows. The class task is the main practice for that window. Do not skip it.</li>
+<li>725A also uses the "work backwards" idea, which is taught in week 14.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Cut Idea 2 to 10 minutes. It is close to prefix sums.</li>
+<li>Keep Idea 3 and the class task.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

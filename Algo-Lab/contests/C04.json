@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 4,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1133C",
+   "title": "Balanced Team",
+   "url": "https://codeforces.com/problemset/problem/1133/C",
+   "rating": "1200",
+   "trains": "tags: sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2051D",
+   "title": "Counting Pairs",
+   "url": "https://codeforces.com/problemset/problem/2051/D",
+   "rating": "1200",
+   "trains": "tags: binary search, sortings, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "27A",
+   "title": "Next Test",
+   "url": "https://codeforces.com/problemset/problem/27/A",
+   "rating": "1200",
+   "trains": "tags: implementation, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

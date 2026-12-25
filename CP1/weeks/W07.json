@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 7,
+ "topic": "Number theory 1: divisibility, gcd and lcm, primes and divisors to √n",
+ "band": "900",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "Codeforces",
+   "id": "999B",
+   "title": "Reversing Encryption",
+   "url": "https://codeforces.com/problemset/problem/999/B",
+   "rating": "900",
+   "trains": "Find the divisors of n in increasing order, and reverse a prefix for each",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "Codeforces",
+   "id": "26A",
+   "title": "Almost Prime",
+   "url": "https://codeforces.com/problemset/problem/26/A",
+   "rating": "900",
+   "trains": "Count the numbers that have exactly two different prime divisors",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1624B",
+   "title": "Make AP",
+   "url": "https://codeforces.com/problemset/problem/1624/B",
+   "rating": "900",
+   "trains": "Three candidates only: change a, b or c, and test divisibility",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1335B",
+   "title": "Construct the String",
+   "url": "https://codeforces.com/problemset/problem/1335/B",
+   "rating": "900",
+   "trains": "Use the remainder to repeat a pattern of b letters",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "913A",
+   "title": "Modular Exponentiation",
+   "url": "https://codeforces.com/problemset/problem/913/A",
+   "rating": "900",
+   "trains": "Powers of two and remainder; stop early before overflow",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1324A",
+   "title": "Yet Another Tetris Problem",
+   "url": "https://codeforces.com/problemset/problem/1324/A",
+   "rating": "900",
+   "trains": "Adding 2 never changes odd or even, so test all columns with % 2",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "588A",
+   "title": "Duff and Meat",
+   "url": "https://codeforces.com/problemset/problem/588/A",
+   "rating": "900",
+   "trains": "Revision: running minimum, buy at the lowest price so far",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "747B",
+   "title": "Mammoth's Genome Decoding",
+   "url": "https://codeforces.com/problemset/problem/747/B",
+   "rating": "900",
+   "trains": "Count each letter, check it is possible, then fill the gaps; uses divisibility",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1440B",
+   "title": "Sum of Medians",
+   "url": "https://codeforces.com/problemset/problem/1440/B",
+   "rating": "900",
+   "trains": "Sort, then take medians from the large end; division that rounds up",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1110A",
+   "title": "Parity",
+   "url": "https://codeforces.com/problemset/problem/1110/A",
+   "rating": "900",
+   "trains": "With an even base, only the last digit decides odd or even",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1462C",
+   "title": "Unique Number",
+   "url": "https://codeforces.com/problemset/problem/1462/C",
+   "rating": "900",
+   "trains": "Use the largest digits first to keep the number short",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1206B",
+   "title": "Make Product Equal One",
+   "url": "https://codeforces.com/problemset/problem/1206/B",
+   "rating": "900",
+   "trains": "Move every value to 1 or -1, then fix the sign of the product",
+   "source": "code-read bank"
+  }
+ ]
+}

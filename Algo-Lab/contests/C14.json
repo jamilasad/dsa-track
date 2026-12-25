@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 14,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1063A",
+   "title": "Oh Those Palindromes",
+   "url": "https://codeforces.com/problemset/problem/1063/A",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "798B",
+   "title": "Mike and strings",
+   "url": "https://codeforces.com/problemset/problem/798/B",
+   "rating": "1300",
+   "trains": "tags: brute force, dp, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "612A",
+   "title": "The Text Splitting",
+   "url": "https://codeforces.com/problemset/problem/612/A",
+   "rating": "1300",
+   "trains": "tags: brute force, implementation, strings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

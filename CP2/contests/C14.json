@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 14,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1615B",
+   "title": "And It's Non-Zero",
+   "url": "https://codeforces.com/problemset/problem/1615/B",
+   "rating": "1300",
+   "trains": "tags: bitmasks, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2119C",
+   "title": "A Good Problem",
+   "url": "https://codeforces.com/problemset/problem/2119/C",
+   "rating": "1300",
+   "trains": "tags: bitmasks, constructive algorithms, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1875C",
+   "title": "Jellyfish and Green Apple",
+   "url": "https://codeforces.com/problemset/problem/1875/C",
+   "rating": "1400",
+   "trains": "tags: bitmasks, greedy, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1742F",
+   "title": "Smaller",
+   "url": "https://codeforces.com/problemset/problem/1742/F",
+   "rating": "1500",
+   "trains": "tags: constructive algorithms, greedy, strings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

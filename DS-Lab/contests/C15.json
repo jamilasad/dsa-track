@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 15,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1421B",
+   "title": "Putting Bricks in the Wall",
+   "url": "https://codeforces.com/problemset/problem/1421/B",
+   "rating": "1100",
+   "trains": "tags: constructive algorithms, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "841B",
+   "title": "Godsend",
+   "url": "https://codeforces.com/problemset/problem/841/B",
+   "rating": "1100",
+   "trains": "tags: games, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1534B",
+   "title": "Histogram Ugliness",
+   "url": "https://codeforces.com/problemset/problem/1534/B",
+   "rating": "1100",
+   "trains": "tags: greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

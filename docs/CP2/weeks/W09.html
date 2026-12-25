@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 09 — DFS and BFS on grids and on graphs that are never stored · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W09.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W09</div>
+<div class="weeknav"><a href="W08.html">← Week 8</a><a href="../contests/C09.html">Thursday contest 9</a><a href="../Task_List.html">Task list</a><a href="W10.html">Week 10 →</a></div>
+<main>
+<h1>CSE-2430 · Week 09 — DFS and BFS on grids and on graphs that are never stored</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>write BFS on a grid from a blank file in about 10 minutes</li>
+<li>see a graph in a problem that never says "graph": name the state, the moves and the stop condition</li>
+<li>run BFS without building an adjacency list, by making the neighbours when they are needed</li>
+<li>choose between DFS and BFS and give the reason</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<p>BFS and DFS were taught in the Algorithms course. Do not teach them again from zero. This class is about speed and about finding the hidden graph.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Warm-up: each student writes the BFS loop on paper. Check when they mark a node as seen</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: BFS on a grid</td>
+</tr>
+<tr>
+<td>30–55</td>
+<td>Idea 2: a graph that is never stored</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Idea 3: the state is a string</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — BFS on a grid (20 min).</strong> Each free cell is a node. Its 4 neighbours are its edges. We go from the top-left cell to the bottom-right cell. Both are free. <code class="notranslate">#</code> is a wall. We want the fewest steps.</p>
+<p>Ask first: "Which do we use, DFS or BFS?" BFS, because it visits cells in order of distance. DFS can only say whether a path exists.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;string&gt; <span class="pl-c1">g</span>(n);
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;row : g) cin &gt;&gt; row;
+    vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-c1">dist</span>(n, vector&lt;<span class="pl-k">int</span>&gt;(m, -<span class="pl-c1">1</span>));
+    <span class="pl-k">int</span> dr[<span class="pl-c1">4</span>] = {<span class="pl-c1">1</span>, -<span class="pl-c1">1</span>, <span class="pl-c1">0</span>, <span class="pl-c1">0</span>};
+    <span class="pl-k">int</span> dc[<span class="pl-c1">4</span>] = {<span class="pl-c1">0</span>, <span class="pl-c1">0</span>, <span class="pl-c1">1</span>, -<span class="pl-c1">1</span>};
+    queue&lt;pair&lt;<span class="pl-k">int</span>,<span class="pl-k">int</span>&gt;&gt; q;
+    dist[<span class="pl-c1">0</span>][<span class="pl-c1">0</span>] = <span class="pl-c1">0</span>;
+    q.<span class="pl-c1">push</span>({<span class="pl-c1">0</span>, <span class="pl-c1">0</span>});
+    <span class="pl-k">while</span> (!q.<span class="pl-c1">empty</span>()) {
+        <span class="pl-k">auto</span> [r, c] = q.<span class="pl-c1">front</span>();
+        q.<span class="pl-c1">pop</span>();
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> k = <span class="pl-c1">0</span>; k &lt; <span class="pl-c1">4</span>; k++) {
+            <span class="pl-k">int</span> nr = r + dr[k], nc = c + dc[k];
+            <span class="pl-k">if</span> (nr &lt; <span class="pl-c1">0</span> || nr &gt;= n || nc &lt; <span class="pl-c1">0</span> || nc &gt;= m) <span class="pl-k">continue</span>;
+            <span class="pl-k">if</span> (g[nr][nc] == <span class="pl-s"><span class="pl-pds">'</span>#<span class="pl-pds">'</span></span> || dist[nr][nc] != -<span class="pl-c1">1</span>) <span class="pl-k">continue</span>;
+            dist[nr][nc] = dist[r][c] + <span class="pl-c1">1</span>;
+            q.<span class="pl-c1">push</span>({nr, nc});
+        }
+    }
+    cout &lt;&lt; dist[n-<span class="pl-c1">1</span>][m-<span class="pl-c1">1</span>] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Trace this grid. The answer is 5.</p>
+<pre class="notranslate"><code class="notranslate">3 4
+..#.
+.#..
+....
+</code></pre>
+<p>Three habits to write on the board:</p>
+<ol>
+<li>Check the border <strong>before</strong> you read <code class="notranslate">g[nr][nc]</code>.</li>
+<li>Mark a cell when it <strong>enters</strong> the queue, not when it leaves.</li>
+<li>Use <code class="notranslate">dist = -1</code> for "not seen". Then you need no second array.</li>
+</ol>
+<p>Cost: each cell enters the queue once. A 1000 × 1000 grid is 10^6 cells and about 4 × 10^6 checks. That is fine.</p>
+<p><strong>Idea 2 — A graph that is never stored (25 min).</strong> Example: Codeforces 689B, Mike and Shortcuts (rated 1600). In short: from place <code class="notranslate">i</code> you can go to <code class="notranslate">i-1</code>, <code class="notranslate">i+1</code> or <code class="notranslate">a[i]</code>. Each move costs 1. Find the smallest cost from place 1 to every place.</p>
+<p>Ask first: "Where is the graph?" Let students answer three questions:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is a state?</td>
+<td>A place, 1 to n</td>
+</tr>
+<tr>
+<td>What are the moves?</td>
+<td><code class="notranslate">i-1</code>, <code class="notranslate">i+1</code>, <code class="notranslate">a[i]</code></td>
+</tr>
+<tr>
+<td>How many states are there?</td>
+<td>n, so BFS is fast enough</td>
+</tr>
+</tbody>
+</table></div>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n;
+    cin &gt;&gt; n;
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-c1">a</span>(n + <span class="pl-c1">1</span>), <span class="pl-c1">dist</span>(n + <span class="pl-c1">1</span>, -<span class="pl-c1">1</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) cin &gt;&gt; a[i];
+    queue&lt;<span class="pl-k">int</span>&gt; q;
+    dist[<span class="pl-c1">1</span>] = <span class="pl-c1">0</span>;
+    q.<span class="pl-c1">push</span>(<span class="pl-c1">1</span>);
+    <span class="pl-k">while</span> (!q.<span class="pl-c1">empty</span>()) {
+        <span class="pl-k">int</span> u = q.<span class="pl-c1">front</span>();
+        q.<span class="pl-c1">pop</span>();
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> v : {u - <span class="pl-c1">1</span>, u + <span class="pl-c1">1</span>, a[u]}) {
+            <span class="pl-k">if</span> (v &lt; <span class="pl-c1">1</span> || v &gt; n || dist[v] != -<span class="pl-c1">1</span>) <span class="pl-k">continue</span>;
+            dist[v] = dist[u] + <span class="pl-c1">1</span>;
+            q.<span class="pl-c1">push</span>(v);
+        }
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) cout &lt;&lt; dist[i] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+    cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>There is no adjacency list. The inner loop makes the three neighbours. Trace <code class="notranslate">n = 6</code>, <code class="notranslate">a = 5 2 3 4 5 6</code>. The output is <code class="notranslate">0 1 2 2 1 2</code>.</p>
+<p>The rule for the board: <strong>count the states first.</strong> If there are more than about 10^7, plain BFS is too slow, and you need another idea.</p>
+<p><strong>Idea 3 — The state is a string (20 min).</strong> Example: a lock shows 4 digits. One move turns one digit up or down by 1. After 9 comes 0. How many moves from one code to another?</p>
+<p>Ask first: "How many states?" There are 10^4 codes, and each has 8 moves. This is small.</p>
+<p>A string cannot be an array index. So <code class="notranslate">dist</code> becomes a map.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    string s, t;
+    cin &gt;&gt; s &gt;&gt; t;
+    unordered_map&lt;string,<span class="pl-k">int</span>&gt; dist;
+    queue&lt;string&gt; q;
+    dist[s] = <span class="pl-c1">0</span>;
+    q.<span class="pl-c1">push</span>(s);
+    <span class="pl-k">while</span> (!q.<span class="pl-c1">empty</span>()) {
+        string u = q.<span class="pl-c1">front</span>();
+        q.<span class="pl-c1">pop</span>();
+        <span class="pl-k">if</span> (u == t) <span class="pl-k">break</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; (<span class="pl-k">int</span>)u.<span class="pl-c1">size</span>(); i++) {
+            <span class="pl-k">for</span> (<span class="pl-k">int</span> d : {<span class="pl-c1">1</span>, <span class="pl-c1">9</span>}) {
+                string v = u;
+                v[i] = <span class="pl-s"><span class="pl-pds">'</span>0<span class="pl-pds">'</span></span> + (v[i] - <span class="pl-s"><span class="pl-pds">'</span>0<span class="pl-pds">'</span></span> + d) % <span class="pl-c1">10</span>;
+                <span class="pl-k">if</span> (dist.<span class="pl-c1">count</span>(v)) <span class="pl-k">continue</span>;
+                dist[v] = dist[u] + <span class="pl-c1">1</span>;
+                q.<span class="pl-c1">push</span>(v);
+            }
+        }
+    }
+    cout &lt;&lt; dist[t] &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>From <code class="notranslate">0000</code> to <code class="notranslate">0190</code> the answer is 2. Without blocked codes a formula also works. BFS is needed when some codes are not allowed. Ask students which line they would change for that.</p>
+<h2>3 · Class task</h2>
+<p><strong>Knight with blocked cells.</strong> The board is n × n, with n up to 1000. Rows and columns are numbered from 1. Some cells are blocked. Print the fewest knight moves from the start to the target. Print -1 if it is not possible.</p>
+<p>Input: <code class="notranslate">n b</code>, then the start row and column and the target row and column, then <code class="notranslate">b</code> blocked cells. The start and the target are never blocked.</p>
+<p>A knight may jump over a blocked cell. It may not land on one.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+<th>Why it is here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">8 0 1 1 8 8</code></td>
+<td>6</td>
+<td>Normal case</td>
+</tr>
+<tr>
+<td><code class="notranslate">3 0 1 1 2 2</code></td>
+<td>-1</td>
+<td>The centre of a 3 × 3 board cannot be reached</td>
+</tr>
+<tr>
+<td><code class="notranslate">5 2 1 1 5 5 2 3 3 2</code></td>
+<td>-1</td>
+<td>Both first moves are blocked</td>
+</tr>
+<tr>
+<td><code class="notranslate">5 1 1 1 5 5 2 3</code></td>
+<td>4</td>
+<td>One first move is blocked</td>
+</tr>
+<tr>
+<td><code class="notranslate">4 0 2 2 2 2</code></td>
+<td>0</td>
+<td>Start is the target</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong> the program gives the right output on all five tests, there is no adjacency list, and the student can say what the state is and how many states there are. Time: 40 minutes. No copying from the class code. Type it from a blank file.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C09.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Do the Core rows first. Slots 1–6 are Core. Slots 7–12 are Extra.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1900/C" rel="nofollow">1900C Anji's Binary Tree</a></td>
+<td>1300</td>
+<td>tags: dfs and similar, dp, trees (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1143/C" rel="nofollow">1143C Queen</a></td>
+<td>1400</td>
+<td>tags: dfs and similar, trees (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/977/D" rel="nofollow">977D Divide by three, multiply by two</a></td>
+<td>1400</td>
+<td>tags: dfs and similar, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/surrounded-regions/" rel="nofollow">LC 130 Surrounded Regions</a></td>
+<td>Medium</td>
+<td>Start the search from the border. What it cannot reach is surrounded</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/shortest-path-in-binary-matrix/" rel="nofollow">LC 1091 Shortest Path in Binary Matrix</a></td>
+<td>Medium</td>
+<td>BFS shortest path on a grid with 8 directions</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1193" rel="nofollow">CSES 1193 Labyrinth</a></td>
+<td>Medium</td>
+<td>BFS on a grid, then print the path by walking back from the end</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/510/B" rel="nofollow">510B Fox And Two Dots</a></td>
+<td>1500</td>
+<td>tags: dfs and similar (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2027/C" rel="nofollow">2027C Add Zeros</a></td>
+<td>1500</td>
+<td>tags: brute force, data structures, dfs and similar, dp, graphs, greedy (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/377/A" rel="nofollow">377A Maze</a></td>
+<td>1600</td>
+<td>tags: dfs and similar (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/count-sub-islands/" rel="nofollow">LC 1905 Count Sub Islands</a></td>
+<td>Medium</td>
+<td>DFS that returns true or false for a whole island</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/word-ladder/" rel="nofollow">LC 127 Word Ladder</a></td>
+<td>Hard</td>
+<td>BFS where each word is a state and the edges are made when needed</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1669" rel="nofollow">CSES 1669 Round Trip</a></td>
+<td>Medium</td>
+<td>Find a cycle in an undirected graph with DFS and parents, then print it</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Not checked" means the topic comes only from the Codeforces tags. The tags can be wrong. Read the problem before you decide on a method.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write grid BFS from a blank file in about 10 minutes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can name the state, the moves and the number of states before I write code.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can run BFS without storing the edges.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can print the path, not only its length.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why DFS does not give the shortest path.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Marking a cell when it leaves the queue. The same cell then enters many times, and the program is slow or runs out of memory.</li>
+<li>Reading <code class="notranslate">g[nr][nc]</code> before the border check.</li>
+<li>Mixing up rows and columns. Use the names <code class="notranslate">r</code> and <code class="notranslate">c</code>, not <code class="notranslate">x</code> and <code class="notranslate">y</code>.</li>
+<li>Using DFS for a shortest path. It passes small tests and fails later.</li>
+<li>Deep recursion. A DFS on a 1000 × 1000 grid can go 10^6 calls deep and crash. Use BFS or a stack there.</li>
+<li>Forgetting to reset <code class="notranslate">dist</code> between test cases.</li>
+</ul>
+<p><strong>Hints for the LeetCode and CSES rows (give one at a time)</strong></p>
+<ul>
+<li>LC 130: "Which <code class="notranslate">O</code> cells are safe for ever?" The ones connected to the border. Mark them first, then flip the rest.</li>
+<li>LC 1091: the length counts cells, not moves. Check whether the first or the last cell is blocked.</li>
+<li>CSES 1193: store the direction used to enter each cell. Walk back from the end, then reverse the string.</li>
+<li>LC 1905: visit the whole island in grid 2, even after one cell fails. Stopping early leaves a piece that looks like a new island.</li>
+<li>LC 127: change one letter at a time to each of 26 letters, and look in a set. Do not compare all pairs of words.</li>
+<li>CSES 1669: do not go straight back to the parent. If you meet any other seen node, there is a cycle.</li>
+</ul>
+<p><strong>The Codeforces rows</strong> in this list have tags only. The TA should read each problem and its editorial before helping.</p>
+<p><strong>What to watch:</strong> in the class task, ask each student "how many states?" before they type.</p>
+<p><strong>If time is short:</strong> skip Idea 3 in class and give it as reading. Keep Idea 2 and the class task.</p>
+<p><strong>Moved to week 11:</strong> starting BFS from many cells at once. LC 994 and LC 542 are in this week's pool, but they are left out here because multi-source BFS is a week 11 topic.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

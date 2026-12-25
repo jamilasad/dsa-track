@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 14,
+ "topic": "Heaps and top-K, tries, bit tricks; interview craft",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1926D",
+   "title": "Vlad and Division",
+   "url": "https://codeforces.com/problemset/problem/1926/D",
+   "rating": "1300",
+   "trains": "tags: bitmasks, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1913C",
+   "title": "Game with Multiset",
+   "url": "https://codeforces.com/problemset/problem/1913/C",
+   "rating": "1300",
+   "trains": "tags: binary search, bitmasks, brute force, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1918C",
+   "title": "XOR-distance",
+   "url": "https://codeforces.com/problemset/problem/1918/C",
+   "rating": "1400",
+   "trains": "tags: bitmasks, greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 692",
+   "title": "Top K Frequent Words",
+   "url": "https://leetcode.com/problems/top-k-frequent-words/",
+   "rating": "Medium",
+   "trains": "Count with a map, then a heap of size k with a tie rule",
+   "source": "CP2 LeetCode pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 211",
+   "title": "Design Add and Search Words Data Structure",
+   "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+   "rating": "Medium",
+   "trains": "Trie; DFS over all children when the letter is a dot",
+   "source": "CP2 LeetCode pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1731",
+   "title": "Word Combinations (CSES, Dynamic Programming)",
+   "url": "https://cses.fi/problemset/task/1731",
+   "rating": "own",
+   "trains": "Walk a trie from each position to feed a 1-D DP",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1722G",
+   "title": "Even-Odd XOR",
+   "url": "https://codeforces.com/problemset/problem/1722/G",
+   "rating": "1500",
+   "trains": "tags: bitmasks, constructive algorithms, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1551C",
+   "title": "Interesting Story",
+   "url": "https://codeforces.com/problemset/problem/1551/C",
+   "rating": "1500",
+   "trains": "tags: greedy, sortings, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1395C",
+   "title": "Boboniu and Bit Operations",
+   "url": "https://codeforces.com/problemset/problem/1395/C",
+   "rating": "1600",
+   "trains": "tags: bitmasks, brute force, dp, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 295",
+   "title": "Find Median from Data Stream",
+   "url": "https://leetcode.com/problems/find-median-from-data-stream/",
+   "rating": "Hard",
+   "trains": "Two heaps that hold the lower and the upper half",
+   "source": "CP2 frame (Hard list)"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 212",
+   "title": "Word Search II",
+   "url": "https://leetcode.com/problems/word-search-ii/",
+   "rating": "Hard",
+   "trains": "One trie of all words, and one DFS over the board",
+   "source": "CP2 frame (Hard list)"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1655",
+   "title": "Maximum Xor Subarray (CSES, Advanced Techniques)",
+   "url": "https://cses.fi/problemset/task/1655",
+   "rating": "own",
+   "trains": "Prefix xor, and a trie of bits",
+   "source": "CSES problem set"
+  }
+ ]
+}

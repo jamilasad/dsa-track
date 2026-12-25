@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 1,
+ "topic": "Reading a problem, input and output, overflow, the six habits",
+ "band": "800",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1624A",
+   "title": "Plus One on the Subset",
+   "url": "https://codeforces.com/problemset/problem/1624/A",
+   "rating": "800",
+   "trains": "Running max and running min in one pass",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "758A",
+   "title": "Holiday Of Equality",
+   "url": "https://codeforces.com/problemset/problem/758/A",
+   "rating": "800",
+   "trains": "Running max together with a sum; `long long`",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1206A",
+   "title": "Choose Two Numbers",
+   "url": "https://codeforces.com/problemset/problem/1206/A",
+   "rating": "800",
+   "trains": "Running max on two arrays",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "702A",
+   "title": "Maximum Increase",
+   "url": "https://codeforces.com/problemset/problem/702/A",
+   "rating": "800",
+   "trains": "A running streak length and a running best",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1296A",
+   "title": "Array with Odd Sum",
+   "url": "https://codeforces.com/problemset/problem/1296/A",
+   "rating": "800",
+   "trains": "Counting odd and even values while reading",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1234A",
+   "title": "Equalize Prices Again",
+   "url": "https://codeforces.com/problemset/problem/1234/A",
+   "rating": "800",
+   "trains": "Average rounded up with integer division; `long long`",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1367B",
+   "title": "Even Array",
+   "url": "https://codeforces.com/problemset/problem/1367/B",
+   "rating": "800",
+   "trains": "Counting two kinds of mismatch in one pass; parity",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "22A",
+   "title": "Second Order Statistics",
+   "url": "https://codeforces.com/problemset/problem/22/A",
+   "rating": "800",
+   "trains": "Two trackers: smallest and second smallest distinct value; sentinel",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1005A",
+   "title": "Tanya and Stairways",
+   "url": "https://codeforces.com/problemset/problem/1005/A",
+   "rating": "800",
+   "trains": "Splitting a sequence into runs; sentinel",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1287A",
+   "title": "Angry Students",
+   "url": "https://codeforces.com/problemset/problem/1287/A",
+   "rating": "800",
+   "trains": "One pass that remembers the last important position",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1006A",
+   "title": "Adjacent Replacements",
+   "url": "https://codeforces.com/problemset/problem/1006/A",
+   "rating": "800",
+   "trains": "Changing each value by its parity while reading",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "999A",
+   "title": "Mishka and Contest",
+   "url": "https://codeforces.com/problemset/problem/999/A",
+   "rating": "800",
+   "trains": "Taking from both ends; early exit when both are blocked",
+   "source": "code-read bank"
+  }
+ ]
+}

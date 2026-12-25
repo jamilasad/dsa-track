@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 10,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "2023A",
+   "title": "Concatenation of Arrays",
+   "url": "https://codeforces.com/problemset/problem/2023/A",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1810C",
+   "title": "Make It Permutation",
+   "url": "https://codeforces.com/problemset/problem/1810/C",
+   "rating": "1300",
+   "trains": "tags: brute force, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "2176C",
+   "title": "Odd Process",
+   "url": "https://codeforces.com/problemset/problem/2176/C",
+   "rating": "1300",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

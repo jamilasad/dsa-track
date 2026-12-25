@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Competitive Programming 2 — Lab Manual (front matter) · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/Lab_Manual.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP2/00_Course_Plan.html">CP2</a> / Lab Manual</div>
+
+<main>
+<h1>CSE-2430 · Competitive Programming 2 — Lab Manual (front matter)</h1>
+<p><strong>Draft for review.</strong> The CLOs here are proposed. They are not the approved CLOs. Points that need the department's approval are marked <strong>[needs approval]</strong> and listed again in section 9.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course code</td>
+<td>CSE-2430</td>
+</tr>
+<tr>
+<td>Course title</td>
+<td>Competitive Programming 2</td>
+</tr>
+<tr>
+<td>Credit</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Contact hours</td>
+<td>2 hours a week (one lab class), plus a 2-hour Thursday practice contest run by a teaching assistant</td>
+</tr>
+<tr>
+<td>Semester</td>
+<td>5 <strong>[needs approval]</strong> — at present the course sits in semester 4</td>
+</tr>
+<tr>
+<td>Prerequisites</td>
+<td>CSE-1230 Competitive Programming 1, CSE-2321/2322 Data Structures and its lab, CSE-2421/2422 Computer Algorithms and its lab <strong>[the Algorithms prerequisite needs approval with the move]</strong></td>
+</tr>
+<tr>
+<td>Language</td>
+<td>C++17</td>
+</tr>
+<tr>
+<td>Length</td>
+<td>15 weeks</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>1 · Rationale</h2>
+<p>Students learn data structures and algorithms in earlier courses. Knowing an algorithm is not the same as using it on a new problem in limited time. Programming contests and technical interviews both ask for that second skill. This course gives the practice. Each week a student solves rated problems on Codeforces, topic problems on LeetCode, and sits a 2-hour contest. At the end the student explains solutions aloud in a mock interview. The course teaches few new algorithms. It teaches how to choose the right one, write it without bugs, and explain it.</p>
+<h2>2 · Objectives</h2>
+<p>The course aims to:</p>
+<ol>
+<li>Bring the student to the level of a Codeforces 1400-rated problem solved inside a contest.</li>
+<li>Build quick recall of the common problem patterns: prefix sums, two pointers, monotonic stack, binary search on the answer, greedy, graph search, union-find, shortest paths and dynamic programming.</li>
+<li>Build the habit of reading the limits first and choosing a solution that fits the time limit.</li>
+<li>Build the habit of steady weekly practice and of upsolving after a contest.</li>
+<li>Prepare the student for a technical interview: to think aloud, to state the complexity, and to test their own code.</li>
+</ol>
+<h2>3 · Proposed course learning outcomes (CLOs)</h2>
+<p><strong>[needs approval]</strong> The official CLO2 says "Codeforces 1200-rated". The proposed CLO2 below says 1400.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>CLO</th>
+<th>After the course the student can …</th>
+<th>Bloom level</th>
+<th>Measured by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLO1</td>
+<td><strong>Analyse</strong> a problem's limits and choose an algorithm whose complexity fits the time limit.</td>
+<td>C4 Analyse</td>
+<td>Thursday contests, mid contest, final contest</td>
+</tr>
+<tr>
+<td>CLO2</td>
+<td><strong>Solve</strong> Codeforces problems rated up to 1400 in a timed contest, in correct C++17.</td>
+<td>C3 Apply</td>
+<td>Mid contest, final contest, weekly Core list</td>
+</tr>
+<tr>
+<td>CLO3</td>
+<td><strong>Apply</strong> the standard patterns (prefix sums, two pointers, monotonic stack, binary search on the answer, greedy, DFS and BFS, union-find, shortest paths, DP) to problems not seen before.</td>
+<td>C3 Apply</td>
+<td>Weekly Core list, Thursday contests</td>
+</tr>
+<tr>
+<td>CLO4</td>
+<td><strong>Explain</strong> a solution aloud: the idea, why it is correct, its time and space complexity, and how it was tested.</td>
+<td>C5 Evaluate</td>
+<td>Mock interview, viva spot-checks</td>
+</tr>
+<tr>
+<td>CLO5</td>
+<td><strong>Keep</strong> a steady weekly practice and an honest record of it.</td>
+<td>A3 Valuing (affective)</td>
+<td>Weekly Core list, attendance</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CLO and assessment map</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th align="right">Marks</th>
+<th align="center">CLO1</th>
+<th align="center">CLO2</th>
+<th align="center">CLO3</th>
+<th align="center">CLO4</th>
+<th align="center">CLO5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td align="right">10</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td align="right">15</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td align="right">15</td>
+<td align="center"></td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center"></td>
+<td align="center">✓</td>
+</tr>
+<tr>
+<td>Mock interview</td>
+<td align="right">10</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center">✓</td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Mid contest</td>
+<td align="right">20</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center"></td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+<tr>
+<td>Final contest</td>
+<td align="right">30</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center">✓</td>
+<td align="center"></td>
+<td align="center"></td>
+</tr>
+</tbody>
+</table></div>
+<p>The mapping of these CLOs to the programme outcomes (PLOs) is not done here. It needs the department's PLO list.</p>
+<h2>4 · Content by week</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>What the student practises</th>
+<th>CLO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Contest discipline</td>
+<td>Reading limits. A complexity budget. Fast input. A re-entry test. Arrays and hashing warm-up</td>
+<td>1, 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Prefix sums and difference arrays</td>
+<td>Range sums in O(1). Range updates with a difference array. The 1400 skill</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Two pointers and the sliding window</td>
+<td>A window that grows and shrinks. Counting inside a window</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Monotonic stack and deque; stack and queue design</td>
+<td>Next greater element. Window maximum. Designing a stack or queue with an extra operation</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Binary search on the answer</td>
+<td>A yes/no check function and a search over the answer. The 1500 skill</td>
+<td>1, 3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Greedy with a proof; sorting by a derived key; intervals</td>
+<td>The exchange argument. Sorting by a key built from the data. Interval problems</td>
+<td>1, 3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Number theory for contests</td>
+<td>Modular inverse. nCr with precomputed factorials. Using a sieve</td>
+<td>3</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Mid contest</strong></td>
+<td>Three problems: 1300, 1300, 1400</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>DFS and BFS on grids and on graphs that are never stored</td>
+<td>Grid search. A graph whose edges are computed, not stored</td>
+<td>3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Union-find; offline queries read backwards</td>
+<td>Union-find. Answering queries in reverse order. The 1600 skill</td>
+<td>3</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Shortest paths</td>
+<td>Multi-source BFS. 0-1 BFS. Dijkstra</td>
+<td>3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>DP 1</td>
+<td>One-dimensional patterns. Knapsack. LIS</td>
+<td>3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>DP 2</td>
+<td>Grid DP. String DP. A first bitmask DP</td>
+<td>3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Heaps and top-K, tries, bit tricks; interview craft</td>
+<td>Priority queue patterns. A trie. Bit operations. Mock interviews start</td>
+<td>3, 4</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Backtracking and enumeration; mock interviews; <strong>final contest</strong></td>
+<td>Choose, go deeper, undo. Final contest: 1300, 1400, 1400, 1500</td>
+<td>1, 2, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each week has a sheet (<code class="notranslate">weeks/Wnn.md</code>) with the class plan, the class task, the home task list and a checkpoint. Each week has a contest (<code class="notranslate">contests/Cnn.md</code>).</p>
+<h2>5 · How the lab runs</h2>
+<ul>
+<li><strong>Class (2 hours).</strong> The teacher shows 2 or 3 worked ideas with small C++ code. Students do one class task. It is marked on the spot.</li>
+<li><strong>Thursday contest (2 hours).</strong> A TA runs a 4-problem contest and helps students who are stuck. A student should solve at least 3.</li>
+<li><strong>Home.</strong> The weekly task list. With the class and the contest, a student practises about 8 hours a week.</li>
+<li><strong>Problems.</strong> 16 a week: Core 10 and Extra 6. Core is for every student. Extra is for students who aim at A+.</li>
+<li><strong>Two tracks.</strong> Codeforces is the rating track (1300–1400 Core, 1500–1600 Extra). LeetCode is the topic track (about 50 problems, mostly Medium, 11 Hard, the Hard ones always Extra).</li>
+</ul>
+<h2>6 · Assessment</h2>
+<p>The syllabus header gives: attendance 10, class test and assignment 40, mid-term 20, final 30. <strong>[needs approval]</strong> The syllabus's lab-pattern table prints 10 / 60 / 30 instead. This manual follows the header.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Header item</th>
+<th>Component</th>
+<th align="right">Marks</th>
+<th>When</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>Attendance</td>
+<td align="right">10</td>
+<td>all term</td>
+<td>University rule</td>
+</tr>
+<tr>
+<td>Class test and assignment (40)</td>
+<td>Thursday contests</td>
+<td align="right">15</td>
+<td>13 contests</td>
+<td>Best 10 count, 1.5 each</td>
+</tr>
+<tr>
+<td></td>
+<td>Weekly Core list</td>
+<td align="right">15</td>
+<td>every week</td>
+<td>1 a week. Read on Sunday night: Codeforces from the handle, LeetCode by profile check and a viva spot-check</td>
+</tr>
+<tr>
+<td></td>
+<td>Mock interview</td>
+<td align="right">10</td>
+<td>weeks 14–15</td>
+<td>One problem solved aloud, one explained</td>
+</tr>
+<tr>
+<td>Mid-term</td>
+<td>Mid contest</td>
+<td align="right">20</td>
+<td>week 8</td>
+<td>1300, 1300, 1400</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>Final contest</td>
+<td align="right">30</td>
+<td>week 15 or the finals period</td>
+<td>1300, 1400, 1400, 1500</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Total</strong></td>
+<td align="right"><strong>100</strong></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>7 · Lab rules</h2>
+<ol>
+<li>Each student registers one Codeforces handle and one LeetCode profile in week 1.</li>
+<li>All submitted code is the student's own. Copied code, or code written by another person or an AI tool, earns zero for that item.</li>
+<li>Any submitted problem may be asked in a viva.</li>
+<li>Code is C++17, small and plain.</li>
+<li>The mid and final contests are closed: no internet search, no hints, no shared code.</li>
+</ol>
+<h2>8 · Books and judges</h2>
+<p><strong>Books</strong> (please check editions against the library before printing)</p>
+<ol>
+<li>Antti Laaksonen, <em>Competitive Programmer's Handbook</em>. Free online. The main text.</li>
+<li>Antti Laaksonen, <em>Guide to Competitive Programming</em>, Springer.</li>
+<li>Steven Halim, Felix Halim, Suhendry Effendy, <em>Competitive Programming 4</em>.</li>
+<li>Gayle Laakmann McDowell, <em>Cracking the Coding Interview</em>. For the mock interview.</li>
+<li>Cormen, Leiserson, Rivest, Stein, <em>Introduction to Algorithms</em>. Reference only.</li>
+</ol>
+<p><strong>Online judges and problem sets</strong></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Judge</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codeforces</td>
+<td>The rating ladder and all contest problems</td>
+</tr>
+<tr>
+<td>VJudge</td>
+<td>Hosting the Thursday contest</td>
+</tr>
+<tr>
+<td>LeetCode</td>
+<td>The topic track and the interview problems</td>
+</tr>
+<tr>
+<td>CSES Problem Set</td>
+<td>Topic problems</td>
+</tr>
+<tr>
+<td>Codeforces EDU</td>
+<td>Topic lessons and problems</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9 · Points that need the department's approval</h2>
+<ol>
+<li><strong>CLO2 target.</strong> Official text: "Codeforces 1200-rated". Proposed: 1400.</li>
+<li><strong>The full CLO list in section 3.</strong> It is proposed here. The official CLO list was not available when this manual was written, so the other CLOs could not be compared.</li>
+<li><strong>Marks pattern.</strong> Header (10 / 40 / 20 / 30) or lab-pattern table (10 / 60 / 30).</li>
+<li><strong>Semester.</strong> The move from semester 4 to semester 5, and the new prerequisite on Computer Algorithms.</li>
+<li><strong>The Thursday contest.</strong> It is 2 extra hours a week beyond the 2 contact hours of a 1-credit lab. It needs a TA and a lab room every Thursday.</li>
+<li><strong>CLO to PLO mapping.</strong> Not done here.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

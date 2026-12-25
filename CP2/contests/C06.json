@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 6,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1367C",
+   "title": "Social Distance",
+   "url": "https://codeforces.com/problemset/problem/1367/C",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1980C",
+   "title": "Sofia and the Lost Operations",
+   "url": "https://codeforces.com/problemset/problem/1980/C",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "515C",
+   "title": "Drazil and Factorial",
+   "url": "https://codeforces.com/problemset/problem/515/C",
+   "rating": "1400",
+   "trains": "tags: greedy, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1201B",
+   "title": "Zero Array",
+   "url": "https://codeforces.com/problemset/problem/1201/B",
+   "rating": "1500",
+   "trains": "tags: greedy, math (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 9,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1770A",
+   "title": "Koxia and Whiteboards",
+   "url": "https://codeforces.com/problemset/problem/1770/A",
+   "rating": "1000",
+   "trains": "tags: brute force, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1721B",
+   "title": "Deadly Laser",
+   "url": "https://codeforces.com/problemset/problem/1721/B",
+   "rating": "1000",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1811B",
+   "title": "Conveyor Belts",
+   "url": "https://codeforces.com/problemset/problem/1811/B",
+   "rating": "1000",
+   "trains": "tags: implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1671B",
+   "title": "Consecutive Points Segment",
+   "url": "https://codeforces.com/problemset/problem/1671/B",
+   "rating": "1000",
+   "trains": "tags: brute force, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

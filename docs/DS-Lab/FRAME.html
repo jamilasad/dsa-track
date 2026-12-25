@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS-Lab frame — CSE-2322 Data Structures Lab · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/FRAME.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> / FRAME</div>
+
+<main>
+<h1>DS-Lab frame — CSE-2322 Data Structures Lab</h1>
+<p>Semester 3. 1 credit, 2 hours a week. It runs beside the theory course CSE-2321 (3 lectures a week). Students arrive from CP1 able to solve 800–900 problems; about a third can solve a 1000.</p>
+<p><strong>Band:</strong> the general Codeforces <strong>1100</strong> ladder, solved during this semester. Weeks 1–4 use 1000 as a bridge. From week 10 a few problems at 1200–1300 that need a data structure.<br>
+<strong>LeetCode:</strong> this lab owns the Easy end. About 55 counted, almost all Easy.<br>
+<strong>The lab builds every structure by hand</strong> (array, linked list, stack, queue, tree, heap, hash table) in C++ with a small class. STL is used only after the structure has been built once.<br>
+<strong>What it hands on:</strong> structures built by hand, recursion, binary search and its bounds.</p>
+<p>Existing material to read first (do not edit it):</p>
+<ul>
+<li><code class="notranslate">../../00 Syllabus/02 Teaching Plans/CSE-2322_Teaching_Plan.md</code> — the older lab plan. It has class tasks for most weeks.</li>
+<li><code class="notranslate">../../03 Problem Sets/CSE-2322_Problem_Set_14Week.xlsx</code> — the 189-problem workbook (sheet <code class="notranslate">Weekly Plan</code>, read with <code class="notranslate">openpyxl</code>). Its T0 rows (Assiut sheets, Jamil's HackerRank contest, Beecrowd) and T1 rows (hand-marked tasks) are where your <code class="notranslate">own</code> and warm-up tasks come from. The workbook is being cut down: this build keeps about 4 of its non-LeetCode rows a week.</li>
+<li>The theory lessons are live HTML pages in <code class="notranslate">../../course-site/</code> (read-only; do not touch that folder).</li>
+</ul>
+<h2>Weekly grid</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>Ladder rating</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Complexity, timing, and what a loop costs</td>
+<td>1000</td>
+<td>Handle check and judge rules happen here</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How numbers are stored: ints, floats, and why <code class="notranslate">==</code> lies</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>One-dimensional arrays: traverse, insert, delete, search, bubble sort</td>
+<td>1000</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Two-dimensional arrays, row-major order, strings</td>
+<td>1000</td>
+<td>Lab Test 1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Linked list 1: pointers, nodes, traversal, search</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Linked list 2: insert, delete, reverse, merge, the two-way list</td>
+<td>1100</td>
+<td>Viva round 1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Mid lab exam. No new topic</td>
+<td>1100</td>
+<td>Home list is 8, all revision</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Stack: the ADT, bracket matching, postfix</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Recursion and the call stack</td>
+<td>1100</td>
+<td></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Queue, circular queue, deque, priority queue</td>
+<td>1100 + 1200–1300</td>
+<td>Lab Test 2</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sorting: insertion, selection, counting, radix</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Searching: binary search, lower and upper bound, search on the answer</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Trees and binary search trees</td>
+<td>1100 + 1200–1300</td>
+<td>Viva round 2</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Heaps, heapsort and the priority queue</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Hashing and collision handling; the trie if time allows; final practical</td>
+<td>1100 + 1200–1300</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Slots each week</h2>
+<p>16 = <strong>3 contest + 13 home</strong>. Home: <strong>5 ladder</strong> (<code class="notranslate">Wnn_home.csv</code>) + <strong>4 leetcode</strong> (<code class="notranslate">leetcode_pool.csv</code>, your week's rows; if your week has fewer than 4, take a well-known NeetCode Easy on the week's topic and say so in your hand-back) + <strong>4 own</strong> (workbook T0/T1 tasks or a hand-written task on the week's structure).<br>
+In weeks 10–15 three of the five ladder slots come from <code class="notranslate">Wnn_ds_flavoured_1200_1300.csv</code>; mark them <code class="notranslate">extra</code>.<br>
+<strong>Core = 3 contest + 2 ladder + 2 leetcode + 3 own. Extra = the other 6.</strong><br>
+Week 7: home list is 8 (4 core, 4 extra), revision only.</p>
+<h2>Marks (the syllabus table: attendance 10, assignment and lab test 40, mid lab 15, project 20, final 15)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td>12</td>
+<td>12 contests, best 10, about 1.2 each</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td>12</td>
+<td>1 a week for 12 working weeks, read on Sunday night</td>
+</tr>
+<tr>
+<td>Lab Test 1 — arrays and strings</td>
+<td>4</td>
+<td>week 4</td>
+</tr>
+<tr>
+<td>Lab Test 2 — stack, queue, recursion</td>
+<td>4</td>
+<td>week 10</td>
+</tr>
+<tr>
+<td>Viva on your own code</td>
+<td>8</td>
+<td>weeks 6 and 13, 4 each</td>
+</tr>
+<tr>
+<td>Mid lab exam</td>
+<td>15</td>
+<td>week 7</td>
+</tr>
+<tr>
+<td>Project</td>
+<td>20</td>
+<td>demonstrated in week 14</td>
+</tr>
+<tr>
+<td>Final practical</td>
+<td>15</td>
+<td>week 15</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Flag for Jamil: the syllabus table's column heading gives "Assignment/Lab test" as 10 while its totals row gives 40. This plan uses 40. The older workbook used project 15 and final 20; the syllabus says project 20 and final 15.</p>
+<h2>Who does what</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Session</th>
+<th>Chunk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">lead</code></td>
+<td><code class="notranslate">00_Course_Plan.md</code>, <code class="notranslate">Lab_Manual.md</code>, and <code class="notranslate">Workbook_Cut.md</code> (which of the 189 workbook rows stay as <code class="notranslate">own</code> tasks, by week, and why the rest go)</td>
+</tr>
+<tr>
+<td><code class="notranslate">w01-02</code> … <code class="notranslate">w13-14</code></td>
+<td>Two weeks each: <code class="notranslate">weeks/Wnn.md</code> + <code class="notranslate">weeks/Wnn.json</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">w15</code></td>
+<td>Week 15, plus <code class="notranslate">Exam_Bank.md</code>: two sets each for Lab Test 1, Lab Test 2, the mid lab and the final practical (hand-written tasks on the structures, no judge needed)</td>
+</tr>
+<tr>
+<td><code class="notranslate">contests</code></td>
+<td><code class="notranslate">contests/C01 … C15</code> (<code class="notranslate">.md</code> + <code class="notranslate">.json</code>), 3 problems each from <code class="notranslate">Wnn_contest.csv</code>, and <code class="notranslate">contests/TA_Guide.md</code></td>
+</tr>
+</tbody>
+</table></div>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

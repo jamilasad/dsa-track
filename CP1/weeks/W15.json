@@ -1,0 +1,104 @@
+{
+ "course": "CP1",
+ "week": 15,
+ "topic": "Revision, contest strategy, final contest",
+ "band": "900-1100",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1971C",
+   "title": "Clock and Strings",
+   "url": "https://codeforces.com/problemset/problem/1971/C",
+   "rating": "900",
+   "trains": "tags: implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1941C",
+   "title": "Rudolf and the Ugly String",
+   "url": "https://codeforces.com/problemset/problem/1941/C",
+   "rating": "900",
+   "trains": "tags: dp, greedy, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1927B",
+   "title": "Following the String",
+   "url": "https://codeforces.com/problemset/problem/1927/B",
+   "rating": "900",
+   "trains": "tags: constructive algorithms, greedy, strings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2132B",
+   "title": "The Secret Number",
+   "url": "https://codeforces.com/problemset/problem/2132/B",
+   "rating": "900",
+   "trains": "tags: math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 5,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1359A",
+   "title": "Berland Poker",
+   "url": "https://codeforces.com/problemset/problem/1359/A",
+   "rating": "1000",
+   "trains": "tags: brute force, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 6,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2123C",
+   "title": "Prefix Min and Suffix Max",
+   "url": "https://codeforces.com/problemset/problem/2123/C",
+   "rating": "1000",
+   "trains": "tags: brute force, data structures (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2114C",
+   "title": "Need More Arrays",
+   "url": "https://codeforces.com/problemset/problem/2114/C",
+   "rating": "1000",
+   "trains": "tags: dp, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2093C",
+   "title": "Simple Repetition",
+   "url": "https://codeforces.com/problemset/problem/2093/C",
+   "rating": "1000",
+   "trains": "tags: math, number theory (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

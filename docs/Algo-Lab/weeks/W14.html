@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 14 — String matching: naive and Rabin-Karp · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W14.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W14</div>
+<div class="weeknav"><a href="W13.html">← Week 13</a><a href="../contests/C14.html">Thursday contest 14</a><a href="../Task_List.html">Task list</a><a href="W15.html">Week 15 →</a></div>
+<main>
+<h1>CSE-2422 · Week 14 — String matching: naive and Rabin-Karp</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write naive matching and count its comparisons.<br>
+A student can write Rabin-Karp with a rolling hash.<br>
+A student can explain what a spurious hit is and why the program must check it.<br>
+This week also has the mock interview.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–25</td>
+<td>Idea 1: naive matching and the comparison count C.</td>
+</tr>
+<tr>
+<td>25–55</td>
+<td>Idea 2: Rabin-Karp and the rolling hash, by hand.</td>
+</tr>
+<tr>
+<td>55–70</td>
+<td>Idea 3: spurious hits. Type the code.</td>
+</tr>
+<tr>
+<td>70–120</td>
+<td>Class task. The mock interviews also need a time: see the note in section 7.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 · Naive matching.</strong> Try every start position. Compare letter by letter. Stop at the first mismatch.<br>
+Worst case: text <code class="notranslate">aaaa…a</code> with 10^6 letters, pattern <code class="notranslate">aaab</code>. Every start costs 4 comparisons. C = 999997 × 4 = 3,999,988.<br>
+With a pattern of length m, the cost is O(n·m). Try m = 1000 to make the time visible.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> C = <span class="pl-c1">0</span>;
+<span class="pl-k">int</span> matches = <span class="pl-c1">0</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i + m &lt;= n; i++) {
+    <span class="pl-k">int</span> j = <span class="pl-c1">0</span>;
+    <span class="pl-k">while</span> (j &lt; m) {
+        C++;
+        <span class="pl-k">if</span> (t[i + j] != p[j]) <span class="pl-k">break</span>;
+        j++;
+    }
+    <span class="pl-k">if</span> (j == m) matches++;
+}</pre></div>
+<p><strong>Idea 2 · Rolling hash.</strong> Treat a window as a number. Move the window: remove the left digit, add the right digit. Each move costs O(1).<br>
+By hand: text <code class="notranslate">31415926</code>, pattern <code class="notranslate">26</code>, base 10, modulus 11. Pattern hash is 26 mod 11 = 4.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Window</th>
+<th>31</th>
+<th>14</th>
+<th>41</th>
+<th>15</th>
+<th>59</th>
+<th>92</th>
+<th>26</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hash</td>
+<td>9</td>
+<td>3</td>
+<td>8</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 3 · Spurious hit.</strong> 15, 59 and 92 have the same hash as 26. They are not 26. These are three spurious hits. So when the hashes are equal, compare the letters. A small modulus gives many spurious hits. A large prime gives very few.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-c"><span class="pl-c">//</span> needs m &lt;= n</span>
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">rabinKarp</span>(<span class="pl-k">const</span> string &amp;t, <span class="pl-k">const</span> string &amp;p, <span class="pl-k">long</span> <span class="pl-k">long</span> mod, <span class="pl-k">long</span> <span class="pl-k">long</span> &amp;spurious) {
+    <span class="pl-k">int</span> n = t.<span class="pl-c1">size</span>(), m = p.<span class="pl-c1">size</span>();
+    <span class="pl-k">long</span> <span class="pl-k">long</span> base = <span class="pl-c1">256</span>, high = <span class="pl-c1">1</span>, hp = <span class="pl-c1">0</span>, ht = <span class="pl-c1">0</span>, matches = <span class="pl-c1">0</span>;
+    spurious = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt; m; i++) high = high * base % mod;   <span class="pl-c"><span class="pl-c">//</span> weight of the left letter</span>
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; m; i++) {
+        hp = (hp * base + (<span class="pl-k">unsigned</span> <span class="pl-k">char</span>)p[i]) % mod;
+        ht = (ht * base + (<span class="pl-k">unsigned</span> <span class="pl-k">char</span>)t[i]) % mod;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i + m &lt;= n; i++) {
+        <span class="pl-k">if</span> (hp == ht) {
+            <span class="pl-k">if</span> (t.<span class="pl-c1">compare</span>(i, m, p) == <span class="pl-c1">0</span>) matches++;
+            <span class="pl-k">else</span> spurious++;
+        }
+        <span class="pl-k">if</span> (i + m &lt; n) {
+            ht = (ht - (<span class="pl-k">unsigned</span> <span class="pl-k">char</span>)t[i] * high % mod + mod) % mod;
+            ht = (ht * base + (<span class="pl-k">unsigned</span> <span class="pl-k">char</span>)t[i + m]) % mod;
+        }
+    }
+    <span class="pl-k">return</span> matches;
+}</pre></div>
+<p>Use <code class="notranslate">mod = 1000000007</code> for real work. Use <code class="notranslate">mod = 101</code> to show spurious hits.<br>
+Cost: O(n + m) on average. It can be O(n·m) when there are very many hits, because each hit is checked.</p>
+<h2>3 · Class task</h2>
+<p>Write naive matching with the comparison count C. Then write Rabin-Karp. Run both on a text of 10^6 letters.</p>
+<p><strong>Done</strong> means the screen shows, for one text and pattern:</p>
+<ul>
+<li>the number of matches from both methods, and they are equal;</li>
+<li>C for naive matching;</li>
+<li>the time of both methods;</li>
+<li>the number of spurious hits with <code class="notranslate">mod = 101</code> and with <code class="notranslate">mod = 1000000007</code>.</li>
+</ul>
+<p>Use a random text of letters <code class="notranslate">a</code> to <code class="notranslate">d</code> for the spurious hits. Use the all-<code class="notranslate">a</code> text for the worst case of naive matching.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C14.md</p>
+<h2>5 · Home task list</h2>
+<p>The 3 contest problems are not in this table. Core here is 7. With the contest it makes Core 10.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/598/B" rel="nofollow">598B · Queries on a String</a></td>
+<td>1300</td>
+<td>tags: implementation, strings (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1096/B" rel="nofollow">1096B · Substring Removal</a></td>
+<td>1300</td>
+<td>tags: combinatorics, math, strings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/rotate-string/" rel="nofollow">LC 796 · Rotate String</a></td>
+<td>Easy</td>
+<td>Naive matching first, then search for the pattern inside s + s</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/maximum-repeating-substring/" rel="nofollow">LC 1668 · Maximum Repeating Substring</a></td>
+<td>Easy</td>
+<td>Search for the word repeated k times, k = 1, 2, 3 …</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1753" rel="nofollow">CSES 1753 · String Matching (CSES, String Algorithms)</a></td>
+<td>own</td>
+<td>Count matches with Rabin-Karp under a time limit</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W14-T1 · Naive matching with comparison count C</td>
+<td>own</td>
+<td>Count every letter comparison</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W14-T2 · Rabin-Karp on 1,000,000 letters</td>
+<td>own</td>
+<td>Report time and spurious hits</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1220/C" rel="nofollow">1220C · Substring Game in the Lesson</a></td>
+<td>1300</td>
+<td>tags: games, greedy, strings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/946/C" rel="nofollow">946C · String Transformation</a></td>
+<td>1300</td>
+<td>tags: greedy, strings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/318/B" rel="nofollow">318B · Strings of Power</a></td>
+<td>1300</td>
+<td>tags: implementation, strings, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/longest-palindromic-substring/" rel="nofollow">LC 5 · Longest Palindromic Substring</a></td>
+<td>Medium</td>
+<td>Expand around each centre</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1732" rel="nofollow">CSES 1732 · Finding Borders (CSES, String Algorithms)</a></td>
+<td>own</td>
+<td>Compare prefix and suffix hashes</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W14-T3 · Choose a bad modulus</td>
+<td>own</td>
+<td>Make a spurious hit on purpose and print the two different strings</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul>
+<li>I can write naive matching and count its comparisons.</li>
+<li>I can give a text and a pattern that make naive matching slow.</li>
+<li>I can update a hash when the window moves one step.</li>
+<li>I can explain a spurious hit with an example.</li>
+<li>I can say why a hit must be checked letter by letter.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p>Common mistakes:</p>
+<ul>
+<li>A negative hash after subtraction. Add <code class="notranslate">mod</code> before <code class="notranslate">%</code>.</li>
+<li>Using <code class="notranslate">int</code> for the hash. The multiplication overflows.</li>
+<li>Trusting equal hashes without a check.</li>
+<li>A wrong loop end when the window reaches the last letter.</li>
+<li>Not handling a pattern longer than the text. Check <code class="notranslate">m &gt; n</code> before calling.</li>
+<li>On CSES 1753, checking every hit letter by letter can be too slow when there are very many matches. There, compare hashes only, with a large modulus. Say clearly that this can, rarely, be wrong.</li>
+</ul>
+<p><strong>Mock interview (10 marks, this week).</strong> See Mock_Interview_Guide.md. Interviews cannot all fit after the class task. Fix extra slots in advance, or use part of the Thursday hours. Jamil should decide which.</p>
+<p>The five Codeforces problems are chosen by tags only. Their content is not checked. Read them before you give help.</p>
+<p>If time is short: shorten the hand table. Keep the class task. Slot 13 can move home.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

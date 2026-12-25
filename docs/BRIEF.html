@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pathway build — the brief every session follows · DSA Track</title>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">DSA Track</a><nav><a href="CP1/00_Course_Plan.html">CP1</a> <a href="DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="CP2/00_Course_Plan.html">CP2</a> <a href="REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/BRIEF.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="index.html">Dashboard</a> / BRIEF</div>
+
+<main>
+<h1>Pathway build — the brief every session follows</h1>
+<p>Read this whole file, then your course frame (<code class="notranslate">&lt;COURSE&gt;/FRAME.md</code>), then do only your own chunk.</p>
+<h2>1 · What we are building</h2>
+<p>Jamil As-ad teaches programming at IIUC (Bangladesh). Four courses form one ladder. The aim is that a student can solve a Codeforces 1400-rated problem and pass a technical interview.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Folder</th>
+<th>Course</th>
+<th>Semester</th>
+<th>Codeforces band it owns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">CP1</code></td>
+<td>CSE-1230 Competitive Programming 1 (1 credit, 2 h a week)</td>
+<td>2</td>
+<td>800 → 1000</td>
+</tr>
+<tr>
+<td><code class="notranslate">DS-Lab</code></td>
+<td>CSE-2322 Data Structures Lab (1 credit, 2 h)</td>
+<td>3</td>
+<td>1100, plus a few 1200–1300 that need a structure</td>
+</tr>
+<tr>
+<td><code class="notranslate">Algo-Lab</code></td>
+<td>CSE-2422 Computer Algorithms Lab (1 credit, 2 h)</td>
+<td>4</td>
+<td>1200 → 1300</td>
+</tr>
+<tr>
+<td><code class="notranslate">CP2</code></td>
+<td>CSE-2430 Competitive Programming 2 (1 credit, 2 h), moved to semester 5</td>
+<td>5</td>
+<td>1400 → 1600</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full reasoning is in <code class="notranslate">../00 Syllabus/02 Teaching Plans/Programming_Pathway_Plan.md</code>. You do not need to read it.</p>
+<h2>2 · The weekly shape (same in all four courses)</h2>
+<ul>
+<li>15 weeks. One 2-hour class a week. <strong>Every Thursday a teaching assistant runs a 2-hour practice contest</strong> and helps students who are stuck. A student should solve at least 3 in it.</li>
+<li>Jamil expects about <strong>8 hours of practice a week</strong>, the contest included.</li>
+<li>Each week has <strong>16 problems: Core 10 and Extra 6.</strong> The contest problems are inside the Core.</li>
+<li><strong>Floor</strong> (a passing student) = the Core every week = 150 in the semester. <strong>Full</strong> (an A+ student) = all 16 = 240.</li>
+<li>The Codeforces ladder is a rating track that runs beside the course. It does not have to match the week's topic. The topic practice comes from LeetCode, topic sets and the course's own tasks.</li>
+</ul>
+<h2>3 · Where your problems come from — pools</h2>
+<p><code class="notranslate">_shared/pools/&lt;COURSE&gt;/</code> holds your problems. <strong>Pick Codeforces problems only from your own week's pool files.</strong> No problem is in two pools, so this rule is what prevents two sessions choosing the same problem.</p>
+<ul>
+<li><code class="notranslate">Wnn_home.csv</code> — for the home task list of week nn.</li>
+<li><code class="notranslate">Wnn_contest.csv</code> — for the Thursday contest of week nn. Only the <code class="notranslate">contests</code> session uses these.</li>
+<li><code class="notranslate">leetcode_pool.csv</code> (DS-Lab, Algo-Lab, CP2) — the <code class="notranslate">week</code> column says which week a problem belongs to. Use only your weeks' rows. Week 0 = spare, do not use.</li>
+<li>DS-Lab weeks 10–15 also have <code class="notranslate">Wnn_ds_flavoured_1200_1300.csv</code>.</li>
+</ul>
+<p>Pool columns: <code class="notranslate">id, name, rating, url, solved, tags, verified_technique, teach_as, source, iiuccps</code>.</p>
+<ul>
+<li><code class="notranslate">source = code-read bank</code> or <code class="notranslate">code-read band</code>: Jamil's team read accepted solutions. <code class="notranslate">verified_technique</code> and <code class="notranslate">teach_as</code> are trustworthy. <strong>Prefer these rows.</strong></li>
+<li><code class="notranslate">source = codeforces tags only</code>: only the Codeforces tags are known, and tags are wrong on about one problem in six.</li>
+<li><code class="notranslate">solved</code> = how many people solved it. Higher is usually a cleaner, better-known problem.</li>
+<li><code class="notranslate">iiuccps</code> = it is already on the club's own ladder. Good sign.</li>
+</ul>
+<p>Other sources in <code class="notranslate">_shared/sources/</code>: <code class="notranslate">CONCEPT_ROADMAP.md</code> (what technique arrives at each rating — read section 3 and 6), <code class="notranslate">bands/band_1100.md … band_1600.md</code> (22 code-read problems a band, with the core idea), <code class="notranslate">CP1_AU26_PLAN.md</code>, <code class="notranslate">CP2_AU26_PLAN_v1.md</code>.</p>
+<h2>4 · Honesty rules (these matter more than polish)</h2>
+<ol>
+<li><strong>Never describe what a Codeforces problem asks unless you have its <code class="notranslate">teach_as</code> text or a band file entry.</strong> For a tags-only problem give the id, name, rating, link and tags, and write <code class="notranslate">trains</code> as "tags: greedy, sortings (not checked)". Do not invent a statement, a hint or a solution for it.</li>
+<li>LeetCode problems on the NeetCode lists are well known. You may describe them and give hints from your own knowledge. If you are not sure of a problem, say less.</li>
+<li>Do not fetch anything from the internet. The network here times out. Work from the local files.</li>
+<li>Do not invent student data, marks or results.</li>
+<li>If something in this brief cannot be done, write what you did instead in your hand-back. Do not paper over it.</li>
+</ol>
+<h2>5 · Writing rules</h2>
+<ul>
+<li>Simple English. Short sentences. One idea per sentence. Common words. Many students read English as a second language.</li>
+<li>No build-up, no flourish, no jokes. Say "exam", never "paper".</li>
+<li>Language of all code: C++17, small and plain. <code class="notranslate">#include &lt;bits/stdc++.h&gt;</code> is fine. No macros, no templates of your own, no <code class="notranslate">#define int long long</code>.</li>
+<li>Markdown only. No HTML pages, nothing published online, no git commands.</li>
+<li>Never write an email address or a student's name into any file.</li>
+</ul>
+<h2>6 · What each kind of session writes</h2>
+<p>All paths are inside <code class="notranslate">07 Pathway Build/&lt;COURSE&gt;/</code>. Write only your own files. Do not edit <code class="notranslate">BRIEF.md</code>, a <code class="notranslate">FRAME.md</code>, anything in <code class="notranslate">_shared/</code>, or another session's files.</p>
+<h3><code class="notranslate">weeks</code> sessions — two files per week</h3>
+<p><strong><code class="notranslate">weeks/Wnn.md</code></strong> — the weekly sheet, with exactly these headings:</p>
+<pre class="notranslate"><code class="notranslate"># &lt;Course code&gt; · Week nn — &lt;topic&gt;
+## 1 · Goal of the week            (2–4 lines: what a student can do by Sunday)
+## 2 · In class (2 hours)          (what the teacher shows, in order, with minutes; 2–3 worked ideas; small C++ code where it helps)
+## 3 · Class task                  (one task done in the lab, marked on the spot; say what "done" looks like)
+## 4 · Thursday contest            (one line: "See contests/Cnn.md". Do not choose contest problems.)
+## 5 · Home task list              (table: # | Tier | Kind | Problem | Rating | Trains — Core rows first)
+## 6 · Checkpoint                  (3–5 "I can …" lines a student ticks)
+## 7 · Notes for the teacher and TA (common mistakes, what to watch, what to skip if time is short)
+</code></pre>
+<p><strong><code class="notranslate">weeks/Wnn.json</code></strong> — the same home list as data. The tracker is built from this, so the shape must be exact:</p>
+<div class="highlight highlight-source-json"><pre class="notranslate">{<span class="pl-ent">"course"</span>: <span class="pl-s"><span class="pl-pds">"</span>CP1<span class="pl-pds">"</span></span>, <span class="pl-ent">"week"</span>: <span class="pl-c1">3</span>, <span class="pl-ent">"topic"</span>: <span class="pl-s"><span class="pl-pds">"</span>Brute force enumeration<span class="pl-pds">"</span></span>, <span class="pl-ent">"band"</span>: <span class="pl-s"><span class="pl-pds">"</span>800-900<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"problems"</span>: [
+  {<span class="pl-ent">"slot"</span>: <span class="pl-c1">1</span>, <span class="pl-ent">"tier"</span>: <span class="pl-s"><span class="pl-pds">"</span>core<span class="pl-pds">"</span></span>, <span class="pl-ent">"kind"</span>: <span class="pl-s"><span class="pl-pds">"</span>ladder<span class="pl-pds">"</span></span>, <span class="pl-ent">"judge"</span>: <span class="pl-s"><span class="pl-pds">"</span>Codeforces<span class="pl-pds">"</span></span>, <span class="pl-ent">"id"</span>: <span class="pl-s"><span class="pl-pds">"</span>1352A<span class="pl-pds">"</span></span>,
+   <span class="pl-ent">"title"</span>: <span class="pl-s"><span class="pl-pds">"</span>Sum of Round Numbers<span class="pl-pds">"</span></span>, <span class="pl-ent">"url"</span>: <span class="pl-s"><span class="pl-pds">"</span>https://codeforces.com/problemset/problem/1352/A<span class="pl-pds">"</span></span>,
+   <span class="pl-ent">"rating"</span>: <span class="pl-s"><span class="pl-pds">"</span>800<span class="pl-pds">"</span></span>, <span class="pl-ent">"trains"</span>: <span class="pl-s"><span class="pl-pds">"</span>Split a number by its digits<span class="pl-pds">"</span></span>, <span class="pl-ent">"source"</span>: <span class="pl-s"><span class="pl-pds">"</span>code-read bank<span class="pl-pds">"</span></span>}
+ ]}</pre></div>
+<ul>
+<li><code class="notranslate">tier</code>: <code class="notranslate">core</code> or <code class="notranslate">extra</code>. <code class="notranslate">kind</code>: <code class="notranslate">ladder</code>, <code class="notranslate">leetcode</code>, <code class="notranslate">topic</code> or <code class="notranslate">own</code>. <code class="notranslate">judge</code>: <code class="notranslate">Codeforces</code>, <code class="notranslate">LeetCode</code>, <code class="notranslate">CSES</code> or <code class="notranslate">own</code>.</li>
+<li><code class="notranslate">id</code>: Codeforces id like <code class="notranslate">1352A</code>; LeetCode number like <code class="notranslate">LC 206</code>; for an <code class="notranslate">own</code> task a short code like <code class="notranslate">DS-W05-T1</code> and an empty <code class="notranslate">url</code>.</li>
+<li><code class="notranslate">rating</code>: the Codeforces rating as text, or <code class="notranslate">Easy</code> / <code class="notranslate">Medium</code> / <code class="notranslate">Hard</code>, or <code class="notranslate">own</code>.</li>
+<li>The number of home slots per week, and how many are Core, is in your course frame. Contest slots are not in this file.</li>
+<li>Check your JSON loads: <code class="notranslate">python3 -c "import json;json.load(open('weeks/W03.json'))"</code>.</li>
+</ul>
+<h3><code class="notranslate">contests</code> session</h3>
+<p>For each week nn: <code class="notranslate">contests/Cnn.md</code> and <code class="notranslate">contests/Cnn.json</code>. The JSON is <code class="notranslate">{"course": "...", "week": nn, "problems": [{"slot": "A", "id": ..., "title": ..., "url": ..., "rating": ..., "trains": ..., "source": ...}]}</code>. Order problems easiest first. Then one <code class="notranslate">contests/TA_Guide.md</code>: how to set the contest up on VJudge, the two-hour rhythm, when to give a hint and how much, and for each contest a short table. Give a real hint only where <code class="notranslate">teach_as</code> exists; elsewhere write "read the editorial before Thursday".</p>
+<h3><code class="notranslate">lead</code> session</h3>
+<p><code class="notranslate">00_Course_Plan.md</code> (the course on a few pages: what it receives and hands on, the weekly grid, the marks, the rules, how Thursday works) and <code class="notranslate">Lab_Manual.md</code> (course front matter in the department's order: rationale, objectives, proposed CLOs with their Bloom level, content by week, assessment table, books and judges). The frame gives you the grid and the marks; write them out properly and flag anything that needs the department's approval.</p>
+<h2>7 · Finishing</h2>
+<ul>
+<li>Work fast. You have about 30 minutes. A complete plain sheet is worth more than a polished half.</li>
+<li>You may use subagents for independent pieces.</li>
+<li>End with a short hand-back: files written, anything you could not do, anything Jamil must decide. No file is to be published or committed.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

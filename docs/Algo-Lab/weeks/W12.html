@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 12 — Floyd-Warshall, and the orientation test · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W12.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W12</div>
+<div class="weeknav"><a href="W11.html">← Week 11</a><a href="../contests/C12.html">Thursday contest 12</a><a href="../Task_List.html">Task list</a><a href="W13.html">Week 13 →</a></div>
+<main>
+<h1>CSE-2422 · Week 12 — Floyd-Warshall, and the orientation test</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday you can find the shortest distance between every pair of vertices and print one path.<br>
+You can tell if three points turn left, turn right or lie on a line.<br>
+You can decide if two segments intersect.</p>
+<p><strong>Note:</strong> geometry is an open question for this course. The theory course no longer covers it. It stays in this week.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>All pairs: Dijkstra from every vertex, and a shorter program.</td>
+</tr>
+<tr>
+<td>10–40</td>
+<td>Idea 1: Floyd-Warshall in three loops. Why k is outside.</td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>Idea 2: rebuilding a path with a next array.</td>
+</tr>
+<tr>
+<td>55–75</td>
+<td>Idea 3: the orientation test and segment intersection.</td>
+</tr>
+<tr>
+<td>75–120</td>
+<td>Class task, marked in the lab.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 · Floyd-Warshall</h3>
+<p>After round k, <code class="notranslate">d[i][j]</code> is the best path that uses only vertices 0..k in the middle.<br>
+So k must be the outer loop. A round must finish for all pairs before the next vertex is allowed.<br>
+Time is O(V³). Use it when V is small, about 400 or less.<br>
+A negative cycle shows as <code class="notranslate">d[i][i] &lt; 0</code>.</p>
+<h3>Idea 2 · Path rebuilding</h3>
+<p><code class="notranslate">nxt[i][j]</code> is the first step on the way from i to j.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">const</span> <span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-c1">INF</span> = <span class="pl-c1">1e18</span>;
+<span class="pl-c"><span class="pl-c">//</span> at the start: d[i][i] = 0, d[u][v] = w, other d = INF</span>
+<span class="pl-c"><span class="pl-c">//</span> nxt[u][v] = v for every edge, nxt[i][i] = i, other nxt = -1</span>
+<span class="pl-k">void</span> <span class="pl-en">floyd</span>(<span class="pl-k">int</span> n, vector&lt;vector&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>&gt;&gt;&amp; d, vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt;&amp; nxt) {
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> k = <span class="pl-c1">0</span>; k &lt; n; k++)
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++)
+            <span class="pl-k">for</span> (<span class="pl-k">int</span> j = <span class="pl-c1">0</span>; j &lt; n; j++)
+                <span class="pl-k">if</span> (d[i][k] &lt; <span class="pl-c1">INF</span> &amp;&amp; d[k][j] &lt; <span class="pl-c1">INF</span> &amp;&amp; d[i][k] + d[k][j] &lt; d[i][j]) {
+                    d[i][j] = d[i][k] + d[k][j];
+                    nxt[i][j] = nxt[i][k];
+                }
+}
+
+vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">path</span>(<span class="pl-k">int</span> u, <span class="pl-k">int</span> v, vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt;&amp; nxt) {
+    <span class="pl-k">if</span> (nxt[u][v] == -<span class="pl-c1">1</span>) <span class="pl-k">return</span> {};      <span class="pl-c"><span class="pl-c">//</span> no path</span>
+    vector&lt;<span class="pl-k">int</span>&gt; p = {u};
+    <span class="pl-k">while</span> (u != v) {
+        u = nxt[u][v];
+        p.<span class="pl-c1">push_back</span>(u);
+    }
+    <span class="pl-k">return</span> p;
+}</pre></div>
+<p>The path code assumes there is no negative cycle.</p>
+<h3>Idea 3 · Orientation test</h3>
+<p>For points a, b, c, take the cross product of (b − a) and (c − a).<br>
+Positive means a left turn. Negative means a right turn. Zero means the three points are on one line.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Point</span> { <span class="pl-k">long</span> <span class="pl-k">long</span> x, y; };
+
+<span class="pl-k">int</span> <span class="pl-en">orient</span>(Point a, Point b, Point c) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> v = (b.<span class="pl-smi">x</span> - a.<span class="pl-smi">x</span>) * (c.<span class="pl-smi">y</span> - a.<span class="pl-smi">y</span>) - (b.<span class="pl-smi">y</span> - a.<span class="pl-smi">y</span>) * (c.<span class="pl-smi">x</span> - a.<span class="pl-smi">x</span>);
+    <span class="pl-k">if</span> (v &gt; <span class="pl-c1">0</span>) <span class="pl-k">return</span> <span class="pl-c1">1</span>;     <span class="pl-c"><span class="pl-c">//</span> left</span>
+    <span class="pl-k">if</span> (v &lt; <span class="pl-c1">0</span>) <span class="pl-k">return</span> -<span class="pl-c1">1</span>;    <span class="pl-c"><span class="pl-c">//</span> right</span>
+    <span class="pl-k">return</span> <span class="pl-c1">0</span>;                <span class="pl-c"><span class="pl-c">//</span> on one line</span>
+}
+
+<span class="pl-c"><span class="pl-c">//</span> p is on the line through a and b. Is it between them?</span>
+<span class="pl-k">bool</span> <span class="pl-en">between</span>(Point a, Point b, Point p) {
+    <span class="pl-k">return</span> <span class="pl-c1">min</span>(a.<span class="pl-smi">x</span>, b.<span class="pl-smi">x</span>) &lt;= p.<span class="pl-smi">x</span> &amp;&amp; p.<span class="pl-smi">x</span> &lt;= <span class="pl-c1">max</span>(a.<span class="pl-smi">x</span>, b.<span class="pl-smi">x</span>)
+        &amp;&amp; <span class="pl-c1">min</span>(a.<span class="pl-smi">y</span>, b.<span class="pl-smi">y</span>) &lt;= p.<span class="pl-smi">y</span> &amp;&amp; p.<span class="pl-smi">y</span> &lt;= <span class="pl-c1">max</span>(a.<span class="pl-smi">y</span>, b.<span class="pl-smi">y</span>);
+}
+
+<span class="pl-k">bool</span> <span class="pl-en">intersect</span>(Point a, Point b, Point c, Point d) {
+    <span class="pl-k">int</span> o1 = <span class="pl-c1">orient</span>(a, b, c), o2 = <span class="pl-c1">orient</span>(a, b, d);
+    <span class="pl-k">int</span> o3 = <span class="pl-c1">orient</span>(c, d, a), o4 = <span class="pl-c1">orient</span>(c, d, b);
+    <span class="pl-k">if</span> (o1 * o2 &lt; <span class="pl-c1">0</span> &amp;&amp; o3 * o4 &lt; <span class="pl-c1">0</span>) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    <span class="pl-k">if</span> (o1 == <span class="pl-c1">0</span> &amp;&amp; <span class="pl-c1">between</span>(a, b, c)) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    <span class="pl-k">if</span> (o2 == <span class="pl-c1">0</span> &amp;&amp; <span class="pl-c1">between</span>(a, b, d)) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    <span class="pl-k">if</span> (o3 == <span class="pl-c1">0</span> &amp;&amp; <span class="pl-c1">between</span>(c, d, a)) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    <span class="pl-k">if</span> (o4 == <span class="pl-c1">0</span> &amp;&amp; <span class="pl-c1">between</span>(c, d, b)) <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+    <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+}</pre></div>
+<h2>3 · Class task</h2>
+<ol>
+<li>Write Floyd-Warshall with path reconstruction.</li>
+<li>Write the orientation test. Use it to check if two segments intersect.</li>
+</ol>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>For a chosen pair, the program prints the distance and the path, or "no path".</li>
+<li>The k loop is outside, and the student can say why.</li>
+<li>For three points it prints left, right or line.</li>
+<li>The segment check is correct when the segments cross, touch at an end, and do not meet.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C12.md</p>
+<h2>5 · Home task list</h2>
+<p>Core = the first 7 rows, plus the contest problems. Extra = the last 6 rows.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1157/C1" rel="nofollow">1157C1 · Increasing Subsequence (easy version)</a></td>
+<td>1300</td>
+<td>tags: greedy (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/716/B" rel="nofollow">716B · Complete the Word</a></td>
+<td>1300</td>
+<td>tags: greedy, two pointers (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/" rel="nofollow">LC 1334 · Find the City With the Smallest Number of Neighbors at a Threshold Distance</a></td>
+<td>Medium</td>
+<td>All-pairs shortest paths</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/course-schedule-iv/" rel="nofollow">LC 1462 · Course Schedule IV</a></td>
+<td>Medium</td>
+<td>Reachability between all pairs</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1672" rel="nofollow">CSES 1672 · Shortest Routes II</a></td>
+<td>Medium</td>
+<td>Floyd-Warshall with many queries</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W12-T1 · Floyd-Warshall with paths</td>
+<td>own</td>
+<td>k loop outermost; rebuild a path</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W12-T2 · Orientation and segment intersection</td>
+<td>own</td>
+<td>Cross-product test from a blank file</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/220/A" rel="nofollow">220A · Little Elephant and Problem</a></td>
+<td>1300</td>
+<td>tags: implementation, sortings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1322/A" rel="nofollow">1322A · Unusual Competitions</a></td>
+<td>1300</td>
+<td>tags: greedy (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1585/C" rel="nofollow">1585C · Minimize Distance</a></td>
+<td>1300</td>
+<td>tags: greedy (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/evaluate-division/" rel="nofollow">LC 399 · Evaluate Division</a></td>
+<td>Medium</td>
+<td>All-pairs idea with products</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/2190" rel="nofollow">CSES 2190 · Line Segment Intersection</a></td>
+<td>Medium</td>
+<td>Orientation test on segments</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W12-T3 · Check Floyd-Warshall against Dijkstra</td>
+<td>own</td>
+<td>Testing with random graphs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Own tasks:</p>
+<ul>
+<li><strong>AL-W12-T1.</strong> From a blank file, write Floyd-Warshall with path reconstruction. Write one sentence on why k is the outer loop.</li>
+<li><strong>AL-W12-T2.</strong> From a blank file, write the orientation test. Then write segment intersection using it.</li>
+<li><strong>AL-W12-T3.</strong> Make small random graphs with no negative edges. Compare Floyd-Warshall with Dijkstra run from every vertex. All distances must match.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write Floyd-Warshall from memory.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why k is the outer loop.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can print the path between two vertices.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can use the cross product to find left, right or line.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can check if two segments intersect, including the touching cases.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Common mistake: loop order i, j, k. It gives wrong answers on some graphs.</li>
+<li>Common mistake: two edges between the same pair. Keep the smaller weight.</li>
+<li>Common mistake: adding to INF. Check both halves first.</li>
+<li>Common mistake: <code class="notranslate">int</code> in the cross product. Use <code class="notranslate">long long</code>.</li>
+<li>LC 1334: count the cities within the distance limit. On a tie, take the city with the larger number.</li>
+<li>LC 1462: Floyd-Warshall with true and false. Can i reach j through k?</li>
+<li>LC 399: each equation is an edge in both directions. Multiply along the path. Return −1.0 for an unknown pair.</li>
+<li>If time is short: do segment intersection at home. Keep the orientation test in class.</li>
+<li>The ladder problems are rating practice. Their tags are not checked and they are not about this topic.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

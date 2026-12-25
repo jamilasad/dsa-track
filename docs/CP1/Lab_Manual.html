@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-1230 · Competitive Programming 1 — Lab Manual (front matter) · DSA Track</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../index.html">DSA Track</a><nav><a href="../CP1/00_Course_Plan.html">CP1</a> <a href="../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../CP2/00_Course_Plan.html">CP2</a> <a href="../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP1/Lab_Manual.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../index.html">Dashboard</a> / <a href="../CP1/00_Course_Plan.html">CP1</a> / Lab Manual</div>
+
+<main>
+<h1>CSE-1230 · Competitive Programming 1 — Lab Manual (front matter)</h1>
+<p>Status: a proposal. The CLOs, the marks and the content by week are <strong>proposed</strong> and need the department's approval. The approved syllabus of CSE-1230 was not checked while writing this file. Points that need approval are marked <strong>[Approval]</strong>.</p>
+<hr>
+<h2>1 · Course information</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Course code</td>
+<td>CSE-1230</td>
+</tr>
+<tr>
+<td>Course title</td>
+<td>Competitive Programming 1</td>
+</tr>
+<tr>
+<td>Credit</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Contact hours</td>
+<td>2 hours a week, 15 weeks</td>
+</tr>
+<tr>
+<td>Semester</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Prerequisite</td>
+<td>C programming (CSE-1121 and CSE-1122)</td>
+</tr>
+<tr>
+<td>Taken in the same semester</td>
+<td>Object-oriented programming in C++</td>
+</tr>
+<tr>
+<td>Language</td>
+<td>C++17</td>
+</tr>
+<tr>
+<td>Supervised practice</td>
+<td>A 2-hour contest every Thursday, run by a teaching assistant <strong>[Approval]</strong></td>
+</tr>
+<tr>
+<td>Expected practice</td>
+<td>About 8 hours a week, the contest included</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2 · Rationale</h2>
+<p>A student who has passed C can write a loop and an array. Many cannot yet read a problem statement, choose a method and write a correct program alone. This course trains that skill.</p>
+<p>The course uses problems from Codeforces rated 800 to 1000. At this level a problem needs careful reading and one clear idea. It does not need a named algorithm. So the course teaches habits and patterns first: read the limits, split into cases, count, sort and scan, choose greedily and say why.</p>
+<p>The course is the first of four. Data Structures Lab, Computer Algorithms Lab and Competitive Programming 2 build on it. The aim of the four together is that a student can solve a Codeforces 1400 problem and pass a technical interview.</p>
+<h2>3 · Objectives</h2>
+<p>The course aims to:</p>
+<ol>
+<li>Train the student to read a problem statement, its limits and its samples before writing code.</li>
+<li>Build six coding habits that make short, correct programs.</li>
+<li>Teach the common patterns of problems rated 800 to 1000.</li>
+<li>Teach the small part of the C++ standard library that these problems need: <code class="notranslate">vector</code>, <code class="notranslate">string</code>, <code class="notranslate">sort</code>, <code class="notranslate">map</code>, <code class="notranslate">set</code> and <code class="notranslate">pair</code>.</li>
+<li>Teach the student to test and debug a program alone.</li>
+<li>Build a habit of weekly practice on an online judge, with a public record.</li>
+</ol>
+<h2>4 · Course learning outcomes (proposed) <strong>[Approval]</strong></h2>
+<p>After the course a student can:</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>CLO</th>
+<th>Outcome</th>
+<th>Bloom level</th>
+<th>Checked by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLO1</td>
+<td><strong>Read</strong> a problem statement and state the input, the output and the limits. Choose data types that do not overflow.</td>
+<td>C2 Understand</td>
+<td>Thursday contests, viva</td>
+</tr>
+<tr>
+<td>CLO2</td>
+<td><strong>Apply</strong> the six habits, casework and brute force to solve a problem rated 800–900.</td>
+<td>C3 Apply</td>
+<td>Thursday contests, weekly Core list</td>
+</tr>
+<tr>
+<td>CLO3</td>
+<td><strong>Apply</strong> counting, sorting with one scan, prefix sums, two pointers and simple number theory, using the C++ standard library.</td>
+<td>C3 Apply</td>
+<td>Weekly Core list, mid contest</td>
+</tr>
+<tr>
+<td>CLO4</td>
+<td><strong>Analyse</strong> a problem rated 1000 to choose a greedy, constructive or parity argument, and explain why it is correct.</td>
+<td>C4 Analyse</td>
+<td>Final contest, viva</td>
+</tr>
+<tr>
+<td>CLO5</td>
+<td><strong>Test</strong> a program with hand-made cases and a stress test, find the error and correct it.</td>
+<td>C4 Analyse (P3 Precision for the lab skill)</td>
+<td>Class tasks, mid contest</td>
+</tr>
+<tr>
+<td>CLO6</td>
+<td><strong>Solve</strong> unseen problems alone in a fixed time, in a supervised contest.</td>
+<td>C3 Apply</td>
+<td>Mid contest, final contest</td>
+</tr>
+</tbody>
+</table></div>
+<p>Notes:</p>
+<ul>
+<li>The Bloom levels are the writer's proposal. The department may ask for psychomotor levels for a lab course. CLO5 gives one.</li>
+<li>The mapping of CLOs to programme outcomes (PLOs) is not done here. It needs the department's PLO list. <strong>[Approval]</strong></li>
+</ul>
+<h2>5 · Content by week</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Wk</th>
+<th>Topic</th>
+<th>What the student does</th>
+<th>Ladder rating</th>
+<th>CLO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Reading a problem. Input and output. Overflow. The six habits</td>
+<td>Registers and checks a Codeforces handle. Learns to read a verdict</td>
+<td>800</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Casework and early exit</td>
+<td>Splits a problem into cases. Exits at the deciding condition</td>
+<td>800</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Brute force enumeration</td>
+<td>Reads the limits first. Fixes one variable and loops the other</td>
+<td>800, 900</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Frequency counting</td>
+<td>Uses an array as a counter. Uses <code class="notranslate">map</code> and <code class="notranslate">set</code></td>
+<td>900</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sorting then one scan</td>
+<td>Uses <code class="notranslate">sort</code>, a custom comparator and <code class="notranslate">pair</code></td>
+<td>900</td>
+<td>3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Greedy by exchange</td>
+<td>Makes a greedy choice and says why it is safe. Viva 1</td>
+<td>900</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Number theory 1</td>
+<td>Divisibility, gcd and lcm, primes and divisors up to √n</td>
+<td>900</td>
+<td>3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Debugging and stress testing</td>
+<td>Writes a slow correct program and compares. <strong>Mid contest</strong></td>
+<td>900, 1000</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Simulation and string scanning</td>
+<td>Simulates a process. Uses run-length encoding</td>
+<td>1000</td>
+<td>3</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Constructive patterns</td>
+<td>Builds an answer that meets the conditions</td>
+<td>1000</td>
+<td>4</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Parity and invariants. Number theory 2</td>
+<td>Finds what does not change. Uses modular arithmetic</td>
+<td>1000</td>
+<td>4</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Prefix sums and precomputation</td>
+<td>Answers many range questions fast. Viva 2</td>
+<td>1000</td>
+<td>3</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Two pointers and the sliding window</td>
+<td>Moves two indexes over an array in one pass</td>
+<td>1000</td>
+<td>3</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Bits and subsets. Working backwards</td>
+<td>Uses bit operations. Lists subsets of a small set. Solves from the end</td>
+<td>1000, a few 1100</td>
+<td>4</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Revision and contest strategy</td>
+<td><strong>Final contest</strong></td>
+<td>900, 1000, 1100</td>
+<td>6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not in this course: recursion, binary search, stack and queue as structures, the sieve, geometry, dynamic programming and graphs. Data Structures and Algorithms teach them. <strong>[Approval]</strong> if the approved syllabus lists any of these.</p>
+<h3>The six habits</h3>
+<p>Taught in week 1 and repeated every week:</p>
+<ol>
+<li>Early exit on the deciding condition.</li>
+<li>Accumulate while reading. Store nothing you do not need.</li>
+<li>Running max and min in one pass.</li>
+<li><code class="notranslate">min</code> and <code class="notranslate">max</code> in place of a chain of <code class="notranslate">if</code>.</li>
+<li><code class="notranslate">long long</code> for sums.</li>
+<li>1-indexing and sentinel values.</li>
+</ol>
+<h3>The shape of each week</h3>
+<ul>
+<li>One 2-hour class: the topic, 2–3 worked ideas and one class task marked on the spot.</li>
+<li>One 2-hour Thursday contest of 4 problems.</li>
+<li>One home list of 12 problems (8 in weeks 8 and 15).</li>
+<li>16 problems a week: <strong>Core 10</strong> (4 contest + 6 home) and <strong>Extra 6</strong>.</li>
+</ul>
+<h2>6 · Assessment (proposed) <strong>[Approval]</strong></h2>
+<p>Department pattern: CIE 70 (attendance 10 + continuous 60) and final 30.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Component</th>
+<th>Marks</th>
+<th>When</th>
+<th>Basis</th>
+<th>CLO</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>all term</td>
+<td>Department rule</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Thursday contests</td>
+<td>20</td>
+<td>13 contests, best 10 count, 2 each</td>
+<td>1 for solving one problem, 2 for solving three. Supervised</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td>Weekly Core list</td>
+<td>15</td>
+<td>1 a week</td>
+<td>Read from the Codeforces handle on Sunday night. All or nothing for the week</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>Viva on your own code</td>
+<td>10</td>
+<td>weeks 6 and 12</td>
+<td>Explain two of your own solves. A solve you cannot explain is struck, with that week's mark</td>
+<td>1, 4</td>
+</tr>
+<tr>
+<td>Mid contest</td>
+<td>15</td>
+<td>week 8</td>
+<td>Three problems: 900, 900, 1000</td>
+<td>3, 5, 6</td>
+</tr>
+<tr>
+<td>Final contest</td>
+<td>30</td>
+<td>week 15</td>
+<td>Four problems: 900, 1000, 1000, 1100</td>
+<td>4, 6</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Department head</th>
+<th>Marks</th>
+<th>Made of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attendance</td>
+<td>10</td>
+<td>Attendance</td>
+</tr>
+<tr>
+<td>Continuous assessment</td>
+<td>60</td>
+<td>Thursday contests 20 + Weekly Core list 15 + Viva 10 + Mid contest 15</td>
+</tr>
+<tr>
+<td>Final</td>
+<td>30</td>
+<td>Final contest</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Rules</h3>
+<ol>
+<li>An exam that is not sat scores zero.</li>
+<li>There is one make-up sitting, in week 15, on a certificate.</li>
+<li>One Codeforces handle for each student. It is never changed.</li>
+<li>The running total is published every Monday. It can be disputed in that week only.</li>
+<li>Extra problems earn no marks. They show on the tracker.</li>
+</ol>
+<p>How the mid and the final are marked for a part-solved problem is not fixed yet. See the course plan, section 10.</p>
+<h2>7 · Lab rules and tools</h2>
+<ul>
+<li>Each student needs a Codeforces account and a VJudge account. The Thursday contest is set up on VJudge.</li>
+<li>Any C++17 compiler is accepted. The lab machines need <code class="notranslate">g++</code> and a plain editor.</li>
+<li>A program is finished only when the judge says "Accepted".</li>
+<li>In a contest, a student works alone. No phone, no chat, no code from another person or a tool.</li>
+<li>At home, a student may read an editorial after an honest try. The student must then write the code alone and be able to explain it in the viva.</li>
+</ul>
+<p>A plain starting program:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> t;
+    cin &gt;&gt; t;
+    <span class="pl-k">while</span> (t--) {
+        <span class="pl-k">int</span> n;
+        cin &gt;&gt; n;
+        <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) {
+            <span class="pl-k">int</span> x;
+            cin &gt;&gt; x;
+            sum += x;
+        }
+        cout &lt;&lt; sum &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    }
+    <span class="pl-k">return</span> <span class="pl-c1">0</span>;
+}</pre></div>
+<h2>8 · Books and judges</h2>
+<h3>Books</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Book</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Antti Laaksonen, <em>Competitive Programmer's Handbook</em></td>
+<td>Main text. Chapters on time limits, sorting, bit operations and number theory</td>
+</tr>
+<tr>
+<td>Steven Halim and Felix Halim, <em>Competitive Programming</em></td>
+<td>Reference. Problem types and contest practice</td>
+</tr>
+<tr>
+<td>Bjarne Stroustrup, <em>Programming: Principles and Practice Using C++</em></td>
+<td>Reference for the C++ language and the standard library</td>
+</tr>
+</tbody>
+</table></div>
+<p>The edition and chapter numbers were not checked against the books while writing this file. Check them before printing. <strong>[Approval]</strong> if the department keeps a fixed book list for the course.</p>
+<h3>Judges and tools</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Site</th>
+<th>Use in this course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codeforces (codeforces.com)</td>
+<td>The ladder. All home problems. The student's handle is the record</td>
+</tr>
+<tr>
+<td>VJudge (vjudge.net)</td>
+<td>The Thursday contests, the mid contest and the final contest</td>
+</tr>
+<tr>
+<td>The club ladder page (IIUCCPS)</td>
+<td>A student can see solved and unsolved problems by rating</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9 · What needs the department's approval</h2>
+<ol>
+<li>The six CLOs and their Bloom levels (section 4), and the CLO–PLO mapping, which is not written yet.</li>
+<li>The division of the 60 continuous marks (section 6).</li>
+<li>The final as a supervised contest on a judge, not a written exam.</li>
+<li>The Thursday contest: a teaching assistant and a lab for 2 extra hours a week.</li>
+<li>Marks read from a public website (the weekly Core list).</li>
+<li>The content by week, where it differs from the approved syllabus. Recursion, binary search and the sieve move to later courses.</li>
+<li>The book list.</li>
+</ol>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

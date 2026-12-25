@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 6,
+ "topic": "Greedy with a proof; sorting by a derived key; intervals",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "545D",
+   "title": "Queue",
+   "url": "https://codeforces.com/problemset/problem/545/D",
+   "rating": "1300",
+   "trains": "tags: greedy, implementation, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1110B",
+   "title": "Tape",
+   "url": "https://codeforces.com/problemset/problem/1110/B",
+   "rating": "1400",
+   "trains": "Cover the whole span, then remove the k−1 largest gaps; the key is the gap, not the element",
+   "source": "codeforces tags only in the pool; idea from the code-read band file"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1840D",
+   "title": "Wooden Toy Festival",
+   "url": "https://codeforces.com/problemset/problem/1840/D",
+   "rating": "1400",
+   "trains": "tags: binary search, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 56",
+   "title": "Merge Intervals",
+   "url": "https://leetcode.com/problems/merge-intervals/",
+   "rating": "Medium",
+   "trains": "Sort by start, then join each interval to the last one",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 452",
+   "title": "Minimum Number of Arrows to Burst Balloons",
+   "url": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",
+   "rating": "Medium",
+   "trains": "Sort by end, then shoot at the end of the first balloon that is left",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1619",
+   "title": "Restaurant Customers",
+   "url": "https://cses.fi/problemset/task/1619",
+   "rating": "own",
+   "trains": "Turn each interval into two events and sweep over time",
+   "source": "CSES problem set, Sorting and Searching"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "812C",
+   "title": "Sagheer and Nubian Market",
+   "url": "https://codeforces.com/problemset/problem/812/C",
+   "rating": "1500",
+   "trains": "Binary search on the answer (week 5); the check rebuilds the costs, sorts them and adds the k cheapest",
+   "source": "codeforces tags only in the pool; idea from the code-read band file"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1475E",
+   "title": "Advertising Agency",
+   "url": "https://codeforces.com/problemset/problem/1475/E",
+   "rating": "1600",
+   "trains": "tags: combinatorics, math, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1334C",
+   "title": "Circle of Monsters",
+   "url": "https://codeforces.com/problemset/problem/1334/C",
+   "rating": "1600",
+   "trains": "tags: brute force, constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 455",
+   "title": "Assign Cookies",
+   "url": "https://leetcode.com/problems/assign-cookies/",
+   "rating": "Easy",
+   "trains": "Match small with small; write the exchange proof",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 860",
+   "title": "Lemonade Change",
+   "url": "https://leetcode.com/problems/lemonade-change/",
+   "rating": "Easy",
+   "trains": "Give the larger note first when making change; write why",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 2168",
+   "title": "Nested Ranges Check",
+   "url": "https://cses.fi/problemset/task/2168",
+   "rating": "own",
+   "trains": "Sort by start, break ties by end in reverse, keep a running best end",
+   "source": "CSES problem set, Sorting and Searching"
+  }
+ ]
+}

@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 08 — Mid contest and revision of weeks 1–7 · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W08.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W08</div>
+<div class="weeknav"><a href="W07.html">← Week 7</a><a href="../contests/C08.html">Thursday contest 8</a><a href="../Task_List.html">Task list</a><a href="W09.html">Week 9 →</a></div>
+<main>
+<h1>CSE-2430 · Week 08 — Mid contest and revision of weeks 1–7</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>choose a method from the limits and the kind of question, before writing code;</li>
+<li>join two ideas from weeks 1–7 in one solution;</li>
+<li>plan a two-hour contest, and leave a problem that is not moving;</li>
+<li>show in the mid contest what they learned in weeks 1–7.</li>
+</ul>
+<p>The home list is shorter this week. It has 8 problems, not 12. There is no new topic.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Rules of the mid contest. Three marked problems: 1300, 1300, 1400. It is worth 20 marks</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Idea 1: a map from the question to the method</td>
+</tr>
+<tr>
+<td>25–60</td>
+<td>Idea 2: one array, three questions, three methods</td>
+</tr>
+<tr>
+<td>60–70</td>
+<td>Idea 3: a plan for the two hours</td>
+</tr>
+<tr>
+<td>70–110</td>
+<td>Class task, under a clock</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Tick the checkpoint. Each student names one weak week</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 — from the question to the method (15 min)</h3>
+<p>Hide the right column. Read each left cell aloud. The class answers.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>The question says</th>
+<th>Try first</th>
+<th>Week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Many range sums, the array does not change</td>
+<td>Prefix sums</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Many range updates, then read the array once</td>
+<td>Difference array</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Longest or shortest window, and growing the window only makes it "worse"</td>
+<td>Two pointers</td>
+<td>3</td>
+</tr>
+<tr>
+<td>The nearest bigger or smaller value on one side</td>
+<td>Monotonic stack</td>
+<td>4</td>
+</tr>
+<tr>
+<td>"Smallest X such that it is possible", and a bigger X is always possible too</td>
+<td>Binary search on the answer</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Choose an order, or choose intervals</td>
+<td>Greedy with an exchange proof</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Count ways, modulo a prime</td>
+<td>Factorials and inverses</td>
+<td>7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then check the limits. These are rough guides for about one or two seconds.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th><code class="notranslate">n</code> up to</th>
+<th>Usually fast enough</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20</td>
+<td>O(2^n)</td>
+</tr>
+<tr>
+<td>500</td>
+<td>O(n³)</td>
+</tr>
+<tr>
+<td>5 000</td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td>2 · 10^5</td>
+<td>O(n log n)</td>
+</tr>
+<tr>
+<td>10^7</td>
+<td>O(n)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 2 — one array, three questions (35 min)</h3>
+<p>The array is <code class="notranslate">2 1 3 4 1</code>. The questions look alike. The methods are different.</p>
+<p><strong>Question A.</strong> All values are positive. How many subarrays have a sum of at most <code class="notranslate">S</code>?</p>
+<p>When the window grows, the sum only goes up. So two pointers work.<br>
+For each right end <code class="notranslate">r</code>, every start from <code class="notranslate">l</code> to <code class="notranslate">r</code> is good. That adds <code class="notranslate">r - l + 1</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">countAtMost</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">long</span> <span class="pl-k">long</span> S) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>, total = <span class="pl-c1">0</span>;
+    <span class="pl-k">int</span> l = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> r = <span class="pl-c1">0</span>; r &lt; (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>(); r++) {
+        sum += a[r];
+        <span class="pl-k">while</span> (l &lt;= r &amp;&amp; sum &gt; S) sum -= a[l++];
+        total += r - l + <span class="pl-c1">1</span>;
+    }
+    <span class="pl-k">return</span> total;
+}</pre></div>
+<p>For <code class="notranslate">S = 5</code> the answer is 8.</p>
+<p><strong>Question B.</strong> Values may be negative. How many subarrays have a sum of exactly <code class="notranslate">K</code>?</p>
+<p>Now a longer window may have a smaller sum. Two pointers break. Use prefix sums and a map.<br>
+If the prefix sum now is <code class="notranslate">sum</code>, we need earlier prefix sums equal to <code class="notranslate">sum - K</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">countEqual</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">long</span> <span class="pl-k">long</span> K) {
+    map&lt;<span class="pl-k">long</span> <span class="pl-k">long</span>, <span class="pl-k">int</span>&gt; seen;
+    seen[<span class="pl-c1">0</span>] = <span class="pl-c1">1</span>;                      <span class="pl-c"><span class="pl-c">//</span> the empty prefix</span>
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>, total = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) {
+        sum += x;
+        <span class="pl-k">auto</span> it = seen.<span class="pl-c1">find</span>(sum - K);
+        <span class="pl-k">if</span> (it != seen.<span class="pl-c1">end</span>()) total += it-&gt;<span class="pl-smi">second</span>;
+        seen[sum]++;
+    }
+    <span class="pl-k">return</span> total;
+}</pre></div>
+<p>For <code class="notranslate">2 1 3 4 1</code> and <code class="notranslate">K = 4</code> the answer is 2. For <code class="notranslate">3 -1 2 -2 2</code> and <code class="notranslate">K = 2</code> the answer is 5.</p>
+<p><strong>Question C.</strong> All values are positive. Cut the array into at most <code class="notranslate">k</code> parts. Make the largest part sum as small as possible.</p>
+<p>If a limit of 10 works, then 11 works too. So binary search on the limit. A greedy checks one limit.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">canSplit</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">int</span> k, <span class="pl-k">long</span> <span class="pl-k">long</span> limit) {
+    <span class="pl-k">int</span> parts = <span class="pl-c1">1</span>;
+    <span class="pl-k">long</span> <span class="pl-k">long</span> sum = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) {
+        <span class="pl-k">if</span> (x &gt; limit) <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+        <span class="pl-k">if</span> (sum + x &gt; limit) { parts++; sum = <span class="pl-c1">0</span>; }
+        sum += x;
+    }
+    <span class="pl-k">return</span> parts &lt;= k;
+}
+
+<span class="pl-k">long</span> <span class="pl-k">long</span> <span class="pl-en">smallestLargestSum</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">int</span> k) {
+    <span class="pl-k">long</span> <span class="pl-k">long</span> lo = <span class="pl-c1">0</span>, hi = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) hi += x;
+    <span class="pl-k">while</span> (lo &lt; hi) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> mid = (lo + hi) / <span class="pl-c1">2</span>;
+        <span class="pl-k">if</span> (<span class="pl-c1">canSplit</span>(a, k, mid)) hi = mid;
+        <span class="pl-k">else</span> lo = mid + <span class="pl-c1">1</span>;
+    }
+    <span class="pl-k">return</span> lo;
+}</pre></div>
+<p>For <code class="notranslate">k = 2</code> the answer is 6: cut it as <code class="notranslate">2 1 3 | 4 1</code>.</p>
+<p>End with one question: "What changed between A and B?" The answer is one word in the statement: positive.</p>
+<h3>Idea 3 — a plan for the two hours (10 min)</h3>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Read all the problems. Write the limits of each one</td>
+</tr>
+<tr>
+<td>10–40</td>
+<td>Solve the one that looks easiest to you. It may not be the first</td>
+</tr>
+<tr>
+<td>40–80</td>
+<td>Solve the second one</td>
+</tr>
+<tr>
+<td>80–115</td>
+<td>Work on the third one</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Check that every solved problem was really accepted</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two rules for the hard moments:</p>
+<ul>
+<li>No new idea for 20 minutes? Move to another problem. Come back later.</li>
+<li>Wrong answer? Do not change the code at random. Test the smallest input, then look for overflow.</li>
+</ul>
+<h2>3 · Class task</h2>
+<p><strong>CP2-W08-T1 · Even groups</strong> (40 minutes, alone, no help for the first 25)</p>
+<p>There are <code class="notranslate">n</code> boxes in a row with weights <code class="notranslate">a[1..n]</code>. Cut the row into at most <code class="notranslate">k</code> groups of neighbours. The <strong>spread</strong> of a group is its largest weight minus its smallest weight. Make the largest spread as small as possible. Print it.</p>
+<p>Limits: <code class="notranslate">n</code> is at most 2 · 10^5. <code class="notranslate">1 ≤ k ≤ n</code>. Weights are from 1 to 10^9.</p>
+<p>Input: <code class="notranslate">n</code> and <code class="notranslate">k</code>, then <code class="notranslate">n</code> weights. Output: one number.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Weights</th>
+<th>k</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">4 6 5 12 10 11 3</code></td>
+<td>3</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code class="notranslate">4 6 5 12 10 11 3</code></td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code class="notranslate">4 6 5 12 10 11 3</code></td>
+<td>1</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code class="notranslate">7</code></td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code class="notranslate">5 5 5 5</code></td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code class="notranslate">1 1000000000</code></td>
+<td>1</td>
+<td>999999999</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>All six answers are correct.</li>
+<li>The method is O(n log(10^9)): binary search on the spread, with a greedy check.</li>
+<li>The student can say why the greedy check is right: make each group as long as possible, because stopping earlier never helps.</li>
+</ol>
+<p><strong>Check function, for the teacher only.</strong> Show it after minute 35.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">bool</span> <span class="pl-en">ok</span>(<span class="pl-k">const</span> vector&lt;<span class="pl-k">int</span>&gt;&amp; a, <span class="pl-k">int</span> k, <span class="pl-k">long</span> <span class="pl-k">long</span> D) {
+    <span class="pl-k">int</span> parts = <span class="pl-c1">1</span>;
+    <span class="pl-k">int</span> mn = a[<span class="pl-c1">0</span>], mx = a[<span class="pl-c1">0</span>];
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : a) {
+        mn = <span class="pl-c1">min</span>(mn, x);
+        mx = <span class="pl-c1">max</span>(mx, x);
+        <span class="pl-k">if</span> ((<span class="pl-k">long</span> <span class="pl-k">long</span>)mx - mn &gt; D) { parts++; mn = mx = x; }
+    }
+    <span class="pl-k">return</span> parts &lt;= k;
+}</pre></div>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C08.md</code>. This is the mid contest.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1862/D" rel="nofollow">1862D · Ice Cream Balls</a></td>
+<td>1300</td>
+<td>tags: binary search, combinatorics, constructive algorithms, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1607/D" rel="nofollow">1607D · Blue-Red Permutation</a></td>
+<td>1300</td>
+<td>tags: greedy, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1573/B" rel="nofollow">1573B · Swaps</a></td>
+<td>1400</td>
+<td>tags: greedy, math, sortings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/longest-repeating-character-replacement/" rel="nofollow">LC 424 · Longest Repeating Character Replacement</a></td>
+<td>Medium</td>
+<td>Revision of week 3: a window that grows and shrinks</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/507/B" rel="nofollow">507B · Amr and Pins</a></td>
+<td>1400</td>
+<td>tags: geometry, math (not checked)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1355/D" rel="nofollow">1355D · Game With Array</a></td>
+<td>1400</td>
+<td>tags: constructive algorithms, math (not checked)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/" rel="nofollow">LC 153 · Find Minimum in Rotated Sorted Array</a></td>
+<td>Medium</td>
+<td>Revision of week 5: binary search on a yes/no condition</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1661" rel="nofollow">CSES 1661 · Subarray Sums II (CSES, Sorting and Searching)</a></td>
+<td>CSES</td>
+<td>Revision of week 2: prefix sums and a map, with negative values</td>
+</tr>
+</tbody>
+</table></div>
+<p>How to use this list:</p>
+<ul>
+<li>Do the Core before Thursday. It is practice for the mid contest.</li>
+<li>Give each ladder problem 40 minutes with a clock. Then read the editorial and write the code yourself.</li>
+<li>"Not checked" means nobody has read the solutions yet. Only the Codeforces tags are known, and tags can be wrong.</li>
+<li>LC 424: a window is good when its length minus its most common letter count is at most <code class="notranslate">k</code>.</li>
+<li>LC 153: compare <code class="notranslate">a[mid]</code> with the last value. It tells you which side holds the minimum.</li>
+<li>Subarray Sums II is Question B from class. Write it from a blank file.</li>
+</ul>
+<p>After the mid contest, solve every problem you missed. Do it before the next class.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can name a method for each row of the table in Idea 1 with the right column hidden.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why two pointers fail when values may be negative.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write a binary search on the answer with a greedy check from a blank file.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I have a plan for the two hours, and I know when to leave a problem.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I solved the mid contest problems that I missed.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Using two pointers in Question B because it looks like Question A.</li>
+<li>Forgetting <code class="notranslate">seen[0] = 1</code>. Then every subarray that starts at the first element is lost.</li>
+<li>An endless binary search. With <code class="notranslate">hi = mid</code>, the other branch must be <code class="notranslate">lo = mid + 1</code>.</li>
+<li>In the class task, resetting <code class="notranslate">mn</code> and <code class="notranslate">mx</code> to 0 when a new group starts. They must start from the current weight.</li>
+<li>In the class task, trying to cut at the <code class="notranslate">k - 1</code> largest jumps between neighbours. It is wrong. Show <code class="notranslate">1 2 3 4 5 6 8</code> with <code class="notranslate">k = 2</code>: that cut gives 5, but the best is 3.</li>
+</ul>
+<p><strong>What to watch</strong></p>
+<ul>
+<li>Do not teach a new topic this week.</li>
+<li>Do not give a hint in the mid contest. Answer only questions about the statement.</li>
+<li>Write down which week each student names as weak. The TA can use it on later Thursdays.</li>
+<li>All five ladder problems here are known by tags only. The TA should read their editorials before Thursday.</li>
+</ul>
+<p><strong>If time is short</strong></p>
+<ul>
+<li>Skip Question A. Students practised it in week 3.</li>
+<li>Keep Question B, Question C and the class task.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

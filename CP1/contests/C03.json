@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 3,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1520B",
+   "title": "Ordinary Numbers",
+   "url": "https://codeforces.com/problemset/problem/1520/B",
+   "rating": "800",
+   "trains": "Build the candidates instead of testing every number",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "330A",
+   "title": "Cakeminator",
+   "url": "https://codeforces.com/problemset/problem/330/A",
+   "rating": "800",
+   "trains": "Count rows and columns, then fix the overlap",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "1183A",
+   "title": "Nearest Interesting Number",
+   "url": "https://codeforces.com/problemset/problem/1183/A",
+   "rating": "800",
+   "trains": "Try values one by one",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "1228A",
+   "title": "Distinct Digits",
+   "url": "https://codeforces.com/problemset/problem/1228/A",
+   "rating": "800",
+   "trains": "Scan a range and test each number",
+   "source": "code-read bank"
+  }
+ ]
+}

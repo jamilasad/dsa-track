@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 4,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1794B",
+   "title": "Not Dividing",
+   "url": "https://codeforces.com/problemset/problem/1794/B",
+   "rating": "900",
+   "trains": "tags: constructive algorithms, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1471A",
+   "title": "Strange Partition",
+   "url": "https://codeforces.com/problemset/problem/1471/A",
+   "rating": "900",
+   "trains": "tags: greedy, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1337B",
+   "title": "Kana and Dragon Quest game",
+   "url": "https://codeforces.com/problemset/problem/1337/B",
+   "rating": "900",
+   "trains": "tags: greedy, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1535B",
+   "title": "Array Reodering",
+   "url": "https://codeforces.com/problemset/problem/1535/B",
+   "rating": "900",
+   "trains": "tags: brute force, greedy, math, number theory, sortings (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

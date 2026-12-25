@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 15 — Backtracking and enumeration; mock interviews; final contest · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W15.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W15</div>
+<div class="weeknav"><a href="W14.html">← Week 14</a><a href="../contests/C15.html">Thursday contest 15</a><a href="../Task_List.html">Task list</a></div>
+<main>
+<h1>CSE-2430 · Week 15 — Backtracking and enumeration; mock interviews; final contest</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>list all subsets, all orders and all combinations with one short recursive function;</li>
+<li>look at n and say if trying everything is fast enough;</li>
+<li>avoid printing the same answer twice when the input has equal values;</li>
+<li>solve one problem aloud, the way an interview asks for it.</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What the teacher does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Final contest: time, place, rules</td>
+</tr>
+<tr>
+<td>5–25</td>
+<td>Idea 1: choose, explore, undo</td>
+</tr>
+<tr>
+<td>25–40</td>
+<td>Idea 2: equal values without repeated answers</td>
+</tr>
+<tr>
+<td>40–55</td>
+<td>Idea 3: subsets as bitmasks</td>
+</tr>
+<tr>
+<td>55–80</td>
+<td>Class task (section 3)</td>
+</tr>
+<tr>
+<td>80–120</td>
+<td>Mock interviews (see <code class="notranslate">Mock_Interview_Guide.md</code>). The other students start the home list</td>
+</tr>
+</tbody>
+</table></div>
+<h3>First: is trying everything fast enough?</h3>
+<p>About 10^8 simple steps fit in one second. This is a rough rule.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>We try</th>
+<th>How many</th>
+<th>Usually fine up to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every subset</td>
+<td>2^n</td>
+<td>n = 20</td>
+</tr>
+<tr>
+<td>Every subset, by two halves</td>
+<td>2^(n/2) for each half</td>
+<td>n = 40</td>
+</tr>
+<tr>
+<td>Every order</td>
+<td>n!</td>
+<td>n = 10</td>
+</tr>
+<tr>
+<td>Every pair</td>
+<td>n²</td>
+<td>n = 5000</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Idea 1 — choose, explore, undo</h3>
+<p>Count the subsets with a given sum. For each item there are two branches: skip it, or take it. After the "take" branch, remove the item again. That is the undo.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> n, target;
+vector&lt;<span class="pl-k">int</span>&gt; a, cur;
+<span class="pl-k">int</span> ways = <span class="pl-c1">0</span>;
+
+<span class="pl-k">void</span> <span class="pl-en">go</span>(<span class="pl-k">int</span> i, <span class="pl-k">int</span> sum) {
+    <span class="pl-k">if</span> (sum &gt; target) <span class="pl-k">return</span>;            <span class="pl-c"><span class="pl-c">//</span> prune: all values are positive</span>
+    <span class="pl-k">if</span> (i == n) {
+        <span class="pl-k">if</span> (sum == target) ways++;
+        <span class="pl-k">return</span>;
+    }
+    <span class="pl-c1">go</span>(i + <span class="pl-c1">1</span>, sum);                      <span class="pl-c"><span class="pl-c">//</span> skip a[i]</span>
+    cur.<span class="pl-c1">push_back</span>(a[i]);                 <span class="pl-c"><span class="pl-c">//</span> choose</span>
+    <span class="pl-c1">go</span>(i + <span class="pl-c1">1</span>, sum + a[i]);               <span class="pl-c"><span class="pl-c">//</span> explore</span>
+    cur.<span class="pl-c1">pop_back</span>();                      <span class="pl-c"><span class="pl-c">//</span> undo</span>
+}</pre></div>
+<p>Call <code class="notranslate">go(0, 0)</code>. For the values <code class="notranslate">3 1 4 2 2</code> and target 5 the answer is 4. The two 2s are different items here.</p>
+<p>Here <code class="notranslate">cur</code> holds the chosen values, so you can print them. If you only need the count, you can remove <code class="notranslate">cur</code>.</p>
+<p>The line <code class="notranslate">if (sum &gt; target) return;</code> is <strong>pruning</strong>. It cuts a branch that cannot work. It is only correct because all values are positive.</p>
+<h3>Idea 2 — equal values without repeated answers</h3>
+<p>Now print each different combination once. Sort first. At one level of the recursion, do not start with the same value twice.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; a, cur;                                   <span class="pl-c"><span class="pl-c">//</span> a is sorted</span>
+
+<span class="pl-k">void</span> <span class="pl-en">go</span>(<span class="pl-k">int</span> start, <span class="pl-k">int</span> left) {
+    <span class="pl-k">if</span> (left == <span class="pl-c1">0</span>) {
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> x : cur) cout &lt;&lt; x &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+        cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+        <span class="pl-k">return</span>;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = start; i &lt; (<span class="pl-k">int</span>)a.<span class="pl-c1">size</span>(); i++) {
+        <span class="pl-k">if</span> (a[i] &gt; left) <span class="pl-k">break</span>;                       <span class="pl-c"><span class="pl-c">//</span> sorted, so stop here</span>
+        <span class="pl-k">if</span> (i &gt; start &amp;&amp; a[i] == a[i - <span class="pl-c1">1</span>]) <span class="pl-k">continue</span>;  <span class="pl-c"><span class="pl-c">//</span> same value, same level: skip</span>
+        cur.<span class="pl-c1">push_back</span>(a[i]);
+        <span class="pl-c1">go</span>(i + <span class="pl-c1">1</span>, left - a[i]);
+        cur.<span class="pl-c1">pop_back</span>();
+    }
+}</pre></div>
+<p>Call <code class="notranslate">go(0, 5)</code> for the sorted values <code class="notranslate">1 2 2 3 4</code>. It prints three lines: <code class="notranslate">1 2 2</code>, <code class="notranslate">1 4</code>, <code class="notranslate">2 3</code>. Compare with the count of 4 in Idea 1.</p>
+<p>The test is <code class="notranslate">i &gt; start</code>, not <code class="notranslate">i &gt; 0</code>. With <code class="notranslate">i &gt; 0</code> the answer <code class="notranslate">1 2 2</code> is lost.</p>
+<p>This is the idea behind LC 40 Combination Sum II and LC 90 Subsets II.</p>
+<h3>Idea 3 — subsets as bitmasks</h3>
+<p>A number from 0 to 2^n − 1 describes a subset. Bit i is 1 if item i is taken. There is no recursion.</p>
+<p>Worked example: <a href="https://codeforces.com/problemset/problem/962/C" rel="nofollow">962C Make a Square</a> (1400, from the code-read band file). Delete as few digits as possible so that the number left is a perfect square with no leading zero. A number has few digits, so try every subset of digits to keep.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    string s;
+    cin &gt;&gt; s;
+    <span class="pl-k">int</span> n = s.<span class="pl-c1">size</span>(), best = -<span class="pl-c1">1</span>;                 <span class="pl-c"><span class="pl-c">//</span> best = most digits kept</span>
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> mask = <span class="pl-c1">1</span>; mask &lt; (<span class="pl-c1">1</span> &lt;&lt; n); mask++) {
+        <span class="pl-k">long</span> <span class="pl-k">long</span> value = <span class="pl-c1">0</span>;
+        <span class="pl-k">int</span> kept = <span class="pl-c1">0</span>;
+        <span class="pl-k">bool</span> ok = <span class="pl-c1">true</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; n; i++) {
+            <span class="pl-k">if</span> (mask &amp; (<span class="pl-c1">1</span> &lt;&lt; i)) {
+                <span class="pl-k">if</span> (kept == <span class="pl-c1">0</span> &amp;&amp; s[i] == <span class="pl-s"><span class="pl-pds">'</span>0<span class="pl-pds">'</span></span>) ok = <span class="pl-c1">false</span>;   <span class="pl-c"><span class="pl-c">//</span> leading zero</span>
+                value = value * <span class="pl-c1">10</span> + (s[i] - <span class="pl-s"><span class="pl-pds">'</span>0<span class="pl-pds">'</span></span>);
+                kept++;
+            }
+        }
+        <span class="pl-k">long</span> <span class="pl-k">long</span> r = <span class="pl-c1">sqrtl</span>(value);
+        <span class="pl-k">while</span> (r * r &lt; value) r++;
+        <span class="pl-k">while</span> (r * r &gt; value) r--;
+        <span class="pl-k">if</span> (ok &amp;&amp; r * r == value) best = <span class="pl-c1">max</span>(best, kept);
+    }
+    <span class="pl-k">if</span> (best == -<span class="pl-c1">1</span>) cout &lt;&lt; -<span class="pl-c1">1</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+    <span class="pl-k">else</span> cout &lt;&lt; n - best &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}</pre></div>
+<p>Try it: <code class="notranslate">8314</code> gives 2 (keep 81), <code class="notranslate">625</code> gives 0, <code class="notranslate">333</code> gives −1.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Use recursion when</th>
+<th>Use a bitmask when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>You can prune early</td>
+<td>n is at most about 20</td>
+</tr>
+<tr>
+<td>The order matters, or a value may repeat</td>
+<td>You must look at every subset in any case</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3 · Class task</h2>
+<p><strong>Code: CP2-W15-CT.</strong> Work alone. 25 minutes. Marked on the spot.</p>
+<p>You get n (at most 20), a target S, and n positive integers. Print the number of subsets with sum S. Items at different positions are different, even if their values are equal.</p>
+<p>Write it <strong>two ways</strong>: once with recursion and pruning, once with a bitmask loop.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">5 5</code> then <code class="notranslate">3 1 4 2 2</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code class="notranslate">20 10</code> then twenty 1s</td>
+<td>184756</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong></p>
+<ol>
+<li>Both programs give the right answer on both tests.</li>
+<li>The student can say how many subsets the bitmask loop checks for n = 20 (1,048,576).</li>
+<li>The student can say why the pruning would be wrong if negative values were allowed.</li>
+</ol>
+<p>Students have seen the recursion in Idea 1. They write it again without looking at it.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C15.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>12 problems: 6 Core and 6 Extra.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1902/C" rel="nofollow">1902C Insert and Equalize</a></td>
+<td>1300</td>
+<td>tags: brute force, constructive algorithms, greedy, math, number theory (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1851/D" rel="nofollow">1851D Prefix Permutation Sums</a></td>
+<td>1300</td>
+<td>tags: implementation, math (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1914/E1" rel="nofollow">1914E1 Game with Marbles (Easy Version)</a></td>
+<td>1400</td>
+<td>tags: brute force, games, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/permutations/" rel="nofollow">LC 46 Permutations</a></td>
+<td>Medium</td>
+<td>Build every order: choose, explore, undo, with a used array</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/combination-sum/" rel="nofollow">LC 39 Combination Sum</a></td>
+<td>Medium</td>
+<td>Backtracking where a value may be used again; stop when the sum is too large</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1623" rel="nofollow">CSES 1623 CSES, Introductory Problems: Apple Division</a></td>
+<td>Medium</td>
+<td>Try every subset (2^n) and keep the best split</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1263/C" rel="nofollow">1263C Everyone is a Winner!</a></td>
+<td>1400</td>
+<td>tags: binary search, math, meet-in-the-middle, number theory (not checked)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2127/C" rel="nofollow">2127C Trip Shopping</a></td>
+<td>1400</td>
+<td>tags: games, greedy, sortings (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/2132/C2" rel="nofollow">2132C2 The Cunning Seller (hard version)</a></td>
+<td>1400</td>
+<td>tags: binary search, greedy, math (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/palindrome-partitioning/" rel="nofollow">LC 131 Palindrome Partitioning</a></td>
+<td>Medium</td>
+<td>Backtracking on cut points of a string, with a palindrome test</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/n-queens-ii/" rel="nofollow">LC 52 N-Queens II</a></td>
+<td>Hard</td>
+<td>Place one queen per row; mark used columns and diagonals to prune</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1628" rel="nofollow">CSES 1628 CSES, Advanced Techniques: Meet in the Middle</a></td>
+<td>Hard</td>
+<td>Split 40 items into two halves, list the sums of each half, then match them</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ratings of the two CSES problems are our own estimate. CSES does not give ratings.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write "choose, explore, undo" without looking at notes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say from n whether 2^n or n! is fast enough.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain why we sort, and why the test is <code class="notranslate">i &gt; start</code>.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can turn a bitmask into the list of chosen items.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can explain my idea and its cost aloud before I write code.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>The undo is missing. <code class="notranslate">push_back</code> has no matching <code class="notranslate">pop_back</code>, so old values stay in the list.</li>
+<li>Combination Sum (LC 39) calls <code class="notranslate">go(i + 1, …)</code>. A value may be used again there, so the call must keep <code class="notranslate">i</code>.</li>
+<li>Permutations (LC 46) starts each loop at <code class="notranslate">start</code>. Orders need a loop from 0 and a <code class="notranslate">used</code> array.</li>
+<li>The skip test for equal values is used without sorting first.</li>
+<li><code class="notranslate">1 &lt;&lt; n</code> is used with n near 40. That overflows an <code class="notranslate">int</code>. For Meet in the Middle, each half has at most 20 items.</li>
+</ul>
+<p><strong>Hints for the home list</strong></p>
+<ul>
+<li>Apple Division: the subset and the rest add up to the total. So one sum gives the difference. Use <code class="notranslate">long long</code>.</li>
+<li>N-Queens II: a diagonal has a fixed <code class="notranslate">row + col</code>. The other kind has a fixed <code class="notranslate">row − col</code>.</li>
+<li>Palindrome Partitioning: at each step choose where the next piece ends. Continue only if that piece is a palindrome.</li>
+<li>Meet in the Middle: sort the sums of one half. For each sum x in the other half, count how many are equal to target − x.</li>
+<li>The Codeforces rows are known by their tags only. Read the editorial before you give a hint.</li>
+</ul>
+<p><strong>Mock interviews.</strong> At 10 minutes each, one examiner sees 4 students in 40 minutes. A teacher and a TA together see 8. Plan the rest for week 14 or another hour. These week 15 problems are not in the home list, so they can be used: LC 17, LC 22, LC 40, LC 47, LC 77, LC 90, LC 784. Do not use LC 40 or LC 90 right after Idea 2.</p>
+<p><strong>If time is short.</strong> Skip the code of Idea 3 and show only the table. Keep Idea 1, the class task and the mock interviews.</p>
+<p><strong>About the ladder this week.</strong> The frame asks for Extra problems at 1500–1600. The first 14 rows of the week 15 pool hold only 1300s and 1400s. So the three Extra ladder problems here are 1400.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

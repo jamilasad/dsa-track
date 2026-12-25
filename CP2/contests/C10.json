@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 10,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1726C",
+   "title": "Jatayu's Balanced Bracket Sequence",
+   "url": "https://codeforces.com/problemset/problem/1726/C",
+   "rating": "1300",
+   "trains": "tags: data structures, dsu, graphs, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1055B",
+   "title": "Alice and Hairdresser",
+   "url": "https://codeforces.com/problemset/problem/1055/B",
+   "rating": "1300",
+   "trains": "tags: dsu, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "277A",
+   "title": "Learning Languages",
+   "url": "https://codeforces.com/problemset/problem/277/A",
+   "rating": "1400",
+   "trains": "tags: dfs and similar, dsu (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "356A",
+   "title": "Knight Tournament",
+   "url": "https://codeforces.com/problemset/problem/356/A",
+   "rating": "1500",
+   "trains": "tags: data structures, dsu (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

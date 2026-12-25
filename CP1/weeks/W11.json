@@ -1,0 +1,152 @@
+{
+ "course": "CP1",
+ "week": 11,
+ "topic": "Parity and invariants. Number theory 2: modular arithmetic",
+ "band": "1000",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1195A",
+   "title": "Drinks Choosing",
+   "url": "https://codeforces.com/problemset/problem/1195/A",
+   "rating": "1000",
+   "trains": "Pair equal choices first. The odd leftovers then share",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "Codeforces",
+   "id": "990A",
+   "title": "Commentary Boxes",
+   "url": "https://codeforces.com/problemset/problem/990/A",
+   "rating": "1000",
+   "trains": "Use n mod m to compare building up with taking away",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1100A",
+   "title": "Roman and Browser",
+   "url": "https://codeforces.com/problemset/problem/1100/A",
+   "rating": "1000",
+   "trains": "Try every remainder class modulo k and keep the best",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1153A",
+   "title": "Serval and Bus",
+   "url": "https://codeforces.com/problemset/problem/1153/A",
+   "rating": "1000",
+   "trains": "First arrival at or after t, by ceiling division",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "816A",
+   "title": "Karen and Morning",
+   "url": "https://codeforces.com/problemset/problem/816/A",
+   "rating": "1000",
+   "trains": "Step a clock minute by minute, with wrap-around by remainder",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "Codeforces",
+   "id": "13A",
+   "title": "Numbers",
+   "url": "https://codeforces.com/problemset/problem/13/A",
+   "rating": "1000",
+   "trains": "Digits of a number in many bases by % and /, then reduce by gcd",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "90A",
+   "title": "Cableway",
+   "url": "https://codeforces.com/problemset/problem/90/A",
+   "rating": "1000",
+   "trains": "Ceiling division for each group, then the latest arrival",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "299A",
+   "title": "Ksusha and Array",
+   "url": "https://codeforces.com/problemset/problem/299/A",
+   "rating": "1000",
+   "trains": "The array gcd, and a check that it is present",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "831A",
+   "title": "Unimodal Array",
+   "url": "https://codeforces.com/problemset/problem/831/A",
+   "rating": "1000",
+   "trains": "Track a phase that can only move forward",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "887A",
+   "title": "Div. 64",
+   "url": "https://codeforces.com/problemset/problem/887/A",
+   "rating": "1000",
+   "trains": "Divisibility by 64 read from the binary digits",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1023B",
+   "title": "Pair of Toys",
+   "url": "https://codeforces.com/problemset/problem/1023/B",
+   "rating": "1000",
+   "trains": "Count values in the overlap of two ranges, with long long",
+   "source": "code-read bank"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1084A",
+   "title": "The Fair Nut and Elevator",
+   "url": "https://codeforces.com/problemset/problem/1084/A",
+   "rating": "1000",
+   "trains": "Fix one floor, sum the cost, try every floor",
+   "source": "code-read bank"
+  }
+ ]
+}

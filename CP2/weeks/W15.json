@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 15,
+ "topic": "Backtracking and enumeration; mock interviews; final contest",
+ "band": "1300-1400",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1902C",
+   "title": "Insert and Equalize",
+   "url": "https://codeforces.com/problemset/problem/1902/C",
+   "rating": "1300",
+   "trains": "tags: brute force, constructive algorithms, greedy, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1851D",
+   "title": "Prefix Permutation Sums",
+   "url": "https://codeforces.com/problemset/problem/1851/D",
+   "rating": "1300",
+   "trains": "tags: implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1914E1",
+   "title": "Game with Marbles (Easy Version)",
+   "url": "https://codeforces.com/problemset/problem/1914/E1",
+   "rating": "1400",
+   "trains": "tags: brute force, games, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 46",
+   "title": "Permutations",
+   "url": "https://leetcode.com/problems/permutations/",
+   "rating": "Medium",
+   "trains": "Build every order: choose, explore, undo, with a used array",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 39",
+   "title": "Combination Sum",
+   "url": "https://leetcode.com/problems/combination-sum/",
+   "rating": "Medium",
+   "trains": "Backtracking where a value may be used again; stop when the sum is too large",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1623",
+   "title": "CSES, Introductory Problems: Apple Division",
+   "url": "https://cses.fi/problemset/task/1623",
+   "rating": "Medium",
+   "trains": "Try every subset (2^n) and keep the best split",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1263C",
+   "title": "Everyone is a Winner!",
+   "url": "https://codeforces.com/problemset/problem/1263/C",
+   "rating": "1400",
+   "trains": "tags: binary search, math, meet-in-the-middle, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2127C",
+   "title": "Trip Shopping",
+   "url": "https://codeforces.com/problemset/problem/2127/C",
+   "rating": "1400",
+   "trains": "tags: games, greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "2132C2",
+   "title": "The Cunning Seller (hard version)",
+   "url": "https://codeforces.com/problemset/problem/2132/C2",
+   "rating": "1400",
+   "trains": "tags: binary search, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 131",
+   "title": "Palindrome Partitioning",
+   "url": "https://leetcode.com/problems/palindrome-partitioning/",
+   "rating": "Medium",
+   "trains": "Backtracking on cut points of a string, with a palindrome test",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 52",
+   "title": "N-Queens II",
+   "url": "https://leetcode.com/problems/n-queens-ii/",
+   "rating": "Hard",
+   "trains": "Place one queen per row; mark used columns and diagonals to prune",
+   "source": "leetcode_pool"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1628",
+   "title": "CSES, Advanced Techniques: Meet in the Middle",
+   "url": "https://cses.fi/problemset/task/1628",
+   "rating": "Hard",
+   "trains": "Split 40 items into two halves, list the sums of each half, then match them",
+   "source": "CSES problem set"
+  }
+ ]
+}

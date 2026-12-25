@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2422 · Week 09 — Graphs 1: representation, BFS, DFS · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/Algo-Lab/weeks/W09.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> / W09</div>
+<div class="weeknav"><a href="W08.html">← Week 8</a><a href="../contests/C09.html">Thursday contest 9</a><a href="../Task_List.html">Task list</a><a href="W10.html">Week 10 →</a></div>
+<main>
+<h1>CSE-2422 · Week 09 — Graphs 1: representation, BFS, DFS</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can read a graph into an adjacency list.<br>
+They can run BFS and DFS from a blank file.<br>
+They can find shortest distances in an unweighted graph and count connected components.</p>
+<h2>2 · In class (2 hours)</h2>
+<p>Draw this social network on the board. It stays there all class.</p>
+<p>People: 1 Arif, 2 Farhan, 3 Emon, 4 Gias, 5 Sakib, 6 Nabil, 7 Rafi, 8 Tanvir.</p>
+<p>Friendships: <code class="notranslate">1-2 1-3 2-3 2-4 3-4 3-6 4-5 5-7 6-7 7-8</code></p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Min</th>
+<th>What the teacher shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>A person is a node. A friendship is an edge. Edges go both ways here. Matrix or list? 8 people need 64 cells. A million people need too many, so use a list.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Idea 1: <strong>friend list and mutual friends.</strong></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Idea 2: <strong>friend suggestion.</strong> A friend of my friend who is not yet my friend.</td>
+</tr>
+<tr>
+<td>25</td>
+<td>Idea 3: <strong>levels of connection</strong> (1st, 2nd, 3rd), like LinkedIn. This is BFS.</td>
+</tr>
+<tr>
+<td>15</td>
+<td>DFS: recursion first, then the same with a stack. Count components.</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Class task.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read the graph once and use it for all three ideas.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">#<span class="pl-k">include</span> <span class="pl-s"><span class="pl-pds">&lt;</span>bits/stdc++.h<span class="pl-pds">&gt;</span></span>
+<span class="pl-k">using</span> <span class="pl-k">namespace</span> <span class="pl-en">std</span><span class="pl-k">;</span>
+
+<span class="pl-k">int</span> <span class="pl-en">main</span>() {
+    <span class="pl-k">int</span> n, m;
+    cin &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-c1">g</span>(n + <span class="pl-c1">1</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; m; i++) {
+        <span class="pl-k">int</span> u, v;
+        cin &gt;&gt; u &gt;&gt; v;
+        g[u].<span class="pl-c1">push_back</span>(v);
+        g[v].<span class="pl-c1">push_back</span>(u);
+    }</pre></div>
+<p><strong>Idea 1.</strong> The friend list of <code class="notranslate">u</code> is <code class="notranslate">g[u]</code>. For the mutual friends of <code class="notranslate">a</code> and <code class="notranslate">b</code>, mark the friends of <code class="notranslate">a</code>, then walk the friends of <code class="notranslate">b</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">bool</span>&gt; <span class="pl-en">isFriend</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">false</span>);
+<span class="pl-k">for</span> (<span class="pl-k">int</span> x : g[a]) isFriend[x] = <span class="pl-c1">true</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> x : g[b])
+    <span class="pl-k">if</span> (isFriend[x]) cout &lt;&lt; x &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;</pre></div>
+<p>On the board: mutual friends of Arif and Gias are Farhan and Emon.</p>
+<p><strong>Idea 2.</strong> Walk two steps from <code class="notranslate">u</code>. Count how many mutual friends each new person has.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">mutual</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">0</span>);
+vector&lt;<span class="pl-k">bool</span>&gt; <span class="pl-en">isFriend</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">false</span>);
+<span class="pl-k">for</span> (<span class="pl-k">int</span> f : g[u]) isFriend[f] = <span class="pl-c1">true</span>;
+<span class="pl-k">for</span> (<span class="pl-k">int</span> f : g[u])
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : g[f])
+        <span class="pl-k">if</span> (x != u &amp;&amp; !isFriend[x]) mutual[x]++;</pre></div>
+<p>On the board: suggest Gias to Arif (2 mutual friends), then Nabil (1).</p>
+<p><strong>Idea 3.</strong> Put yourself in a queue. Take a person out, put their unseen friends in.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">dist</span>(n + <span class="pl-c1">1</span>, -<span class="pl-c1">1</span>);
+queue&lt;<span class="pl-k">int</span>&gt; q;
+dist[s] = <span class="pl-c1">0</span>;
+q.push(s);
+<span class="pl-k">while</span> (!q.empty()) {
+    <span class="pl-k">int</span> u = q.<span class="pl-c1">front</span>();
+    q.<span class="pl-c1">pop</span>();
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> v : g[u]) {
+        <span class="pl-k">if</span> (dist[v] == -<span class="pl-c1">1</span>) {
+            dist[v] = dist[u] + <span class="pl-c1">1</span>;
+            q.<span class="pl-c1">push</span>(v);
+        }
+    }
+}</pre></div>
+<p>From Arif: level 1 = Farhan, Emon. Level 2 = Gias, Nabil. Level 3 = Sakib, Rafi. Level 4 = Tanvir.</p>
+<p><strong>DFS.</strong> Each new DFS call from the main loop is a new component.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">dfs</span>(<span class="pl-k">int</span> u, vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt;&amp; g, vector&lt;<span class="pl-k">bool</span>&gt;&amp; seen) {
+    seen[u] = <span class="pl-c1">true</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> v : g[u])
+        <span class="pl-k">if</span> (!seen[v]) <span class="pl-c1">dfs</span>(v, g, seen);
+}</pre></div>
+<h2>3 · Class task</h2>
+<p>Input: <code class="notranslate">n m</code>, then <code class="notranslate">m</code> edges, then a source <code class="notranslate">s</code>.</p>
+<p>Print:</p>
+<ol>
+<li>the BFS order from <code class="notranslate">s</code> and the distance to every vertex (-1 if not reachable),</li>
+<li>the DFS order from <code class="notranslate">s</code>,</li>
+<li>the number of connected components.</li>
+</ol>
+<p><strong>Done means:</strong> the output is right on the class network and on a second graph with 2 components given by the teacher. The graph is stored as a list, not a matrix. The visited check is right.</p>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C09.md.</p>
+<h2>5 · Home task list</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1433/D" rel="nofollow">1433D Districts Connection</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, dfs and similar (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1327/B" rel="nofollow">1327B Princesses and Princes</a></td>
+<td>1200</td>
+<td>tags: brute force, graphs, greedy (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/find-if-path-exists-in-graph/" rel="nofollow">LC 1971 Find if Path Exists in Graph</a></td>
+<td>Easy</td>
+<td>One traversal from the source. Start here.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/number-of-islands/" rel="nofollow">LC 200 Number of Islands</a></td>
+<td>Medium</td>
+<td>BFS or DFS on a grid; count components</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1667" rel="nofollow">CSES 1667 Message Route</a></td>
+<td>Easy</td>
+<td>BFS shortest path, then print the path using parents</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W09-T1 Adjacency list, BFS and DFS</td>
+<td>own</td>
+<td>Print BFS order, distances and DFS order from a blank file</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>AL-W09-T2 Count connected components</td>
+<td>own</td>
+<td>Loop over all vertices and start a traversal at each unseen one</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/292/B" rel="nofollow">292B Network Topology</a></td>
+<td>1200</td>
+<td>tags: graphs, implementation (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1428/B" rel="nofollow">1428B Belted Rooms</a></td>
+<td>1200</td>
+<td>tags: graphs, implementation (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1559/C" rel="nofollow">1559C Mocha and Hiking</a></td>
+<td>1200</td>
+<td>tags: constructive algorithms, graphs (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/max-area-of-island/" rel="nofollow">LC 695 Max Area of Island</a></td>
+<td>Medium</td>
+<td>The same traversal, now returning a size</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1668" rel="nofollow">CSES 1668 Building Teams</a></td>
+<td>Medium</td>
+<td>Split a graph into two groups (two colours)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>AL-W09-T3 Friend suggestions</td>
+<td>own</td>
+<td>For one person, list friends of friends who are not friends, most mutual friends first</td>
+</tr>
+</tbody>
+</table></div>
+<h2>6 · Checkpoint</h2>
+<ul>
+<li>I can read a graph into an adjacency list.</li>
+<li>I can write BFS from a blank file and print distances.</li>
+<li>I can write DFS with recursion and with a stack.</li>
+<li>I can count connected components.</li>
+<li>I can say why BFS gives the shortest path only when edges have no weight.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<ul>
+<li>Common mistake: adding only <code class="notranslate">u -&gt; v</code> in an undirected graph.</li>
+<li>Common mistake: marking a vertex as seen when it leaves the queue. Mark it when it enters.</li>
+<li>Common mistake: vertices numbered from 1 but arrays of size <code class="notranslate">n</code>.</li>
+<li>Deep recursion can crash on some local machines with very long chains. Show the stack version.</li>
+<li>Grids (LC 200, LC 695): each cell is a node, its 4 neighbours are the edges. Check the border first.</li>
+<li>If time is short: skip the stack version of DFS in class. Keep friend list, mutual friends and BFS.</li>
+<li>The ladder problems are chosen by tags only. Their topics are not checked. Read them before helping.</li>
+</ul>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

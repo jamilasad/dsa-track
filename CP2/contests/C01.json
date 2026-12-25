@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 1,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1846E1",
+   "title": "Rudolf and Snowflakes (simple version)",
+   "url": "https://codeforces.com/problemset/problem/1846/E1",
+   "rating": "1300",
+   "trains": "tags: brute force, implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1335D",
+   "title": "Anti-Sudoku",
+   "url": "https://codeforces.com/problemset/problem/1335/D",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1993C",
+   "title": "Light Switches",
+   "url": "https://codeforces.com/problemset/problem/1993/C",
+   "rating": "1400",
+   "trains": "tags: implementation, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "D",
+   "id": "1983C",
+   "title": "Have Your Cake and Eat It Too",
+   "url": "https://codeforces.com/problemset/problem/1983/C",
+   "rating": "1400",
+   "trains": "tags: binary search, brute force, greedy, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

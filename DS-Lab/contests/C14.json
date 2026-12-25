@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 14,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1787B",
+   "title": "Number Factorization",
+   "url": "https://codeforces.com/problemset/problem/1787/B",
+   "rating": "1100",
+   "trains": "tags: greedy, math, number theory (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "488A",
+   "title": "Giga Tower",
+   "url": "https://codeforces.com/problemset/problem/488/A",
+   "rating": "1100",
+   "trains": "tags: brute force (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1884B",
+   "title": "Haunted House",
+   "url": "https://codeforces.com/problemset/problem/1884/B",
+   "rating": "1100",
+   "trains": "tags: binary search, greedy, math, two pointers (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

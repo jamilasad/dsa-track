@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 1,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "151A",
+   "title": "Soft Drinking",
+   "url": "https://codeforces.com/problemset/problem/151/A",
+   "rating": "800",
+   "trains": "Take the smallest of several limits",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "431A",
+   "title": "Black Square",
+   "url": "https://codeforces.com/problemset/problem/431/A",
+   "rating": "800",
+   "trains": "Add up a total while reading a string",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "1003A",
+   "title": "Polycarp's Pockets",
+   "url": "https://codeforces.com/problemset/problem/1003/A",
+   "rating": "800",
+   "trains": "Count equal values",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "1196A",
+   "title": "Three Piles of Candies",
+   "url": "https://codeforces.com/problemset/problem/1196/A",
+   "rating": "800",
+   "trains": "Large numbers and integer division",
+   "source": "code-read bank"
+  }
+ ]
+}

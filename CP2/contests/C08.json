@@ -1,0 +1,42 @@
+{
+ "course": "CP2",
+ "week": 8,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "CP2-mid-A",
+   "title": "Mid problem A, held back",
+   "url": "",
+   "rating": "1300",
+   "trains": "exam problem",
+   "source": "held back"
+  },
+  {
+   "slot": "B",
+   "id": "CP2-mid-B",
+   "title": "Mid problem B, held back",
+   "url": "",
+   "rating": "1300",
+   "trains": "exam problem",
+   "source": "held back"
+  },
+  {
+   "slot": "C",
+   "id": "CP2-mid-C",
+   "title": "Mid problem C, held back",
+   "url": "",
+   "rating": "1400",
+   "trains": "exam problem",
+   "source": "held back"
+  },
+  {
+   "slot": "D",
+   "id": "CP2-mid-D",
+   "title": "Mid problem D, held back",
+   "url": "",
+   "rating": "1500",
+   "trains": "exam problem",
+   "source": "held back"
+  }
+ ]
+}

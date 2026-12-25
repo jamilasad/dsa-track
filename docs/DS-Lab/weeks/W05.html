@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2322 · Week 05 — Linked list 1: pointers, nodes, traversal, search · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/DS-Lab/weeks/W05.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> / W05</div>
+<div class="weeknav"><a href="W04.html">← Week 4</a><a href="../contests/C05.html">Thursday contest 5</a><a href="../Task_List.html">Task list</a><a href="W06.html">Week 6 →</a></div>
+<main>
+<h1>CSE-2322 · Week 05 — Linked list 1: pointers, nodes, traversal, search</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can write a <code class="notranslate">Node</code> and build a list of <code class="notranslate">n</code> values with <code class="notranslate">new</code>.<br>
+They can walk the list from <code class="notranslate">head</code> to <code class="notranslate">nullptr</code> without losing <code class="notranslate">head</code>.<br>
+They can search, count and find the largest value with one walk.<br>
+They can draw the list on paper after every line of code.</p>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Ask: "An array of 5 is full. We need a sixth value. What must we do?" Collect answers.</td>
+</tr>
+<tr>
+<td>10–25</td>
+<td>Idea 1: address and value</td>
+</tr>
+<tr>
+<td>25–40</td>
+<td>Idea 2: the node and the arrow</td>
+</tr>
+<tr>
+<td>40–60</td>
+<td>Idea 3: the walk, and search</td>
+</tr>
+<tr>
+<td>60–110</td>
+<td>Class task. The teacher marks at the desk.</td>
+</tr>
+<tr>
+<td>110–120</td>
+<td>Two students draw their list on the board. Read out the home list.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — address and value.</strong> A pointer is a variable that holds an address.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">int</span> a = <span class="pl-c1">10</span>;
+<span class="pl-k">int</span>* p = &amp;a;            <span class="pl-c"><span class="pl-c">//</span> p holds the address of a</span>
+cout &lt;&lt; *p &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;     <span class="pl-c"><span class="pl-c">//</span> 10: go to that address and read</span>
+*p = <span class="pl-c1">25</span>;                <span class="pl-c"><span class="pl-c">//</span> write at that address</span>
+cout &lt;&lt; a &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;      <span class="pl-c"><span class="pl-c">//</span> 25</span></pre></div>
+<p>Ask before running: "What does the last line print?"</p>
+<p><strong>Idea 2 — the node and the arrow.</strong> A node holds one value and the address of the next node. <code class="notranslate">p-&gt;data</code> means <code class="notranslate">(*p).data</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">struct</span> <span class="pl-en">Node</span> {
+    <span class="pl-k">int</span> data;
+    Node* next;
+};
+
+Node* head = <span class="pl-k">new</span> Node{<span class="pl-c1">10</span>, <span class="pl-c1">nullptr</span>};
+head-&gt;next = <span class="pl-k">new</span> Node{<span class="pl-c1">20</span>, <span class="pl-c1">nullptr</span>};
+head-&gt;next-&gt;next = <span class="pl-k">new</span> Node{<span class="pl-c1">30</span>, <span class="pl-c1">nullptr</span>};</pre></div>
+<p>Draw three boxes. Write a made-up address on each box. Show that <code class="notranslate">next</code> holds the address of the following box.</p>
+<p><strong>Idea 3 — the walk, and search.</strong> Start at <code class="notranslate">head</code>. Stop at <code class="notranslate">nullptr</code>. Move a second pointer, never <code class="notranslate">head</code>.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate"><span class="pl-k">void</span> <span class="pl-en">display</span>(Node* head) {
+    Node* cur = head;
+    <span class="pl-k">while</span> (cur != <span class="pl-c1">nullptr</span>) {
+        cout &lt;&lt; cur-&gt;<span class="pl-smi">data</span> &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span> <span class="pl-pds">"</span></span>;
+        cur = cur-&gt;<span class="pl-smi">next</span>;
+    }
+    cout &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;
+}
+
+<span class="pl-k">int</span> <span class="pl-en">search</span>(Node* head, <span class="pl-k">int</span> key) {   <span class="pl-c"><span class="pl-c">//</span> position from 1, or -1</span>
+    <span class="pl-k">int</span> pos = <span class="pl-c1">1</span>;
+    Node* cur = head;
+    <span class="pl-k">while</span> (cur != <span class="pl-c1">nullptr</span>) {
+        <span class="pl-k">if</span> (cur-&gt;<span class="pl-smi">data</span> == key) <span class="pl-k">return</span> pos;
+        cur = cur-&gt;<span class="pl-smi">next</span>;
+        pos++;
+    }
+    <span class="pl-k">return</span> -<span class="pl-c1">1</span>;
+}</pre></div>
+<p>Ask: "How many steps to reach the 100th value in an array? In a list?" The array needs 1 step. The list needs 99 moves. So reading by position is O(1) in an array and O(n) in a list.</p>
+<h2>3 · Class task</h2>
+<p><strong>Build, show and search a list.</strong></p>
+<p>Read <code class="notranslate">n</code>, then <code class="notranslate">n</code> integers. Put them in a linked list in the same order. Then print:</p>
+<ol>
+<li>the list,</li>
+<li>the number of nodes, found by a walk,</li>
+<li>the position of a value <code class="notranslate">x</code> that is read last, or <code class="notranslate">-1</code>.</li>
+</ol>
+<pre class="notranslate"><code class="notranslate">Input            Output
+5                7 3 9 3 1
+7 3 9 3 1        5
+9                3
+</code></pre>
+<p>To add at the end, walk to the last node each time. This is slow, and that is fine this week.</p>
+<p><strong>Done means:</strong></p>
+<ul>
+<li>All three outputs are right on the sample.</li>
+<li><code class="notranslate">n = 0</code> prints an empty line, then <code class="notranslate">0</code>, then <code class="notranslate">-1</code>. It does not crash.</li>
+<li><code class="notranslate">x</code> in the first node and <code class="notranslate">x</code> in the last node are both found.</li>
+<li>No array or <code class="notranslate">vector</code> holds the values.</li>
+<li>The student can point at any line and draw the list after it.</li>
+</ul>
+<h2>4 · Thursday contest</h2>
+<p>See contests/C05.md.</p>
+<h2>5 · Home task list</h2>
+<p>Core is 7 home problems plus the 3 contest problems. Extra is 6.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/363/B" rel="nofollow">363B · Fence</a></td>
+<td>1100</td>
+<td>tags: brute force, dp (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/467/B" rel="nofollow">467B · Fedor and New Game</a></td>
+<td>1100</td>
+<td>tags: bitmasks, brute force, constructive algorithms, implementation (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/middle-of-the-linked-list/" rel="nofollow">LC 876 · Middle of the Linked List</a></td>
+<td>Easy</td>
+<td>Slow and fast pointers; the middle in one walk</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/linked-list-cycle/" rel="nofollow">LC 141 · Linked List Cycle</a></td>
+<td>Easy</td>
+<td>Slow and fast pointers; compare addresses, not values</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W05-T1 · List toolkit</td>
+<td>own</td>
+<td>Build a list with new; length, sum, largest, count and k-th value by one walk each</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W05-T2 · Draw the pointers</td>
+<td>own</td>
+<td>Trace pointer lines by drawing the list</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Core</td>
+<td>own</td>
+<td>DS-W05-T3 · Is the list sorted?</td>
+<td>own</td>
+<td>Compare neighbours safely; stop a search early in a sorted list</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/405/B" rel="nofollow">405B · Domino Effect</a></td>
+<td>1100</td>
+<td>Cut the string at the pushed dominoes and classify each gap by its two boundary letters (.., R.., ..L, R..L) — the R..L case is decided by parity alone.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1324/B" rel="nofollow">1324B · Yet Another Palindrome Problem</a></td>
+<td>1100</td>
+<td>tags: brute force, strings (not checked)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1703/D" rel="nofollow">1703D · Double Strings</a></td>
+<td>1100</td>
+<td>tags: brute force, data structures, strings (not checked)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/remove-duplicates-from-sorted-list/" rel="nofollow">LC 83 · Remove Duplicates from Sorted List</a></td>
+<td>Easy</td>
+<td>Walk a sorted list and skip equal neighbours</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/intersection-of-two-linked-lists/" rel="nofollow">LC 160 · Intersection of Two Linked Lists</a></td>
+<td>Easy</td>
+<td>Walk two lists together after removing the length difference</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Extra</td>
+<td>own</td>
+<td>DS-W05-T4 · A list of records</td>
+<td>own</td>
+<td>A node with several fields; search by a key; keep the best so far</td>
+</tr>
+</tbody>
+</table></div>
+<h3>The own tasks</h3>
+<p><strong>DS-W05-T1 · List toolkit.</strong> Start from an empty file. Do not copy the class task. Build the list from <code class="notranslate">n</code> values. Then write one function for each: <code class="notranslate">length</code>, <code class="notranslate">sum</code>, <code class="notranslate">largest</code>, <code class="notranslate">countOf(x)</code> and <code class="notranslate">valueAt(k)</code>. <code class="notranslate">valueAt(k)</code> counts from 1 and returns <code class="notranslate">-1</code> if there is no such node.<br>
+Test: <code class="notranslate">4 8 4 2</code> gives length 4, sum 18, largest 8, <code class="notranslate">countOf(4)</code> = 2, <code class="notranslate">valueAt(3)</code> = 4, <code class="notranslate">valueAt(9)</code> = -1.<br>
+Done: every function uses one walk, and <code class="notranslate">head</code> never moves. For an empty list, print "empty" instead of the largest value.</p>
+<p><strong>DS-W05-T2 · Draw the pointers.</strong> This is a task for pen and paper. The list is <code class="notranslate">10 → 20 → 30 → 40</code>. Start with <code class="notranslate">p = head</code>. Draw the list after each line:</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">p = p-&gt;next;
+p-&gt;data = <span class="pl-c1">25</span>;
+Node* q = p-&gt;next;
+p-&gt;next = q-&gt;next;
+q = head;</pre></div>
+<p>Then answer: What does <code class="notranslate">display(head)</code> print? Which node can no longer be reached from <code class="notranslate">head</code>?<br>
+Check your answer by running the code. Done: five drawings, two answers, and a photo or page to show on Sunday.</p>
+<p><strong>DS-W05-T3 · Is the list sorted?</strong> Read a list. Print <code class="notranslate">YES</code> if no value is smaller than the value before it, else <code class="notranslate">NO</code>. Then write a search for a sorted list that stops as soon as it passes the place where <code class="notranslate">x</code> would be. Print how many nodes it looked at.<br>
+Test: <code class="notranslate">2 5 5 9 14</code> is <code class="notranslate">YES</code>. Searching for 6 looks at 4 nodes and says not found.<br>
+Done: lists of 0 and 1 nodes print <code class="notranslate">YES</code>. The code never reads <code class="notranslate">cur-&gt;next-&gt;data</code> when <code class="notranslate">cur-&gt;next</code> is <code class="notranslate">nullptr</code>.</p>
+<p><strong>DS-W05-T4 · A list of records (extra).</strong> Make a node with <code class="notranslate">id</code>, <code class="notranslate">marks</code> and <code class="notranslate">next</code>. Read <code class="notranslate">n</code> records and keep them in input order. Answer <code class="notranslate">q</code> questions: given an <code class="notranslate">id</code>, print the marks or <code class="notranslate">NOT FOUND</code>. At the end print the <code class="notranslate">id</code> with the highest marks. If two are equal, print the first one.<br>
+Done: right answers with <code class="notranslate">n = 0</code>, with an <code class="notranslate">id</code> that is missing, and with a tie.</p>
+<h3>Hints for the LeetCode problems</h3>
+<ul>
+<li><strong>LC 876:</strong> use two pointers. One moves one step, the other moves two. Where is the slow one when the fast one reaches the end?</li>
+<li><strong>LC 141:</strong> use the same two pointers. If there is a loop, the fast one meets the slow one. Compare addresses, not values.</li>
+<li><strong>LC 83:</strong> the list is sorted, so equal values are neighbours. Stay on the node while the next value is the same. This is a first look at next week's delete.</li>
+<li><strong>LC 160:</strong> find both lengths first. Move ahead in the longer list by the difference. Then walk both together.</li>
+</ul>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say what <code class="notranslate">p</code>, <code class="notranslate">*p</code>, <code class="notranslate">&amp;a</code> and <code class="notranslate">p-&gt;next</code> mean.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can build a list of <code class="notranslate">n</code> nodes from an empty file in 15 minutes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write the walk, and it works on an empty list.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why reading the k-th value is O(n) in a list.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can find the middle node in one walk.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Moving <code class="notranslate">head</code> in the walk. The list is then lost. Ask: "Who holds the first address now?"</li>
+<li>Writing <code class="notranslate">while (cur-&gt;next != nullptr)</code> for <code class="notranslate">display</code>. It misses the last node, and it crashes on an empty list.</li>
+<li>Making a node as a local variable in a function and keeping its address. The node is gone when the function ends. Use <code class="notranslate">new</code>.</li>
+<li>Leaving <code class="notranslate">next</code> unset. The walk then runs into a random address.</li>
+<li>Comparing <code class="notranslate">cur-&gt;data</code> in LC 141 or LC 160. Those two problems ask about the same node, not the same value.</li>
+</ul>
+<p><strong>What to watch.</strong> Ask for the drawing first when a student is stuck. Most errors are visible in the drawing.</p>
+<p><strong>The ladder rows.</strong> Only 405B has a checked technique. The other four show Codeforces tags only. Read the problem before you give a hint.</p>
+<p><strong>If time is short.</strong> Cut the first question and the closing drawings. Do not cut Idea 3 or the class task. Output 3 of the class task can go home.</p>
+<p><strong>Next week.</strong> Viva round 1 is in week 6. Tell students today. Each student must bring their own week 5 class task and be able to explain every line.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

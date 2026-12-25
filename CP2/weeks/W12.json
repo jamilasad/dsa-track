@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 12,
+ "topic": "DP 1: one-dimensional patterns, knapsack, LIS",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1420C1",
+   "title": "Pokémon Army (easy version)",
+   "url": "https://codeforces.com/problemset/problem/1420/C1",
+   "rating": "1300",
+   "trains": "tags: constructive algorithms, dp, greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1618D",
+   "title": "Array and Operations",
+   "url": "https://codeforces.com/problemset/problem/1618/D",
+   "rating": "1300",
+   "trains": "tags: dp, greedy, math (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "987C",
+   "title": "Three displays",
+   "url": "https://codeforces.com/problemset/problem/987/C",
+   "rating": "1400",
+   "trains": "tags: brute force, dp, implementation (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 213",
+   "title": "House Robber II",
+   "url": "https://leetcode.com/problems/house-robber-ii/",
+   "rating": "Medium",
+   "trains": "Take or skip on a circle: solve two lines and take the better",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 518",
+   "title": "Coin Change II",
+   "url": "https://leetcode.com/problems/coin-change-ii/",
+   "rating": "Medium",
+   "trains": "Unbounded knapsack that counts combinations: coins in the outer loop",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1145",
+   "title": "Increasing Subsequence (CSES, Dynamic Programming)",
+   "url": "https://cses.fi/problemset/task/1145",
+   "rating": "Medium",
+   "trains": "LIS in O(n log n) with lower_bound",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1272D",
+   "title": "Remove One Element",
+   "url": "https://codeforces.com/problemset/problem/1272/D",
+   "rating": "1500",
+   "trains": "tags: brute force, dp (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1842C",
+   "title": "Tenzing and Balls",
+   "url": "https://codeforces.com/problemset/problem/1842/C",
+   "rating": "1500",
+   "trains": "tags: dp (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1741E",
+   "title": "Sending a Sequence Over the Network",
+   "url": "https://codeforces.com/problemset/problem/1741/E",
+   "rating": "1600",
+   "trains": "tags: dp (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 368",
+   "title": "Largest Divisible Subset",
+   "url": "https://leetcode.com/problems/largest-divisible-subset/",
+   "rating": "Medium",
+   "trains": "LIS-shaped DP after sorting, with a parent array to rebuild the answer",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 312",
+   "title": "Burst Balloons",
+   "url": "https://leetcode.com/problems/burst-balloons/",
+   "rating": "Hard",
+   "trains": "Interval DP: choose the balloon that bursts last",
+   "source": "named in the course frame"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1158",
+   "title": "Book Shop (CSES, Dynamic Programming)",
+   "url": "https://cses.fi/problemset/task/1158",
+   "rating": "Medium",
+   "trains": "0/1 knapsack in one array, budget loop going down",
+   "source": "CSES problem set"
+  }
+ ]
+}

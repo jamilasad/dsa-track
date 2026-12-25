@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSE-2430 · Week 10 — Union-find; offline queries read backwards · DSA Track</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="../../index.html">DSA Track</a><nav><a href="../../CP1/00_Course_Plan.html">CP1</a> <a href="../../DS-Lab/00_Course_Plan.html">DS Lab</a> <a href="../../Algo-Lab/00_Course_Plan.html">Algorithms Lab</a> <a href="../../CP2/00_Course_Plan.html">CP2</a> <a href="../../REVIEW_NOTES.html">Review notes</a></nav><a class="src" href="https://github.com/jamilasad/dsa-track/blob/main/CP2/weeks/W10.md">Source on GitHub</a></header>
+<div class="crumbs"><a href="../../index.html">Dashboard</a> / <a href="../../CP2/00_Course_Plan.html">CP2</a> / W10</div>
+<div class="weeknav"><a href="W09.html">← Week 9</a><a href="../contests/C10.html">Thursday contest 10</a><a href="../Task_List.html">Task list</a><a href="W11.html">Week 11 →</a></div>
+<main>
+<h1>CSE-2430 · Week 10 — Union-find; offline queries read backwards</h1>
+<h2>1 · Goal of the week</h2>
+<p>By Sunday a student can:</p>
+<ul>
+<li>write union-find from a blank file in about 5 minutes</li>
+<li>keep one extra fact for each group, such as its size</li>
+<li>add edges in sorted order and stop when two nodes are joined</li>
+<li>turn "remove, then ask" into "add, then ask" by reading the input backwards</li>
+</ul>
+<h2>2 · In class (2 hours)</h2>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Minutes</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–10</td>
+<td>Warm-up: 5 nodes on the board. Join them by hand and draw the parent arrows</td>
+</tr>
+<tr>
+<td>10–30</td>
+<td>Idea 1: union-find with a size</td>
+</tr>
+<tr>
+<td>30–50</td>
+<td>Idea 2: add edges in sorted order</td>
+</tr>
+<tr>
+<td>50–75</td>
+<td>Idea 3: read the queries backwards</td>
+</tr>
+<tr>
+<td>75–115</td>
+<td>Class task</td>
+</tr>
+<tr>
+<td>115–120</td>
+<td>Show the home list. Remind students about Thursday</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Idea 1 — Union-find with a size (20 min).</strong> Each group has one leader. <code class="notranslate">find(x)</code> gives the leader of <code class="notranslate">x</code>. <code class="notranslate">unite(a, b)</code> joins two groups.</p>
+<p>Ask first: "BFS can also find groups. Why do we need something new?" BFS is good when the graph does not change. If edges arrive one by one, a new BFS after each edge is too slow. Union-find updates the groups quickly.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">vector&lt;<span class="pl-k">int</span>&gt; parent, sz;
+
+<span class="pl-k">int</span> <span class="pl-en">find</span>(<span class="pl-k">int</span> x) {
+    <span class="pl-k">while</span> (parent[x] != x) {
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+    }
+    <span class="pl-k">return</span> x;
+}
+
+<span class="pl-k">bool</span> <span class="pl-en">unite</span>(<span class="pl-k">int</span> a, <span class="pl-k">int</span> b) {
+    a = <span class="pl-c1">find</span>(a);
+    b = <span class="pl-c1">find</span>(b);
+    <span class="pl-k">if</span> (a == b) <span class="pl-k">return</span> <span class="pl-c1">false</span>;
+    <span class="pl-k">if</span> (sz[a] &lt; sz[b]) <span class="pl-c1">swap</span>(a, b);
+    parent[b] = a;
+    sz[a] += sz[b];
+    <span class="pl-k">return</span> <span class="pl-c1">true</span>;
+}</pre></div>
+<p>Before using it, set <code class="notranslate">parent[i] = i</code> and <code class="notranslate">sz[i] = 1</code> for every node.</p>
+<p>Three points to say aloud:</p>
+<ol>
+<li><code class="notranslate">sz</code> is correct only at the leader. Always read <code class="notranslate">sz[find(x)]</code>, never <code class="notranslate">sz[x]</code>.</li>
+<li><code class="notranslate">unite</code> returns <code class="notranslate">false</code> when the two nodes were already together. That edge is a spare edge: it closes a cycle.</li>
+<li>Start with <code class="notranslate">groups = n</code>. Take away 1 each time <code class="notranslate">unite</code> returns <code class="notranslate">true</code>.</li>
+</ol>
+<p><strong>Idea 2 — Add edges in sorted order (20 min).</strong> Example: <code class="notranslate">n</code> towns and <code class="notranslate">m</code> roads. Each road has a height you must be able to climb. Find the smallest climbing power that lets you go from town 1 to town n.</p>
+<p>Ask first: "If power 5 is enough, is power 6 enough?" Yes. So add the roads from the lowest to the highest. Stop at the first moment when 1 and n are joined.</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">    vector&lt;array&lt;<span class="pl-k">int</span>,<span class="pl-c1">3</span>&gt;&gt; <span class="pl-en">e</span>(m);
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;x : e) cin &gt;&gt; x[<span class="pl-c1">1</span>] &gt;&gt; x[<span class="pl-c1">2</span>] &gt;&gt; x[<span class="pl-c1">0</span>];
+    <span class="pl-en">sort</span>(e.begin(), e.end());
+    <span class="pl-k">int</span> ans = -<span class="pl-c1">1</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">auto</span> &amp;x : e) {
+        <span class="pl-c1">unite</span>(x[<span class="pl-c1">1</span>], x[<span class="pl-c1">2</span>]);
+        <span class="pl-k">if</span> (<span class="pl-c1">find</span>(<span class="pl-c1">1</span>) == <span class="pl-c1">find</span>(n)) {
+            ans = x[<span class="pl-c1">0</span>];
+            <span class="pl-k">break</span>;
+        }
+    }
+    cout &lt;&lt; ans &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>Trace 4 towns and the roads <code class="notranslate">1-2 (7)</code>, <code class="notranslate">2-4 (3)</code>, <code class="notranslate">1-3 (4)</code>, <code class="notranslate">3-4 (5)</code>, <code class="notranslate">2-3 (1)</code>. After the roads with 1, 3 and 4, towns 1 and 4 are joined. The answer is 4.</p>
+<p>Remind students that binary search on the answer (week 5) with BFS also solves this. Two ways to solve one problem is a good thing to say in an interview.</p>
+<p><strong>Idea 3 — Read the queries backwards (25 min).</strong> Example: a network has <code class="notranslate">m</code> cables. They are cut one by one. After each cut, print the size of the largest group.</p>
+<p>Ask first: "Can union-find split a group?" No. It can only join. So we change the order of time:</p>
+<ol>
+<li>Read <strong>all</strong> the cuts first. This is called <em>offline</em>: we know every query before we answer the first one.</li>
+<li>Join every cable that is never cut. This is the network at the end.</li>
+<li>Go from the last cut to the first. <strong>Write the answer, then put the cable back.</strong></li>
+<li>Print the answers in the normal order.</li>
+</ol>
+<div class="highlight highlight-source-c++"><pre class="notranslate">    <span class="pl-k">int</span> n, m, k;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; k;
+    parent.resize(n + <span class="pl-c1">1</span>);
+    sz.assign(n + <span class="pl-c1">1</span>, <span class="pl-c1">1</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) parent[i] = i;
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">u</span>(m + <span class="pl-c1">1</span>), v(m + <span class="pl-c1">1</span>), cut(k), ans(k);
+    vector&lt;<span class="pl-k">bool</span>&gt; <span class="pl-en">gone</span>(m + <span class="pl-c1">1</span>, <span class="pl-c1">false</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= m; i++) cin &gt;&gt; u[i] &gt;&gt; v[i];
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> &amp;x : cut) {
+        cin &gt;&gt; x;
+        gone[x] = <span class="pl-c1">true</span>;
+    }
+    <span class="pl-k">int</span> best = <span class="pl-c1">1</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= m; i++) {
+        <span class="pl-k">if</span> (gone[i]) <span class="pl-k">continue</span>;
+        <span class="pl-k">if</span> (<span class="pl-c1">unite</span>(u[i], v[i])) best = <span class="pl-c1">max</span>(best, sz[<span class="pl-c1">find</span>(u[i])]);
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = k - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">0</span>; i--) {
+        ans[i] = best;
+        <span class="pl-k">int</span> x = cut[i];
+        <span class="pl-k">if</span> (<span class="pl-c1">unite</span>(u[x], v[x])) best = <span class="pl-c1">max</span>(best, sz[<span class="pl-c1">find</span>(u[x])]);
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : ans) cout &lt;&lt; x &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p>Trace 5 nodes and the cables 1: <code class="notranslate">1-2</code>, 2: <code class="notranslate">2-3</code>, 3: <code class="notranslate">3-4</code>, 4: <code class="notranslate">4-5</code>, 5: <code class="notranslate">1-3</code>. Cut cables 3, 1, 2.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Step backwards</th>
+<th>Largest group now</th>
+<th>Saved as</th>
+<th>Then put back</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start: cables 4 and 5 are joined</td>
+<td>2</td>
+<td>answer after the 3rd cut</td>
+<td>cable 2</td>
+</tr>
+<tr>
+<td>next</td>
+<td>3</td>
+<td>answer after the 2nd cut</td>
+<td>cable 1</td>
+</tr>
+<tr>
+<td>next</td>
+<td>3</td>
+<td>answer after the 1st cut</td>
+<td>cable 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The output is <code class="notranslate">3 3 2</code>.</p>
+<p>The step students get wrong is the order in step 3. The answer after a cut must <strong>not</strong> include that cable. So save first, then join.</p>
+<h2>3 · Class task</h2>
+<p><strong>Servers going down.</strong> There are <code class="notranslate">n</code> servers and <code class="notranslate">m</code> links, both up to 2 × 10^5. Servers are switched off one by one. After each one, print the number of connected groups among the servers that are still on.</p>
+<p>Input: <code class="notranslate">n m k</code>, then <code class="notranslate">m</code> links, then <code class="notranslate">k</code> different servers in the order they are switched off.</p>
+<p>This is not the same as cutting cables. When a server comes back, it comes back with all its links. But a link counts only if <strong>both</strong> ends are on.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="notranslate">5 4 3</code>, links <code class="notranslate">1 2</code>, <code class="notranslate">2 3</code>, <code class="notranslate">3 4</code>, <code class="notranslate">4 5</code>, off <code class="notranslate">3 1 4</code></td>
+<td><code class="notranslate">2 2 2</code></td>
+</tr>
+<tr>
+<td><code class="notranslate">4 3 4</code>, links <code class="notranslate">1 2</code>, <code class="notranslate">1 3</code>, <code class="notranslate">1 4</code>, off <code class="notranslate">1 2 3 4</code></td>
+<td><code class="notranslate">3 2 1 0</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Done means:</strong> both tests are right, the program does not run a new BFS after each switch-off, and the student can say why it reads the list backwards. Time: 40 minutes. The student may keep their own <code class="notranslate">find</code> and <code class="notranslate">unite</code> from the start of class.</p>
+<h2>4 · Thursday contest</h2>
+<p>See <code class="notranslate">contests/C10.md</code>.</p>
+<h2>5 · Home task list</h2>
+<p>Do the Core rows first. Slots 1–6 are Core. Slots 7–12 are Extra.</p>
+<div class="tw"><table role="table">
+<thead>
+<tr>
+<th>#</th>
+<th>Tier</th>
+<th>Kind</th>
+<th>Problem</th>
+<th>Rating</th>
+<th>Trains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1638/C" rel="nofollow">1638C Inversion Graph</a></td>
+<td>1300</td>
+<td>tags: data structures, dsu, graphs, math (not checked)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1167/C" rel="nofollow">1167C News Distribution</a></td>
+<td>1400</td>
+<td>tags: dfs and similar, dsu, graphs (not checked)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Core</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1559/D1" rel="nofollow">1559D1 Mocha and Diana (Easy Version)</a></td>
+<td>1400</td>
+<td>tags: brute force, constructive algorithms, dsu, graphs, greedy, trees (not checked)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/number-of-provinces/" rel="nofollow">LC 547 Number of Provinces</a></td>
+<td>Medium</td>
+<td>Count the groups: start at n, take away 1 for each real union</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Core</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/number-of-operations-to-make-network-connected/" rel="nofollow">LC 1319 Number of Operations to Make Network Connected</a></td>
+<td>Medium</td>
+<td>Count the groups and the spare cables</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Core</td>
+<td>topic</td>
+<td><a href="https://cses.fi/problemset/task/1677" rel="nofollow">CSES 1677 Network Breakdown</a></td>
+<td>Medium</td>
+<td>Edges are removed one by one. Read them backwards and count the groups</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/977/E" rel="nofollow">977E Cyclic Components</a></td>
+<td>1500</td>
+<td>Look at each connected component. Accept it only if every vertex has degree exactly 2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/1702/E" rel="nofollow">1702E Split Into Two Sets</a></td>
+<td>1600</td>
+<td>tags: dfs and similar, dsu, graphs (not checked)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Extra</td>
+<td>ladder</td>
+<td><a href="https://codeforces.com/problemset/problem/722/C" rel="nofollow">722C Destroying Array</a></td>
+<td>1600</td>
+<td>Read the deletions backwards. They become insertions, and union-find joins the neighbours</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/path-with-minimum-effort/" rel="nofollow">LC 1631 Path With Minimum Effort</a></td>
+<td>Medium</td>
+<td>Add edges from smallest to largest until the start and the end are joined</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Extra</td>
+<td>leetcode</td>
+<td><a href="https://leetcode.com/problems/swim-in-rising-water/" rel="nofollow">LC 778 Swim in Rising Water</a></td>
+<td>Hard</td>
+<td>Open cells in order of height. Stop when the two corners are joined</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Extra</td>
+<td>topic</td>
+<td>Codeforces EDU, ITMO Academy pilot course, Disjoint Sets Union, Step 1, "Cutting a graph"</td>
+<td>Medium</td>
+<td>Cuts and "are these two connected?" questions, mixed. Read them all, then go backwards</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Not checked" means the topic comes only from the Codeforces tags. The tags can be wrong. Read the problem before you decide on a method.</p>
+<p>Slot 12 has no link. Open Codeforces, choose EDU, and find the course section by its name.</p>
+<h2>6 · Checkpoint</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can write <code class="notranslate">find</code> and <code class="notranslate">unite</code> from a blank file in about 5 minutes.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can count groups and keep the size of each group.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say why union-find cannot split a group.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can solve a "remove and ask" problem by reading it backwards.</li>
+<li class="task-list-item"><input type="checkbox" id="" disabled="" class="task-list-item-checkbox" aria-label="Incomplete task"> I can say when BFS is enough and when union-find is better.</li>
+</ul>
+<h2>7 · Notes for the teacher and TA</h2>
+<p><strong>Common mistakes</strong></p>
+<ul>
+<li>Writing <code class="notranslate">parent[a] = b</code> without calling <code class="notranslate">find</code> on both. The groups then break.</li>
+<li>Reading <code class="notranslate">sz[x]</code> for a node that is not the leader.</li>
+<li>Not setting <code class="notranslate">parent[i] = i</code>, or setting it once and not again for the next test case.</li>
+<li>In the backwards loop, joining first and saving the answer after. Every answer is then wrong by one step.</li>
+<li>In the class task, joining to a server that is still off. Check <code class="notranslate">on[b]</code>.</li>
+<li>In the class task, forgetting <code class="notranslate">groups++</code> when a server comes back.</li>
+</ul>
+<p><strong>Answer for the class task</strong> (this goes inside <code class="notranslate">main</code>; <code class="notranslate">find</code> and <code class="notranslate">unite</code> are the ones from Idea 1)</p>
+<div class="highlight highlight-source-c++"><pre class="notranslate">    <span class="pl-k">int</span> n, m, k;
+    cin &gt;&gt; n &gt;&gt; m &gt;&gt; k;
+    parent.resize(n + <span class="pl-c1">1</span>);
+    sz.assign(n + <span class="pl-c1">1</span>, <span class="pl-c1">1</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">1</span>; i &lt;= n; i++) parent[i] = i;
+    vector&lt;vector&lt;<span class="pl-k">int</span>&gt;&gt; <span class="pl-en">adj</span>(n + <span class="pl-c1">1</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = <span class="pl-c1">0</span>; i &lt; m; i++) {
+        <span class="pl-k">int</span> a, b;
+        cin &gt;&gt; a &gt;&gt; b;
+        adj[a].<span class="pl-c1">push_back</span>(b);
+        adj[b].<span class="pl-c1">push_back</span>(a);
+    }
+    vector&lt;<span class="pl-k">int</span>&gt; <span class="pl-en">off</span>(k), ans(k);
+    vector&lt;<span class="pl-k">bool</span>&gt; <span class="pl-en">on</span>(n + <span class="pl-c1">1</span>, <span class="pl-c1">true</span>);
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> &amp;x : off) {
+        cin &gt;&gt; x;
+        on[x] = <span class="pl-c1">false</span>;
+    }
+    <span class="pl-k">int</span> groups = <span class="pl-c1">0</span>;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> a = <span class="pl-c1">1</span>; a &lt;= n; a++) <span class="pl-k">if</span> (on[a]) groups++;
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> a = <span class="pl-c1">1</span>; a &lt;= n; a++) {
+        <span class="pl-k">if</span> (!on[a]) <span class="pl-k">continue</span>;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> b : adj[a]) <span class="pl-k">if</span> (on[b] &amp;&amp; <span class="pl-c1">unite</span>(a, b)) groups--;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> i = k - <span class="pl-c1">1</span>; i &gt;= <span class="pl-c1">0</span>; i--) {
+        ans[i] = groups;
+        <span class="pl-k">int</span> a = off[i];
+        on[a] = <span class="pl-c1">true</span>;
+        groups++;
+        <span class="pl-k">for</span> (<span class="pl-k">int</span> b : adj[a]) <span class="pl-k">if</span> (on[b] &amp;&amp; <span class="pl-c1">unite</span>(a, b)) groups--;
+    }
+    <span class="pl-k">for</span> (<span class="pl-k">int</span> x : ans) cout &lt;&lt; x &lt;&lt; <span class="pl-s"><span class="pl-pds">"</span><span class="pl-cce">\n</span><span class="pl-pds">"</span></span>;</pre></div>
+<p><strong>Hints for the home rows (give one at a time)</strong></p>
+<ul>
+<li>LC 547: only join <code class="notranslate">i</code> and <code class="notranslate">j</code> when the matrix has a 1. The answer is the number of groups.</li>
+<li>LC 1319: with fewer than <code class="notranslate">n - 1</code> cables it is impossible. If not, the answer is groups minus 1.</li>
+<li>CSES 1677: the same shape as Idea 3, but count groups. Give each connection an id so that you can mark it as cut.</li>
+<li>977E: a component is a simple cycle when every vertex in it has degree 2. The accepted solutions we read use plain DFS here, not union-find. Both work.</li>
+<li>722C: "What if you read the deletions from the end?" Then keep the sum of each group at its leader. Sums need <code class="notranslate">long long</code>.</li>
+<li>LC 1631: each pair of neighbour cells is an edge. Its cost is the difference in height. Then it is Idea 2.</li>
+<li>LC 778: a cell opens at time <code class="notranslate">grid[r][c]</code>. Join it only to neighbours that are already open.</li>
+<li>EDU "Cutting a graph": save each answer while going backwards, then print them in the first order.</li>
+</ul>
+<p><strong>The other Codeforces rows</strong> have tags only. The TA should read each problem and its editorial before helping.</p>
+<p><strong>What to watch:</strong> ask "what does the network look like at the end?" before a student writes the backwards loop. If they cannot answer, draw it.</p>
+<p><strong>If time is short:</strong> shorten Idea 2 to five minutes of talk, with no code. Keep Idea 3 and the class task. Idea 3 is the 1600 skill of the course.</p>
+</main>
+<footer>Draft built on 25 December 2026, for review. It is not approved and not ready for students.</footer>
+</body>
+</html>

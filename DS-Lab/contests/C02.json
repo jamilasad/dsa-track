@@ -1,0 +1,33 @@
+{
+ "course": "DS-Lab",
+ "week": 2,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1987B",
+   "title": "K-Sort",
+   "url": "https://codeforces.com/problemset/problem/1987/B",
+   "rating": "1000",
+   "trains": "tags: greedy (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "2057B",
+   "title": "Gorilla and the Exam",
+   "url": "https://codeforces.com/problemset/problem/2057/B",
+   "rating": "1000",
+   "trains": "tags: greedy, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1405B",
+   "title": "Array Cancellation",
+   "url": "https://codeforces.com/problemset/problem/1405/B",
+   "rating": "1000",
+   "trains": "tags: constructive algorithms, implementation (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "course": "CP1",
+ "week": 2,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "1669A",
+   "title": "Division?",
+   "url": "https://codeforces.com/problemset/problem/1669/A",
+   "rating": "800",
+   "trains": "An ordered if / else chain",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "B",
+   "id": "1619A",
+   "title": "Square String?",
+   "url": "https://codeforces.com/problemset/problem/1619/A",
+   "rating": "800",
+   "trains": "Check the cheap condition first",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "C",
+   "id": "1426A",
+   "title": "Floor Number",
+   "url": "https://codeforces.com/problemset/problem/1426/A",
+   "rating": "800",
+   "trains": "One special case, then ceiling division",
+   "source": "code-read bank"
+  },
+  {
+   "slot": "D",
+   "id": "1114A",
+   "title": "Got Any Grapes?",
+   "url": "https://codeforces.com/problemset/problem/1114/A",
+   "rating": "800",
+   "trains": "Serve the most limited demand first",
+   "source": "code-read bank"
+  }
+ ]
+}

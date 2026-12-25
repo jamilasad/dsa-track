@@ -1,0 +1,33 @@
+{
+ "course": "Algo-Lab",
+ "week": 3,
+ "problems": [
+  {
+   "slot": "A",
+   "id": "368B",
+   "title": "Sereja and Suffixes",
+   "url": "https://codeforces.com/problemset/problem/368/B",
+   "rating": "1100",
+   "trains": "tags: data structures, dp (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "B",
+   "id": "1669F",
+   "title": "Eating Candies",
+   "url": "https://codeforces.com/problemset/problem/1669/F",
+   "rating": "1100",
+   "trains": "tags: binary search, data structures, greedy, two pointers (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": "C",
+   "id": "1511C",
+   "title": "Yet Another Card Deck",
+   "url": "https://codeforces.com/problemset/problem/1511/C",
+   "rating": "1100",
+   "trains": "tags: brute force, data structures, implementation, trees (not checked)",
+   "source": "codeforces tags only"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "course": "CP2",
+ "week": 11,
+ "topic": "Shortest paths: multi-source BFS, 0-1 BFS, Dijkstra",
+ "band": "1300-1600",
+ "problems": [
+  {
+   "slot": 1,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1948C",
+   "title": "Arrow Path",
+   "url": "https://codeforces.com/problemset/problem/1948/C",
+   "rating": "1300",
+   "trains": "tags: brute force, constructive algorithms, dfs and similar, dp, graphs, shortest paths (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 2,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1661B",
+   "title": "Getting Zero",
+   "url": "https://codeforces.com/problemset/problem/1661/B",
+   "rating": "1300",
+   "trains": "tags: bitmasks, brute force, dfs and similar, dp, graphs, greedy, shortest paths (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 3,
+   "tier": "core",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1540A",
+   "title": "Great Graphs",
+   "url": "https://codeforces.com/problemset/problem/1540/A",
+   "rating": "1400",
+   "trains": "tags: constructive algorithms, graphs, greedy, shortest paths, sortings (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 4,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 752",
+   "title": "Open the Lock",
+   "url": "https://leetcode.com/problems/open-the-lock/",
+   "rating": "Medium",
+   "trains": "BFS where each four-digit code is a vertex",
+   "source": "added by the session, not in the pool"
+  },
+  {
+   "slot": 5,
+   "tier": "core",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1514",
+   "title": "Path with Maximum Probability",
+   "url": "https://leetcode.com/problems/path-with-maximum-probability/",
+   "rating": "Medium",
+   "trains": "Dijkstra with a max-heap: multiply probabilities, keep the largest",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 6,
+   "tier": "core",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1194",
+   "title": "Monsters (CSES, Graph Algorithms)",
+   "url": "https://cses.fi/problemset/task/1194",
+   "rating": "Medium",
+   "trains": "Multi-source BFS from all monsters, then BFS for the player with path output",
+   "source": "CSES problem set"
+  },
+  {
+   "slot": 7,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "839C",
+   "title": "Journey",
+   "url": "https://codeforces.com/problemset/problem/839/C",
+   "rating": "1500",
+   "trains": "One DFS over the tree carrying a probability down, adding depth × probability at each leaf",
+   "source": "code-read band"
+  },
+  {
+   "slot": 8,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "1437D",
+   "title": "Minimal Height Tree",
+   "url": "https://codeforces.com/problemset/problem/1437/D",
+   "rating": "1600",
+   "trains": "tags: graphs, greedy, shortest paths, trees (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 9,
+   "tier": "extra",
+   "kind": "ladder",
+   "judge": "Codeforces",
+   "id": "601A",
+   "title": "The Two Routes",
+   "url": "https://codeforces.com/problemset/problem/601/A",
+   "rating": "1600",
+   "trains": "tags: graphs, shortest paths (not checked)",
+   "source": "codeforces tags only"
+  },
+  {
+   "slot": 10,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1162",
+   "title": "As Far from Land as Possible",
+   "url": "https://leetcode.com/problems/as-far-from-land-as-possible/",
+   "rating": "Medium",
+   "trains": "Multi-source BFS from every land cell",
+   "source": "added by the session, not in the pool"
+  },
+  {
+   "slot": 11,
+   "tier": "extra",
+   "kind": "leetcode",
+   "judge": "LeetCode",
+   "id": "LC 1976",
+   "title": "Number of Ways to Arrive at Destination",
+   "url": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
+   "rating": "Medium",
+   "trains": "Dijkstra that also counts the shortest paths, modulo 10^9 + 7",
+   "source": "leetcode pool"
+  },
+  {
+   "slot": 12,
+   "tier": "extra",
+   "kind": "topic",
+   "judge": "CSES",
+   "id": "CSES 1195",
+   "title": "Flight Discount (CSES, Graph Algorithms)",
+   "url": "https://cses.fi/problemset/task/1195",
+   "rating": "Medium",
+   "trains": "Dijkstra on states (city, coupon used or not)",
+   "source": "CSES problem set"
+  }
+ ]
+}
